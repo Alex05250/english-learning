@@ -1,5 +1,11 @@
 # 用法与例句数据维护
 
+## 发音词典数据
+
+`assets/pronunciations.json` 从 [English to IPA Converter](https://github.com/dimatretyak/english-to-ipa) 的 `data/dict.json` 提取本站词表中精确匹配的词，固定版本 `26a0e715f152ee4fdaf1d4d9425d63299d187963`。只使用其中的 `w` 发音表，不使用同音词表。上游依据 CMU Pronouncing Dictionary 自动转写 IPA，并采用最长合法音节首辅音规则确定重音位置；重音和词义配对未经本站逐条人工核验。相关许可见 `assets/CMUDICT-LICENSE.txt` 和 `assets/IPA-CONVERTER-LICENSE.txt`。
+
+下载该版本的 `data/dict.json` 后，运行 `python scripts/build_pronunciations.py /path/to/dict.json`。未匹配词保留原词表音标。页面发音使用浏览器的系统语音，不包含真人录音。
+
 ## 更新站内真题索引与覆盖报告
 
 ```sh
@@ -36,3 +42,4 @@ python scripts/build_usage.py
 导入只取站内词表精确匹配的词条，每词最多 6 个搭配、4 个双语例句，保留原文件编号及行号。自动排除部分残句、空译文、异常标记，未逐条人工审核。四本词库合并去重，不推断例句义项或给未配对的搭配自动编例句。
 
 产物按首字母存储于 `assets/usage-extra/`。用户首次展开时才加载对应文件；同一个字母的并发请求共享 Promise。词库数据使用 textContent 渲染，不能注入 HTML。例句和搭配分别附上固定版本来源链接。更新版本时同时更新导入脚本与前端的来源 URL，并核对许可。
+
