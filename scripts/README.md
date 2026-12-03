@@ -4,7 +4,15 @@
 
 `assets/pronunciations.json` 从 [English to IPA Converter](https://github.com/dimatretyak/english-to-ipa) 的 `data/dict.json` 提取本站词表中精确匹配的词，固定版本 `26a0e715f152ee4fdaf1d4d9425d63299d187963`。只使用其中的 `w` 发音表，不使用同音词表。上游依据 CMU Pronouncing Dictionary 自动转写 IPA，并采用最长合法音节首辅音规则确定重音位置；重音和词义配对未经本站逐条人工核验。相关许可见 `assets/CMUDICT-LICENSE.txt` 和 `assets/IPA-CONVERTER-LICENSE.txt`。
 
-下载该版本的 `data/dict.json` 后，运行 `python scripts/build_pronunciations.py /path/to/dict.json`。未匹配词保留原词表音标。页面发音使用浏览器的系统语音，不包含真人录音。
+下载该版本的 `data/dict.json` 后，运行 `python scripts/build_pronunciations.py /path/to/dict.json`。未匹配词保留原词表音标。
+
+页面美式发音优先使用有道词典在线音频，失败时按需 Range 加载站内预生成的 Edge Neural TTS 分片（`assets/audio/index.json` + `assets/audio/*.bin`，音色 `en-US-AvaNeural`，24kHz 单声道 32kbps MP3），两者均不可用时最后回退至浏览器系统语音。重新构建站内音频分片：
+
+```sh
+uv run --with edge-tts python scripts/build_edge_audio.py
+```
+
+单条中间缓存存于仓库外 `../_edge_audio_cache/en-US-AvaNeural/`，支持断点续跑；仅重新打包可执行 `uv run --with edge-tts python scripts/build_edge_audio.py --pack-only`。
 
 ## 更新站内真题索引与覆盖报告
 
