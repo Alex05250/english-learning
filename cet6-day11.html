@@ -167,12 +167,16 @@ h1 .l:nth-child(2){animation-delay:.20s}
   color:var(--accent);margin-bottom:18px;
 }
 .rhead h1{
-  font-size:clamp(31px,4.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.038em;
+  font-size:clamp(31px,4.6vw,50px);line-height:1.15;font-weight:600;letter-spacing:-.022em;
   margin-bottom:18px;text-wrap:balance;animation:softIn .8s var(--ease) .08s both;
 }
+.rhead h1 .dim{
+  display:block;margin-top:8px;font-size:.56em;font-weight:600;letter-spacing:-.02em;
+  color:var(--faint);
+}
 .rhead .rlede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.66;letter-spacing:-.005em;
-  max-width:56ch;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;letter-spacing:-.004em;
+  max-width:38em;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
 }
 .rhead .rfact{
   margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -224,7 +228,26 @@ h1 .l:nth-child(2){animation-delay:.20s}
   transition:opacity .3s var(--ease);text-wrap:pretty;
 }
 .zh-empty{color:var(--warn);font-size:12.5px;padding-left:0;border-left-color:transparent}
-body.no-zh .zh{display:none}
+body.no-zh .sent:not(.peek) .zh{display:none}
+body.no-zh .sent{
+  border-radius:10px;margin:0 -10px 10px;padding:5px 10px;cursor:pointer;
+  transition:background .22s var(--ease);
+}
+body.no-zh .sent:last-child{margin-bottom:0}
+@media (hover:hover){
+  body.no-zh .sent:hover{background:var(--fill)}
+}
+body.no-zh .sent:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.no-zh .sent.peek{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.no-zh .sent.peek .zh{
+  display:block;border-left-color:color-mix(in srgb,var(--accent) 48%,transparent);
+}
+.ctrls .zh-hint{
+  font-size:12px;color:var(--faint);letter-spacing:.01em;margin-left:4px;
+  opacity:0;max-width:0;overflow:hidden;white-space:nowrap;pointer-events:none;
+  transition:opacity .26s var(--ease),max-width .3s var(--ease);
+}
+body.no-zh .ctrls .zh-hint{opacity:1;max-width:220px}
 mark{
   background:color-mix(in srgb,var(--accent) 15%,transparent);color:inherit;
   border-radius:2px;padding:0 1.5px;transition:background .3s var(--ease);
@@ -247,9 +270,33 @@ body.no-mark mark{background:transparent;padding:0}
 .bchip.off,.chips .chip.off{background:var(--fill);color:var(--faint);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px}
 .bchip:hover{transform:translateY(-1px)}
 
-/* ───────── 真题页：考期 / 套题 / 文章 ───────── */
+/* ───────── 真题目录页：考期分组 + 套题行 ───────── */
+.sgrp{margin:0 0 clamp(28px,4.4vh,42px)}
+.sgrp:last-child{margin-bottom:0}
+.sgrph{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:0 0 2px;padding:0 6px 12px;border-bottom:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.028em;
+  scroll-margin-top:64px;
+}
+.sgrph .sgmeta{
+  margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);
+  letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.sgrph + .rowline{border-top:none}
+/* 目录行：本页没有左侧编号列（套号已在标题里），两列即可（.list 提权，避免被 site.css 的三列覆盖） */
+.list .rowline{grid-template-columns:1fr auto}
+.list .rowline .rgo{justify-self:end}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stags i{
+  font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em;
+  padding:3px 8px;border-radius:6px;background:var(--fill);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ───────── 单套试卷页：分节跳转 / 文章卡 / 上一套下一套 ───────── */
 .toc{
-  max-width:760px;margin:0 auto;padding:18px 24px 0;
+  max-width:760px;margin:0 auto;padding:20px 24px 0;
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
 }
 .toc a{
@@ -259,36 +306,15 @@ body.no-mark mark{background:transparent;padding:0}
 }
 .toc a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.year{
-  max-width:760px;margin:clamp(34px,5vh,52px) auto 14px;padding:0 24px;
-  font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.03em;
-  display:flex;align-items:center;gap:14px;
+.papers{max-width:808px;margin:0 auto;padding:clamp(20px,3.4vh,30px) 24px 0}
+.art{
+  max-width:760px;margin:0 auto 14px;padding:clamp(22px,3vw,32px) clamp(18px,3.2vw,28px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  scroll-margin-top:112px;
+  transition:box-shadow .4s var(--ease),border-color .3s var(--ease);
 }
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.sets{max-width:760px;margin:0 auto;padding:0 24px 40px}
-details.setblk{
-  border:1px solid var(--line);border-radius:16px;background:var(--card);
-  margin:10px 0;overflow:hidden;transition:box-shadow .35s var(--ease),border-color .3s var(--ease);
-}
-details.setblk:hover{box-shadow:var(--shadow-sm)}
-details.setblk[open]{box-shadow:var(--shadow-sm);border-color:transparent}
-details.setblk > summary{
-  list-style:none;cursor:pointer;padding:17px 24px;display:flex;align-items:center;gap:12px;
-  font-size:14px;font-weight:500;letter-spacing:-.012em;
-}
-details.setblk > summary::-webkit-details-marker{display:none}
-details.setblk > summary::before{
-  content:"";width:6px;height:6px;flex:0 0 auto;margin-top:-3px;
-  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
-  transform:rotate(-45deg);transition:transform .3s var(--ease);
-}
-details.setblk[open] > summary::before{transform:rotate(45deg);margin-top:2px}
-details.setblk > summary .smeta{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
-details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
-
-.art{padding:clamp(22px,3vw,32px) 24px;border-top:1px solid var(--hair)}
-.art:first-of-type{border-top:none}
+.art:last-child{margin-bottom:0}
+.art:hover{box-shadow:var(--shadow-sm);border-color:transparent}
 .art h3{
   font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--sub);
   margin:0 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -299,6 +325,35 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   border-radius:6px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:600;
   margin-right:9px;vertical-align:1px;letter-spacing:.02em;
 }
+/* 隐藏答案：只留点线空位，词与词库都不露底 */
+body.no-fill .fill{
+  color:transparent;background:var(--fill);border-bottom-color:var(--faint);border-radius:3px;
+}
+body.no-fill .bchip.on{background:var(--fill);color:var(--faint);border-color:transparent}
+
+.pager{
+  max-width:760px;margin:0 auto;padding:clamp(26px,4vh,40px) 24px 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.pg{
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);
+  transition:background .26s var(--ease),border-color .26s var(--ease),transform .2s var(--ease);
+}
+.pg:hover{background:var(--fill);border-color:transparent}
+.pg:active{transform:scale(.985)}
+.pg svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--sub);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.pg .pgt{min-width:0}
+.pg .pgt em{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:-.012em}
+.pg .pgt s{
+  display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pg.next{justify-content:flex-end;text-align:right}
+.pg.off{opacity:.42;pointer-events:none;background:transparent;border-style:dashed}
 
 /* 回到顶部 / 底部导航 */
 #topBtn{
@@ -322,6 +377,8 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   transition:background .24s var(--ease),border-color .24s var(--ease),color .24s var(--ease);
 }
 .foot .big:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.foot .flinks{margin-top:14px}
+.foot .flinks a{margin:0 8px}
 
 @media (max-width:640px){
   .ctrls{top:44px;padding:10px 14px}
@@ -330,28 +387,144 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   .rhead{padding-top:34px}
   .passage,.bank,.wordbank,.foot{padding-left:16px;padding-right:16px}
   .toc{padding-left:16px;padding-right:16px}
-  .year,.sets{padding-left:14px;padding-right:14px}
-  details.setblk[open] > summary{top:100px}
+  .papers{padding-left:14px;padding-right:14px}
+  .pager{padding-left:14px;padding-right:14px;gap:8px}
+  .pg{min-height:50px;padding:8px 12px;gap:8px}
+  .pg .pgt s{font-size:10.5px}
+  .art{padding:22px 16px;scroll-margin-top:96px}
+  .sgrph{font-size:17px}
+  .sgrph .sgmeta{font-size:11px}
   .zh{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .rhead h1,.rhead .rlede,.rhead .rfact{animation:none}
+  body.no-zh .sent,.ctrls .zh-hint{transition:none}
 }
+
+/* ── 吸顶导航右上角「回到顶部」：由 read.js 的 body.deep（scrollY>480）控制显隐 ── */
+.nav .topbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s var(--ease),
+             border-color .2s var(--ease),background .2s var(--ease);
+}
+body.deep .nav .topbtn{opacity:1;visibility:visible;transform:none}
+.nav .topbtn:hover{
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+.nav .topbtn:active{transform:scale(.94)}
+.nav .topbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.nav .topbtn{width:30px;height:30px}}
 </style>
 <style>.rhead h1{font-size:clamp(28px,4vw,42px)}</style>
 </head>
 <body>
 <div class="rdbar"><i></i></div><nav class="nav"><a class="navbtn" href="daily.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>每日</a><span class="navtitle">Day 11</span><div class="spacer"></div><a class="lnk" href="cet6.html">主页</a><a class="lnk" href="words.html">词表</a></nav><header class="rhead"><p class="kick">Daily Reading · Day 11</p><h1>The Architecture of Doubt: How Scientific Revolutions Reshape Public Trust</h1><div class="rfact"><span>2026-09-06</span><span class="ok">词汇嵌入 113/185 · 61%</span><span>deepseek-v4-pro @ opencode-go</span></div></header><div class="ctrls"><div class="inner"><button class="btn" data-act="zh" aria-pressed="false"><span class="lab">隐藏译文</span></button><button class="btn" data-act="mark" aria-pressed="false"><span class="lab">隐藏高亮</span></button></div></div><div class="passage">
 <div class="para"><div class="sent"><p class="en">In <mark>retrospect</mark>, <mark>the</mark> relationship between scientific expertise and public confidence has never been a simple one.</p><p class="zh">回顾起来，科学专业知识与公众信任之间的关系从来都不是简单的。</p></div><div class="sent"><p class="en"><mark>During</mark> <mark>the</mark> nineteenth century, <mark>the</mark> word of a laboratory researcher carried <mark>considerable</mark> weight, yet that <mark>trust</mark> was rarely extended to <mark>every</mark> corner of society.</p><p class="zh">在十九世纪，实验室研究者的话颇具分量，但这种信任很少延伸到社会的每个角落。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>majority</mark> of ordinary citizens, whose daily lives revolved around <mark>the</mark> <mark>elementary</mark> demands of work, <mark>lunch</mark>, and <mark>accommodation</mark>, had little <mark>means</mark> to <mark>evaluate</mark> a <mark>quantitative</mark> <mark>report</mark> on <mark>the</mark> <mark>atom</mark> or <mark>the</mark> <mark>germ</mark> theory of disease.</p><p class="zh">大多数普通市民的日常生活围绕着工作、吃饭和住宿的基本需求，几乎没有途径去评估关于原子或疾病细菌理论的量化报告。</p></div><div class="sent"><p class="en"><mark>Although</mark> a <mark>curious</mark> minority <mark>flocked</mark> to public lectures and <mark>museum</mark> exhibits, <mark>the</mark> professional classes tended to <mark>argue</mark> that knowledge should remain <mark>the</mark> preserve of <mark>the</mark> learned.</p><p class="zh">尽管有少数好奇者涌向公开讲座和博物馆展览，专业阶层却倾向于主张知识应保留在学者手中。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>democratic</mark> impulse, however, would not be suppressed.</p><p class="zh">然而，民主的冲动不会受到压制。</p></div><div class="sent"><p class="en">As <mark>the</mark> <mark>postage</mark> <mark>system</mark> and <mark>the</mark> <mark>electronic</mark> telegraph <mark>compressed</mark> distance, a newly literate public began to demand <mark>explanations</mark> that did not <mark>degrade</mark> their intelligence.</p><p class="zh">随着邮政系统和电报压缩了距离，新近识字的公众开始要求得到不贬低他们智力的解释。</p></div><div class="sent"><p class="en">This was <mark>the</mark> <mark>first</mark> great test of what we might call <mark>the</mark> architecture of doubt.</p><p class="zh">这是对我们所称的“怀疑架构”的第一次重大考验。</p></div></div><div class="para"><div class="sent"><p class="en">By <mark>the</mark> <mark>middle</mark> of <mark>the</mark> twentieth century, <mark>the</mark> <mark>configuration</mark> of public knowledge had shifted dramatically.</p><p class="zh">到二十世纪中叶，公共知识的格局已经发生了巨大变化。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>microcomputer</mark>, still a <mark>novelty</mark> in its early years, promised to put <mark>sophisticated</mark> analytical tools into <mark>the</mark> hands of anyone with a desk and a modest budget.</p><p class="zh">微型计算机在早期仍是新奇之物，却承诺将精密的分析工具交到任何有书桌和适度预算的人手中。</p></div><div class="sent"><p class="en">Researchers could now <mark>investigate</mark> <mark>previously</mark> opaque phenomena, from <mark>the</mark> <mark>radius</mark> of a <mark>rust</mark> <mark>stain</mark> on a steel <mark>blade</mark> to <mark>the</mark> <mark>duration</mark> of a depressive episode.</p><p class="zh">研究者如今可以探究以前难以看清的现象，从钢刀上锈斑的半径到抑郁发作的持续时间。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>orientation</mark> of entire <mark>professions</mark> changed: <mark>medicine</mark>, for instance, moved from an art of bedside persuasion to a <mark>system</mark> of evidence-based protocols.</p><p class="zh">整个职业的取向发生了变化：例如，医学从床边说服的艺术转变为循证方案的体系。</p></div><div class="sent"><p class="en">Yet this <mark>quantitative</mark> turn had a hidden <mark>weakness</mark>.</p><p class="zh">然而，这种量化转向有一个隐藏的弱点。</p></div><div class="sent"><p class="en">When <mark>every</mark> <mark>fact</mark> could be <mark>compressed</mark> into a <mark>bit</mark> of data, <mark>the</mark> temptation to <mark>discard</mark> context grew.</p><p class="zh">当每个事实都能被压缩成一点数据时，抛弃背景的诱惑就增加了。</p></div><div class="sent"><p class="en">A single <mark>striking</mark> statistic could <mark>tumble</mark> a carefully constructed argument; a <mark>premature</mark> headline could <mark>distort</mark> <mark>the</mark> public&#x27;s understanding of a complex trial.</p><p class="zh">一个醒目的统计数字就能推翻一个精心构建的论点；一条过早的标题就能扭曲公众对复杂试验的理解。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>execution</mark> of a study, no matter how <mark>sophisticated</mark>, could not <mark>cure</mark> <mark>the</mark> public&#x27;s tendency to <mark>grab</mark> <mark>the</mark> most alarming number and <mark>run</mark> with it.</p><p class="zh">无论一项研究的执行多么精密，都无法治愈公众抓住最惊人数字就跑的倾向。</p></div></div><div class="para"><div class="sent"><p class="en"><mark>The</mark> cultural history of scientific authority is full of moments when a new <mark>ideology</mark>, dressed in <mark>the</mark> language of progress, promised to liberate us from <mark>error</mark>.</p><p class="zh">科学权威的文化史中充满了这样的时刻：一种披着进步语言外衣的新意识形态，承诺将我们从谬误中解放出来。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>prophet</mark> of <mark>the</mark> digital age, often a young engineer in a <mark>vest</mark> and a fresh <mark>haircut</mark>, would stand before a <mark>flock</mark> of <mark>hopeful</mark> investors and proclaim that <mark>the</mark> old world of <mark>fax</mark> machines and filing cabinets was about to be <mark>discarded</mark>.</p><p class="zh">数字时代的先知，往往是一位穿着背心、理着新发型的年轻工程师，站在一群满怀希望的投资人面前，宣告那个由传真机和文件柜构成的旧世界即将被抛弃。</p></div><div class="sent"><p class="en">He would <mark>argue</mark> that <mark>every</mark> problem, from <mark>the</mark> scheduling of <mark>freight</mark> to <mark>the</mark> teaching of a <mark>grandson</mark> in a distant city, could be solved by a sufficiently <mark>elaborate</mark> algorithm.</p><p class="zh">他会论证说，每一个问题——从货运调度到远在另一座城市的孙辈教育——都可以由一个足够精密的算法来解决。</p></div><div class="sent"><p class="en">There was <mark>considerable</mark> <mark>enthusiasm</mark> for this <mark>vision</mark>, and not without reason.</p><p class="zh">人们对这一愿景抱有极大的热情，而且并非没有道理。</p></div><div class="sent"><p class="en"><mark>The</mark> <mark>autonomy</mark> granted by a personal computer was genuinely novel; it allowed a student in <mark>Portugal</mark> to correspond with a <mark>minister</mark> in <mark>Australia</mark>, to <mark>analyse</mark> a <mark>text</mark>, or to <mark>retell</mark> a <mark>classic</mark> <mark>comedy</mark> with <mark>the</mark> press of a key.</p><p class="zh">个人计算机所带来的自主性确实是前所未有的；它让葡萄牙的一名学生能够与澳大利亚的一位部长通信，分析一篇文章，或者只需按一下键就能重述一部经典喜剧。</p></div><div class="sent"><p class="en">But <mark>the</mark> same technology also made it easier to <mark>thrust</mark> a misleading narrative into <mark>the</mark> public sphere.</p><p class="zh">但同样的技术也让误导性叙事更容易被推入公共领域。</p></div><div class="sent"><p class="en">A single post, written in <mark>the</mark> <mark>middle</mark> of <mark>the</mark> <mark>night</mark>, could reach a <mark>thousand</mark> readers by morning, and <mark>the</mark> <mark>messenger</mark> was rarely held accountable for <mark>the</mark> accuracy of <mark>the</mark> message.</p><p class="zh">一篇半夜写下的帖子，到早晨就能传到上千名读者手中，而传递信息的人很少为信息的准确性承担责任。</p></div></div><div class="para"><div class="sent"><p class="en">This brings us to a more uncomfortable <mark>fact</mark>: public <mark>trust</mark> in expertise has always been fragile, and its erosion is not solely <mark>the</mark> fault of scientists or journalists.</p><p class="zh">这引出一个更令人不安的事实：公众对专业知识的信任从来都是脆弱的，而这种信任的侵蚀并不全是科学家或记者的过错。</p></div><div class="sent"><p class="en"><mark>The</mark> human mind, as any <mark>elementary</mark> psychology <mark>text</mark> will confirm, is <mark>inclined</mark> to reject information that <mark>contradicts</mark> its existing beliefs.</p><p class="zh">任何一本基础心理学教材都会证实，人的心智倾向于拒绝那些与既有信念相矛盾的信息。</p></div><div class="sent"><p class="en">When a <mark>report</mark> on climate change <mark>highlights</mark> <mark>the</mark> <mark>harmful</mark> effects of industrial emissions, a portion of <mark>the</mark> audience will <mark>refuse</mark> to accept it, not because they have <mark>analysed</mark> <mark>the</mark> data, but because <mark>the</mark> conclusion feels like a threat to their economic <mark>liberty</mark>.</p><p class="zh">当一份关于气候变化的报告指出工业排放的有害影响时，一部分受众会拒绝接受，不是因为他们分析过数据，而是因为这个结论在感觉上威胁到了他们的经济自由。</p></div><div class="sent"><p class="en">They may <mark>argue</mark> <mark>loudly</mark> that <mark>the</mark> science is unsettled, that <mark>the</mark> researchers have a political bias, or that <mark>the</mark> whole enterprise is a form of intellectual <mark>torture</mark> designed to <mark>steal</mark> their <mark>autonomy</mark>.</p><p class="zh">他们可能会大声争辩说科学尚无定论，说研究者带有政治偏见，或者说这整个事业是一种旨在剥夺他们自主权的智力折磨。</p></div><div class="sent"><p class="en">Such reactions are not merely ignorant; they are, in a sense, a natural response to a world in which <mark>the</mark> volume of information has outstripped our capacity to <mark>digest</mark> it.</p><p class="zh">这类反应不仅仅是无知；从某种意义上说，它们是对这样一个世界的自然回应：在这个世界里，信息的数量已经超出了我们消化信息的能力。</p></div><div class="sent"><p class="en"><mark>The</mark> result is a paradoxical condition: we have never had more access to knowledge, yet <mark>the</mark> <mark>likelihood</mark> of a consensus on even basic <mark>facts</mark> seems to be shrinking.</p><p class="zh">其结果是一种悖论式的状态：我们获取知识的途径从未如此之多，然而即便在最基本的事实上达成共识的可能性似乎正在缩小。</p></div></div><div class="para"><div class="sent"><p class="en"><mark>Notwithstanding</mark> these difficulties, there are grounds for cautious optimism.</p><p class="zh">尽管存在这些困难，仍有理由保持谨慎的乐观。</p></div><div class="sent"><p class="en"><mark>The</mark> best scientific institutions have learned to treat public communication not as an <mark>optional</mark> extra but as an <mark>indispensable</mark> part of their mission.</p><p class="zh">最优秀的科学机构已经学会把公共传播视为其使命中不可或缺的一部分，而不是可有可无的附加项。</p></div><div class="sent"><p class="en">They have begun to <mark>use</mark> narrative, not merely data, to convey <mark>the</mark> significance of their work.</p><p class="zh">他们已开始运用叙事，而不仅仅是数据，来传达其工作的重要性。</p></div><div class="sent"><p class="en">A well-<mark>crafted</mark> <mark>article</mark> on <mark>the</mark> ecology of a <mark>turnip</mark> field, for example, can do more to <mark>convince</mark> a skeptical reader than a dry statistical table.</p><p class="zh">例如，一篇关于芜菁田生态的精心撰写的文章，比一张枯燥的统计表更能说服持怀疑态度的读者。</p></div><div class="sent"><p class="en"><mark>The</mark> key is to avoid <mark>the</mark> twin <mark>errors</mark> of condescension and sensationalism.</p><p class="zh">关键在于避免居高临下与耸人听闻这两个错误。</p></div><div class="sent"><p class="en">When a researcher takes <mark>the</mark> time to explain <mark>the</mark> reasoning behind a controversial finding, to acknowledge <mark>the</mark> genuine <mark>weaknesses</mark> in <mark>the</mark> data, and to <mark>present</mark> <mark>the</mark> evidence without <mark>glitter</mark> or distortion, <mark>the</mark> public is often surprisingly receptive.</p><p class="zh">当研究者花时间解释一个有争议发现背后的推理，坦承数据中确实存在的弱点，并以不加粉饰、不歪曲的方式呈现证据时，公众往往出人意料地愿意接受。</p></div><div class="sent"><p class="en"><mark>The</mark> goal is not to win a <mark>battle</mark> of ideologies but to build a shared <mark>basis</mark> for judgment—a common ground on which a <mark>realistic</mark> conversation about risks and benefits can <mark>unfold</mark>.</p><p class="zh">目标不是赢得意识形态之战，而是建立共同的判断基础——一个能够展开关于风险与收益的现实对话的共同立足点。</p></div></div><div class="para"><div class="sent"><p class="en">This is not a call for blind faith in authority.</p><p class="zh">这并不是呼吁对权威盲目信任。</p></div><div class="sent"><p class="en">On <mark>the</mark> contrary, a healthy skepticism is a vital component of any free society.</p><p class="zh">相反，健康的怀疑精神是任何自由社会不可或缺的组成部分。</p></div><div class="sent"><p class="en"><mark>The</mark> challenge is to cultivate a form of skepticism that is <mark>curious</mark> rather than <mark>hateful</mark>, rigorous rather than reflexive.</p><p class="zh">挑战在于培养一种好奇而非敌意、严谨而非条件反射式的怀疑态度。</p></div><div class="sent"><p class="en">It requires <mark>the</mark> <mark>courage</mark> to admit that one&#x27;s own understanding is incomplete, and <mark>the</mark> patience to <mark>investigate</mark> a question thoroughly before drawing a conclusion.</p><p class="zh">它需要勇气承认自己的理解并不完整，也需要耐心在得出结论之前彻底调查一个问题。</p></div><div class="sent"><p class="en">In a world where a rumor can <mark>float</mark> across borders in seconds, where a <mark>sour</mark> comment can <mark>stain</mark> a reputation, and where <mark>the</mark> line between <mark>comedy</mark> and tragedy is often a matter of perspective, <mark>the</mark> ability to think clearly about evidence is a form of civic virtue.</p><p class="zh">在一个谣言可以在几秒内跨越国界、一句尖刻的评论可以玷污声誉、喜剧与悲剧的界限往往取决于视角的世界里，清晰思考证据的能力是一种公民美德。</p></div><div class="sent"><p class="en"><mark>The</mark> scientist, <mark>the</mark> journalist, and <mark>the</mark> ordinary citizen each have a role to play: <mark>the</mark> <mark>first</mark> by speaking with precision, <mark>the</mark> second by refusing to amplify falsehoods, and <mark>the</mark> third by demanding <mark>explanations</mark> that respect their intelligence without pandering to their fears.</p><p class="zh">科学家、记者和普通公民各有其角色：第一类人以精确的方式发言，第二类人拒绝放大虚假信息，第三类人要求得到尊重其智力而不迎合其恐惧的解释。</p></div><div class="sent"><p class="en"><mark>The</mark> future of public <mark>trust</mark> depends on whether we can learn to <mark>cross</mark> <mark>the</mark> gap between expertise and experience, and to do so without tumbling into despair.</p><p class="zh">公共信任的未来取决于我们能否学会跨越专业知识与日常经验之间的鸿沟，并且在此过程中不坠入绝望。</p></div></div><div class="para"><div class="sent"><p class="en">In <mark>the</mark> end, <mark>the</mark> story of science and society is not a simple tale of <mark>victorious</mark> reason over superstition.</p><p class="zh">归根结底，科学与社会的故事并非理性战胜迷信的简单叙事。</p></div><div class="sent"><p class="en">It is an ongoing, often messy, negotiation between <mark>the</mark> need for certainty and <mark>the</mark> reality of uncertainty.</p><p class="zh">它是一场持续的、往往混乱的协商，发生在对确定性的需求与不确定性的现实之间。</p></div><div class="sent"><p class="en"><mark>The</mark> next time you read a headline that seems too neat, too perfectly aligned with your existing beliefs, pause for a moment.</p><p class="zh">下次你读到一条标题，它显得过于工整、与你已有的信念过于完美契合时，不妨暂停片刻。</p></div><div class="sent"><p class="en">Ask yourself what has been left out, what context has been <mark>compressed</mark>, what alternative <mark>explanation</mark> might fit <mark>the</mark> same <mark>facts</mark>.</p><p class="zh">问问自己，遗漏了什么，哪些背景被压缩了，还有哪些替代解释可能同样符合事实。</p></div><div class="sent"><p class="en">This habit of mind, more than any technological fix, is what will determine whether <mark>the</mark> architecture of doubt can be rebuilt on a firmer foundation.</p><p class="zh">这种思维习惯，比任何技术修复都更能决定怀疑的架构能否在更坚实的基础上重建。</p></div><div class="sent"><p class="en"><mark>The</mark> tools are already in our hands; whether we <mark>use</mark> them wisely is a question that each of us must answer for <mark>oneself</mark>.</p><p class="zh">工具已在手中；能否明智地使用它们，是每个人都必须自己回答的问题。</p></div></div>
-</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip off">thought</span><span class="chip on">quantitative</span><span class="chip on">unfold</span><span class="chip on">postage</span><span class="chip off">receiver</span><span class="chip on">text</span><span class="chip on">system</span><span class="chip off">along</span><span class="chip on">weakness</span><span class="chip on">premature</span><span class="chip on">orientation</span><span class="chip on">during</span><span class="chip on">profession</span><span class="chip on">novelty</span><span class="chip on">democratic</span><span class="chip on">curious</span><span class="chip off">optimum</span><span class="chip off">stool</span><span class="chip on">ideology</span><span class="chip on">cross</span><span class="chip on">cure</span><span class="chip on">fact</span><span class="chip on">evaluate</span><span class="chip off">Permissible</span><span class="chip on">germ</span><span class="chip on">atom</span><span class="chip on">haircut</span><span class="chip off">tear</span><span class="chip off">finish</span><span class="chip off">possibly</span><span class="chip off">hot</span><span class="chip off">negative</span><span class="chip on">rust</span><span class="chip on">vest</span><span class="chip on">trust</span><span class="chip off">know</span><span class="chip off">heading</span><span class="chip off">mist</span><span class="chip on">argue</span><span class="chip off">boom</span><span class="chip on">classic</span><span class="chip on">considerable</span><span class="chip off">visit</span><span class="chip off">influence</span><span class="chip on">oneself</span><span class="chip on">night</span><span class="chip on">article</span><span class="chip on">error</span><span class="chip off">goat</span><span class="chip on">comedy</span><span class="chip off">while</span><span class="chip on">blade</span><span class="chip on">microcomputer</span><span class="chip on">execution</span><span class="chip on">contradict</span><span class="chip off">ridiculous</span><span class="chip on">tumble</span><span class="chip off">hate</span><span class="chip on">explanation</span><span class="chip off">jump</span><span class="chip on">battle</span><span class="chip off">soup</span><span class="chip on">radius</span><span class="chip on">optional</span><span class="chip off">lord</span><span class="chip on">elementary</span><span class="chip on">loudly</span><span class="chip on">thrust</span><span class="chip on">liberty</span><span class="chip on">indispensable</span><span class="chip on">bit</span><span class="chip on">prophet</span><span class="chip off">team</span><span class="chip off">eighty</span><span class="chip on">basis</span><span class="chip on">grab</span><span class="chip on">hateful</span><span class="chip on">means</span><span class="chip on">autonomy</span><span class="chip on">elaborate</span><span class="chip on">fax</span><span class="chip on">Portugal</span><span class="chip on">minister</span><span class="chip on">messenger</span><span class="chip on">digest</span><span class="chip off">probe</span><span class="chip on">museum</span><span class="chip on">notwithstanding</span><span class="chip off">throat</span><span class="chip off">superior</span><span class="chip on">hopeful</span><span class="chip off">material</span><span class="chip off">bonus</span><span class="chip on">glitter</span><span class="chip off">tissue</span><span class="chip off">chop</span><span class="chip on">retell</span><span class="chip on">courage</span><span class="chip on">first</span><span class="chip on">investigate</span><span class="chip off">attribute</span><span class="chip on">torture</span><span class="chip on">striking</span><span class="chip off">reign</span><span class="chip off">mayor</span><span class="chip on">lunch</span><span class="chip on">steal</span><span class="chip off">publicity</span><span class="chip off">undoubtedly</span><span class="chip on">the</span><span class="chip on">accommodation</span><span class="chip off">dimension</span><span class="chip on">harmful</span><span class="chip off">prescribe</span><span class="chip off">necessary</span><span class="chip off">praise</span><span class="chip off">unlike</span><span class="chip on">freight</span><span class="chip off">throw</span><span class="chip off">elapse</span><span class="chip on">configuration</span><span class="chip off">sunny</span><span class="chip off">disrupt</span><span class="chip on">retrospect</span><span class="chip on">duration</span><span class="chip on">medicine</span><span class="chip on">convince</span><span class="chip off">depression</span><span class="chip on">float</span><span class="chip on">previously</span><span class="chip on">compress</span><span class="chip on">report</span><span class="chip on">flock</span><span class="chip off">rejoice</span><span class="chip off">half</span><span class="chip off">decent</span><span class="chip off">toilet</span><span class="chip off">glide</span><span class="chip off">unity</span><span class="chip off">rely</span><span class="chip off">saint</span><span class="chip on">degrade</span><span class="chip on">realistic</span><span class="chip off">Africa</span><span class="chip on">discard</span><span class="chip on">highlight</span><span class="chip off">therefore</span><span class="chip on">sour</span><span class="chip off">lap</span><span class="chip off">resistance</span><span class="chip off">shabby</span><span class="chip off">toy</span><span class="chip off">storey</span><span class="chip on">craft</span><span class="chip on">likelihood</span><span class="chip off">coat</span><span class="chip on">electronic</span><span class="chip on">refuse</span><span class="chip off">tourist</span><span class="chip off">gaze</span><span class="chip on">victorious</span><span class="chip on">Australia</span><span class="chip on">although</span><span class="chip off">ankle</span><span class="chip on">thousand</span><span class="chip on">majority</span><span class="chip on">grandson</span><span class="chip on">stain</span><span class="chip on">use</span><span class="chip on">distort</span><span class="chip on">analyse</span><span class="chip on">incline</span><span class="chip on">sophisticated</span><span class="chip on">middle</span><span class="chip off">lofty</span><span class="chip on">every</span><span class="chip off">removal</span><span class="chip on">turnip</span><span class="chip on">vision</span><span class="chip off">oriental</span><span class="chip off">America</span><span class="chip on">enthusiasm</span><span class="chip off">secret</span><span class="chip on">present</span><span class="chip on">run</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-06<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-06<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮开关、阅读进度、回到顶部、锚点展开
-   真题页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。 */
+</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip off">thought</span><span class="chip on">quantitative</span><span class="chip on">unfold</span><span class="chip on">postage</span><span class="chip off">receiver</span><span class="chip on">text</span><span class="chip on">system</span><span class="chip off">along</span><span class="chip on">weakness</span><span class="chip on">premature</span><span class="chip on">orientation</span><span class="chip on">during</span><span class="chip on">profession</span><span class="chip on">novelty</span><span class="chip on">democratic</span><span class="chip on">curious</span><span class="chip off">optimum</span><span class="chip off">stool</span><span class="chip on">ideology</span><span class="chip on">cross</span><span class="chip on">cure</span><span class="chip on">fact</span><span class="chip on">evaluate</span><span class="chip off">Permissible</span><span class="chip on">germ</span><span class="chip on">atom</span><span class="chip on">haircut</span><span class="chip off">tear</span><span class="chip off">finish</span><span class="chip off">possibly</span><span class="chip off">hot</span><span class="chip off">negative</span><span class="chip on">rust</span><span class="chip on">vest</span><span class="chip on">trust</span><span class="chip off">know</span><span class="chip off">heading</span><span class="chip off">mist</span><span class="chip on">argue</span><span class="chip off">boom</span><span class="chip on">classic</span><span class="chip on">considerable</span><span class="chip off">visit</span><span class="chip off">influence</span><span class="chip on">oneself</span><span class="chip on">night</span><span class="chip on">article</span><span class="chip on">error</span><span class="chip off">goat</span><span class="chip on">comedy</span><span class="chip off">while</span><span class="chip on">blade</span><span class="chip on">microcomputer</span><span class="chip on">execution</span><span class="chip on">contradict</span><span class="chip off">ridiculous</span><span class="chip on">tumble</span><span class="chip off">hate</span><span class="chip on">explanation</span><span class="chip off">jump</span><span class="chip on">battle</span><span class="chip off">soup</span><span class="chip on">radius</span><span class="chip on">optional</span><span class="chip off">lord</span><span class="chip on">elementary</span><span class="chip on">loudly</span><span class="chip on">thrust</span><span class="chip on">liberty</span><span class="chip on">indispensable</span><span class="chip on">bit</span><span class="chip on">prophet</span><span class="chip off">team</span><span class="chip off">eighty</span><span class="chip on">basis</span><span class="chip on">grab</span><span class="chip on">hateful</span><span class="chip on">means</span><span class="chip on">autonomy</span><span class="chip on">elaborate</span><span class="chip on">fax</span><span class="chip on">Portugal</span><span class="chip on">minister</span><span class="chip on">messenger</span><span class="chip on">digest</span><span class="chip off">probe</span><span class="chip on">museum</span><span class="chip on">notwithstanding</span><span class="chip off">throat</span><span class="chip off">superior</span><span class="chip on">hopeful</span><span class="chip off">material</span><span class="chip off">bonus</span><span class="chip on">glitter</span><span class="chip off">tissue</span><span class="chip off">chop</span><span class="chip on">retell</span><span class="chip on">courage</span><span class="chip on">first</span><span class="chip on">investigate</span><span class="chip off">attribute</span><span class="chip on">torture</span><span class="chip on">striking</span><span class="chip off">reign</span><span class="chip off">mayor</span><span class="chip on">lunch</span><span class="chip on">steal</span><span class="chip off">publicity</span><span class="chip off">undoubtedly</span><span class="chip on">the</span><span class="chip on">accommodation</span><span class="chip off">dimension</span><span class="chip on">harmful</span><span class="chip off">prescribe</span><span class="chip off">necessary</span><span class="chip off">praise</span><span class="chip off">unlike</span><span class="chip on">freight</span><span class="chip off">throw</span><span class="chip off">elapse</span><span class="chip on">configuration</span><span class="chip off">sunny</span><span class="chip off">disrupt</span><span class="chip on">retrospect</span><span class="chip on">duration</span><span class="chip on">medicine</span><span class="chip on">convince</span><span class="chip off">depression</span><span class="chip on">float</span><span class="chip on">previously</span><span class="chip on">compress</span><span class="chip on">report</span><span class="chip on">flock</span><span class="chip off">rejoice</span><span class="chip off">half</span><span class="chip off">decent</span><span class="chip off">toilet</span><span class="chip off">glide</span><span class="chip off">unity</span><span class="chip off">rely</span><span class="chip off">saint</span><span class="chip on">degrade</span><span class="chip on">realistic</span><span class="chip off">Africa</span><span class="chip on">discard</span><span class="chip on">highlight</span><span class="chip off">therefore</span><span class="chip on">sour</span><span class="chip off">lap</span><span class="chip off">resistance</span><span class="chip off">shabby</span><span class="chip off">toy</span><span class="chip off">storey</span><span class="chip on">craft</span><span class="chip on">likelihood</span><span class="chip off">coat</span><span class="chip on">electronic</span><span class="chip on">refuse</span><span class="chip off">tourist</span><span class="chip off">gaze</span><span class="chip on">victorious</span><span class="chip on">Australia</span><span class="chip on">although</span><span class="chip off">ankle</span><span class="chip on">thousand</span><span class="chip on">majority</span><span class="chip on">grandson</span><span class="chip on">stain</span><span class="chip on">use</span><span class="chip on">distort</span><span class="chip on">analyse</span><span class="chip on">incline</span><span class="chip on">sophisticated</span><span class="chip on">middle</span><span class="chip off">lofty</span><span class="chip on">every</span><span class="chip off">removal</span><span class="chip on">turnip</span><span class="chip on">vision</span><span class="chip off">oriental</span><span class="chip off">America</span><span class="chip on">enthusiasm</span><span class="chip off">secret</span><span class="chip on">present</span><span class="chip on">run</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-06<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-06<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮/答案开关、单句点击展开译文、阅读进度、回到顶部、锚点展开
+   真题页与真题试卷页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。
+   body[data-remember] 的页面会把「藏译文 / 藏答案」记在本机，翻上一套下一套时保持。 */
 (function () {
   'use strict';
   var body = document.body;
+  var STORE = 'cet6-read-prefs';
+  var remember = body.hasAttribute('data-remember');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TOGGLES = {
+    zh: { cls: 'no-zh', on: '显示译文', off: '隐藏译文' },
+    fill: { cls: 'no-fill', on: '显示答案', off: '隐藏答案' },
+    mark: { cls: 'no-mark', on: '显示高亮', off: '隐藏高亮' }
+  };
+
+  function injectZhHint() {
+    var inner = document.querySelector('.ctrls .inner');
+    if (!inner || !inner.querySelector('[data-act="zh"]')) return;
+    if (!document.querySelector('.sent .zh') || inner.querySelector('.zh-hint')) return;
+    var hint = document.createElement('span');
+    hint.className = 'zh-hint';
+    hint.setAttribute('aria-live', 'polite');
+    hint.textContent = '点击英文句展开单句译文';
+    inner.appendChild(hint);
+  }
+  injectZhHint();
+
+  function clearZhStyle(zh) {
+    if (!zh) return;
+    if (zh._pt) { clearTimeout(zh._pt); zh._pt = 0; }
+    zh.style.height = '';
+    zh.style.overflow = '';
+    zh.style.opacity = '';
+    zh.style.marginTop = '';
+    zh.style.transform = '';
+    zh.style.transition = '';
+  }
+
+  function resetPeeks() {
+    document.querySelectorAll('.sent.peek, .sent.peeking-out').forEach(function (s) {
+      s.classList.remove('peek', 'peeking-out');
+      clearZhStyle(s.querySelector('.zh'));
+    });
+  }
+
+  function toggleSent(sent) {
+    var zh = sent.querySelector('.zh');
+    if (!zh) return;
+    var isOpen = sent.classList.contains('peek') && !sent.classList.contains('peeking-out');
+    if (reduce) {
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.toggle('peek', !isOpen);
+      return;
+    }
+    if (!isOpen) {
+      var startH = sent.classList.contains('peek') ? zh.offsetHeight : 0;
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.add('peek');
+      var targetH = zh.scrollHeight;
+      zh.style.overflow = 'hidden';
+      zh.style.height = startH + 'px';
+      if (startH === 0) {
+        zh.style.opacity = '0';
+        zh.style.marginTop = '0px';
+        zh.style.transform = 'translateY(-4px)';
+      }
+      zh.offsetHeight;
+      zh.style.transition = 'height .28s var(--ease),opacity .24s var(--ease),margin-top .28s var(--ease),transform .28s var(--ease)';
+      zh.style.height = targetH + 'px';
+      zh.style.opacity = '1';
+      zh.style.marginTop = '';
+      zh.style.transform = 'none';
+      zh._pt = setTimeout(function () { clearZhStyle(zh); }, 320);
+    } else {
+      var curH = zh.offsetHeight;
+      clearZhStyle(zh);
+      sent.classList.add('peeking-out');
+      zh.style.overflow = 'hidden';
+      zh.style.height = curH + 'px';
+      zh.style.opacity = '1';
+      zh.style.transform = 'none';
+      zh.offsetHeight;
+      zh.style.transition = 'height .24s var(--ease),opacity .2s var(--ease),margin-top .24s var(--ease),transform .24s var(--ease)';
+      zh.style.height = '0px';
+      zh.style.opacity = '0';
+      zh.style.marginTop = '0px';
+      zh.style.transform = 'translateY(-4px)';
+      zh._pt = setTimeout(function () {
+        sent.classList.remove('peek', 'peeking-out');
+        clearZhStyle(zh);
+      }, 270);
+    }
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     body.classList.toggle('scrolled', y > 6);
+    body.classList.toggle('deep', y > 480);
     var bar = document.querySelector('.rdbar i');
     if (bar) {
       var h = document.documentElement.scrollHeight - innerHeight;
@@ -363,36 +536,80 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 按钮：data-act = zh | mark | open | close */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'zh') {
-      var off = body.classList.toggle('no-zh');
-      b.setAttribute('aria-pressed', String(off));
+  /* 打开/关闭一个开关，并同步按钮的 aria-pressed 与文字 */
+  function apply(key, on) {
+    var t = TOGGLES[key];
+    if (!t) return null;
+    body.classList.toggle(t.cls, !!on);
+    if (key === 'zh' && !on) resetPeeks();
+    var b = document.querySelector('[data-act="' + key + '"]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on));
       var lab = b.querySelector('.lab');
-      if (lab) lab.textContent = off ? '显示译文' : '隐藏译文';
-    } else if (act === 'mark') {
-      var off2 = body.classList.toggle('no-mark');
-      b.setAttribute('aria-pressed', String(off2));
-      var lab2 = b.querySelector('.lab');
-      if (lab2) lab2.textContent = off2 ? '显示高亮' : '隐藏高亮';
-    } else if (act === 'open') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
-    } else if (act === 'close') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
-    } else if (act === 'top') {
+      if (lab) lab.textContent = on ? t.on : t.off;
+    }
+    return !!on;
+  }
+
+  function savePrefs() {
+    if (!remember) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        zh: body.classList.contains('no-zh'),
+        fill: body.classList.contains('no-fill')
+      }));
+    } catch (e) { /* 隐私模式或 file:// 下忽略 */ }
+  }
+
+  function loadPrefs() {
+    if (!remember) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return; }
+    if (!p) return;
+    apply('zh', p.zh);
+    apply('fill', p.fill);
+  }
+  loadPrefs();
+
+  /* 按钮：data-act = zh | fill | mark | open | close | top；吸顶导航的 .topbtn 也回顶；
+     隐藏译文模式下点击英文句切换该句译文 */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('.topbtn') : null;
+    if (tb) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) {
+      var act = b.getAttribute('data-act');
+      if (TOGGLES[act]) {
+        apply(act, !body.classList.contains(TOGGLES[act].cls));
+        savePrefs();
+      } else if (act === 'open') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
+      } else if (act === 'close') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
+      } else if (act === 'top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (body.classList.contains('no-zh')) {
+      if (e.target.closest && e.target.closest('a, button, summary, details, input')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).trim()) return;
+      var sent = e.target.closest ? e.target.closest('.sent') : null;
+      if (sent) toggleSent(sent);
     }
   });
 
-  /* 锚点：展开祖先 details 再滚动 */
+  /* 锚点：展开祖先 details 再滚动（真题原锚点形如 #2023-06-1-A，选择器非法时跳过） */
   function openHash() {
     if (!location.hash) return;
     var el = null;
-    try { el = document.querySelector(location.hash); } catch (err) { return; }
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
     if (!el) return;
     var d = el.closest('details');
     if (d) d.open = true;

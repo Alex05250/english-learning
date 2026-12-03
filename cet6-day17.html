@@ -167,12 +167,16 @@ h1 .l:nth-child(2){animation-delay:.20s}
   color:var(--accent);margin-bottom:18px;
 }
 .rhead h1{
-  font-size:clamp(31px,4.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.038em;
+  font-size:clamp(31px,4.6vw,50px);line-height:1.15;font-weight:600;letter-spacing:-.022em;
   margin-bottom:18px;text-wrap:balance;animation:softIn .8s var(--ease) .08s both;
 }
+.rhead h1 .dim{
+  display:block;margin-top:8px;font-size:.56em;font-weight:600;letter-spacing:-.02em;
+  color:var(--faint);
+}
 .rhead .rlede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.66;letter-spacing:-.005em;
-  max-width:56ch;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;letter-spacing:-.004em;
+  max-width:38em;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
 }
 .rhead .rfact{
   margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -224,7 +228,26 @@ h1 .l:nth-child(2){animation-delay:.20s}
   transition:opacity .3s var(--ease);text-wrap:pretty;
 }
 .zh-empty{color:var(--warn);font-size:12.5px;padding-left:0;border-left-color:transparent}
-body.no-zh .zh{display:none}
+body.no-zh .sent:not(.peek) .zh{display:none}
+body.no-zh .sent{
+  border-radius:10px;margin:0 -10px 10px;padding:5px 10px;cursor:pointer;
+  transition:background .22s var(--ease);
+}
+body.no-zh .sent:last-child{margin-bottom:0}
+@media (hover:hover){
+  body.no-zh .sent:hover{background:var(--fill)}
+}
+body.no-zh .sent:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.no-zh .sent.peek{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.no-zh .sent.peek .zh{
+  display:block;border-left-color:color-mix(in srgb,var(--accent) 48%,transparent);
+}
+.ctrls .zh-hint{
+  font-size:12px;color:var(--faint);letter-spacing:.01em;margin-left:4px;
+  opacity:0;max-width:0;overflow:hidden;white-space:nowrap;pointer-events:none;
+  transition:opacity .26s var(--ease),max-width .3s var(--ease);
+}
+body.no-zh .ctrls .zh-hint{opacity:1;max-width:220px}
 mark{
   background:color-mix(in srgb,var(--accent) 15%,transparent);color:inherit;
   border-radius:2px;padding:0 1.5px;transition:background .3s var(--ease);
@@ -247,9 +270,33 @@ body.no-mark mark{background:transparent;padding:0}
 .bchip.off,.chips .chip.off{background:var(--fill);color:var(--faint);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px}
 .bchip:hover{transform:translateY(-1px)}
 
-/* ───────── 真题页：考期 / 套题 / 文章 ───────── */
+/* ───────── 真题目录页：考期分组 + 套题行 ───────── */
+.sgrp{margin:0 0 clamp(28px,4.4vh,42px)}
+.sgrp:last-child{margin-bottom:0}
+.sgrph{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:0 0 2px;padding:0 6px 12px;border-bottom:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.028em;
+  scroll-margin-top:64px;
+}
+.sgrph .sgmeta{
+  margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);
+  letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.sgrph + .rowline{border-top:none}
+/* 目录行：本页没有左侧编号列（套号已在标题里），两列即可（.list 提权，避免被 site.css 的三列覆盖） */
+.list .rowline{grid-template-columns:1fr auto}
+.list .rowline .rgo{justify-self:end}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stags i{
+  font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em;
+  padding:3px 8px;border-radius:6px;background:var(--fill);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ───────── 单套试卷页：分节跳转 / 文章卡 / 上一套下一套 ───────── */
 .toc{
-  max-width:760px;margin:0 auto;padding:18px 24px 0;
+  max-width:760px;margin:0 auto;padding:20px 24px 0;
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
 }
 .toc a{
@@ -259,36 +306,15 @@ body.no-mark mark{background:transparent;padding:0}
 }
 .toc a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.year{
-  max-width:760px;margin:clamp(34px,5vh,52px) auto 14px;padding:0 24px;
-  font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.03em;
-  display:flex;align-items:center;gap:14px;
+.papers{max-width:808px;margin:0 auto;padding:clamp(20px,3.4vh,30px) 24px 0}
+.art{
+  max-width:760px;margin:0 auto 14px;padding:clamp(22px,3vw,32px) clamp(18px,3.2vw,28px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  scroll-margin-top:112px;
+  transition:box-shadow .4s var(--ease),border-color .3s var(--ease);
 }
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.sets{max-width:760px;margin:0 auto;padding:0 24px 40px}
-details.setblk{
-  border:1px solid var(--line);border-radius:16px;background:var(--card);
-  margin:10px 0;overflow:hidden;transition:box-shadow .35s var(--ease),border-color .3s var(--ease);
-}
-details.setblk:hover{box-shadow:var(--shadow-sm)}
-details.setblk[open]{box-shadow:var(--shadow-sm);border-color:transparent}
-details.setblk > summary{
-  list-style:none;cursor:pointer;padding:17px 24px;display:flex;align-items:center;gap:12px;
-  font-size:14px;font-weight:500;letter-spacing:-.012em;
-}
-details.setblk > summary::-webkit-details-marker{display:none}
-details.setblk > summary::before{
-  content:"";width:6px;height:6px;flex:0 0 auto;margin-top:-3px;
-  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
-  transform:rotate(-45deg);transition:transform .3s var(--ease);
-}
-details.setblk[open] > summary::before{transform:rotate(45deg);margin-top:2px}
-details.setblk > summary .smeta{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
-details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
-
-.art{padding:clamp(22px,3vw,32px) 24px;border-top:1px solid var(--hair)}
-.art:first-of-type{border-top:none}
+.art:last-child{margin-bottom:0}
+.art:hover{box-shadow:var(--shadow-sm);border-color:transparent}
 .art h3{
   font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--sub);
   margin:0 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -299,6 +325,35 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   border-radius:6px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:600;
   margin-right:9px;vertical-align:1px;letter-spacing:.02em;
 }
+/* 隐藏答案：只留点线空位，词与词库都不露底 */
+body.no-fill .fill{
+  color:transparent;background:var(--fill);border-bottom-color:var(--faint);border-radius:3px;
+}
+body.no-fill .bchip.on{background:var(--fill);color:var(--faint);border-color:transparent}
+
+.pager{
+  max-width:760px;margin:0 auto;padding:clamp(26px,4vh,40px) 24px 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.pg{
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);
+  transition:background .26s var(--ease),border-color .26s var(--ease),transform .2s var(--ease);
+}
+.pg:hover{background:var(--fill);border-color:transparent}
+.pg:active{transform:scale(.985)}
+.pg svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--sub);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.pg .pgt{min-width:0}
+.pg .pgt em{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:-.012em}
+.pg .pgt s{
+  display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pg.next{justify-content:flex-end;text-align:right}
+.pg.off{opacity:.42;pointer-events:none;background:transparent;border-style:dashed}
 
 /* 回到顶部 / 底部导航 */
 #topBtn{
@@ -322,6 +377,8 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   transition:background .24s var(--ease),border-color .24s var(--ease),color .24s var(--ease);
 }
 .foot .big:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.foot .flinks{margin-top:14px}
+.foot .flinks a{margin:0 8px}
 
 @media (max-width:640px){
   .ctrls{top:44px;padding:10px 14px}
@@ -330,28 +387,144 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   .rhead{padding-top:34px}
   .passage,.bank,.wordbank,.foot{padding-left:16px;padding-right:16px}
   .toc{padding-left:16px;padding-right:16px}
-  .year,.sets{padding-left:14px;padding-right:14px}
-  details.setblk[open] > summary{top:100px}
+  .papers{padding-left:14px;padding-right:14px}
+  .pager{padding-left:14px;padding-right:14px;gap:8px}
+  .pg{min-height:50px;padding:8px 12px;gap:8px}
+  .pg .pgt s{font-size:10.5px}
+  .art{padding:22px 16px;scroll-margin-top:96px}
+  .sgrph{font-size:17px}
+  .sgrph .sgmeta{font-size:11px}
   .zh{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .rhead h1,.rhead .rlede,.rhead .rfact{animation:none}
+  body.no-zh .sent,.ctrls .zh-hint{transition:none}
 }
+
+/* ── 吸顶导航右上角「回到顶部」：由 read.js 的 body.deep（scrollY>480）控制显隐 ── */
+.nav .topbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s var(--ease),
+             border-color .2s var(--ease),background .2s var(--ease);
+}
+body.deep .nav .topbtn{opacity:1;visibility:visible;transform:none}
+.nav .topbtn:hover{
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+.nav .topbtn:active{transform:scale(.94)}
+.nav .topbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.nav .topbtn{width:30px;height:30px}}
 </style>
 <style>.rhead h1{font-size:clamp(28px,4vw,42px)}</style>
 </head>
 <body>
 <div class="rdbar"><i></i></div><nav class="nav"><a class="navbtn" href="daily.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>每日</a><span class="navtitle">Day 17</span><div class="spacer"></div><a class="lnk" href="cet6.html">主页</a><a class="lnk" href="words.html">词表</a></nav><header class="rhead"><p class="kick">Daily Reading · Day 17</p><h1>From Feast to Famine: Climate, Power, and the Long History of the Table</h1><div class="rfact"><span>2026-09-24</span><span class="ok">词汇嵌入 185/185 · 100%</span><span>external</span></div></header><div class="ctrls"><div class="inner"><button class="btn" data-act="zh" aria-pressed="false"><span class="lab">隐藏译文</span></button><button class="btn" data-act="mark" aria-pressed="false"><span class="lab">隐藏高亮</span></button></div></div><div class="passage">
 <div class="para"><div class="sent"><p class="en">Europe&#x27;s food culture did not emerge at the <mark>dinner</mark> table alone.</p><p class="zh">欧洲的饮食文化从来不是只在餐桌上形成的。</p></div><div class="sent"><p class="en"><mark>Whilst</mark> the <mark>idea</mark> <mark>that</mark> <mark>climate</mark> shapes society <mark>still</mark> <mark>provokes</mark> debate, historians increasingly <mark>value</mark> a <mark>straightforward</mark> insight: the <mark>breadth</mark> of what <mark>folk</mark> <mark>sow</mark>, <mark>sell</mark>, and eat reflects a <mark>gradual</mark> <mark>combination</mark> of weather, power, and custom.</p><p class="zh">尽管“气候塑造社会”这一观点仍有争议，历史学家却日益看重一个朴素的洞见：人们播种、出售和食用之物的广度，反映了天气、权力与习俗的渐进合力。</p></div><div class="sent"><p class="en"><mark>Given</mark> only hand tools and no <mark>fossil</mark> energy, pre-modern farmers were hostages of the sky.</p><p class="zh">前现代农业只有手工工具、没有化石能源，农民几乎是天空的人质。</p></div><div class="sent"><p class="en">A <mark>snowy</mark> <mark>hill</mark> <mark>district</mark>, an <mark>arctic</mark> <mark>chill</mark>, or a sudden <mark>flood</mark> could <mark>jeopardize</mark> an entire <mark>settlement</mark>; <mark>regardless</mark> of <mark>motive</mark>, no <mark>enterprise</mark> could <mark>withstand</mark> <mark>successive</mark> shocks, <mark>plus</mark> one hazard <mark>that</mark> no <mark>protective</mark> measure could <mark>hinder</mark>: a <mark>freeze</mark> <mark>that</mark> came before the harvest.</p><p class="zh">一个多雪的丘陵地区、一次北极寒流，或一场突如其来的洪水，都可能危及整个定居点；无论动机如何，没有哪一家企业能扛住接连不断的冲击，更不用说一种任何防护手段都挡不住的祸患：收获之前到来的霜冻。</p></div><div class="sent"><p class="en">In such a <mark>serious</mark> <mark>climate</mark>, a <mark>rotten</mark> crop would <mark>stop</mark> trade for months.</p><p class="zh">在如此严酷的气候下，一次歉收就能让贸易停摆数月。</p></div><div class="sent"><p class="en"><mark>It</mark> is <mark>certainly</mark> <mark>feasible</mark> to read centuries of history in the <mark>rot</mark> of a grain <mark>pit</mark> or, in a brighter year, in the <mark>bloom</mark> of a wild <mark>strawberry</mark>.</p><p class="zh">要读懂几百年的历史，看一个谷物坑里的腐烂便完全可行——或者在年景好的时候，看一朵野草莓的绽放。</p></div></div><div class="para"><div class="sent"><p class="en">Land and power were <mark>welded</mark> together.</p><p class="zh">土地与权力是焊接在一起的。</p></div><div class="sent"><p class="en">A <mark>king</mark> or a <mark>prince</mark> would <mark>ascend</mark> the <mark>seat</mark> of authority and issue a <mark>charter</mark> to a <mark>municipal</mark> council, <mark>given</mark> broad <mark>assurance</mark> against arbitrary seizure, <mark>whilst</mark> a <mark>queen</mark> or a <mark>princess</mark> might <mark>favour</mark> a monastery with a grant of soil.</p><p class="zh">国王或王子会登上权力宝座，向市政当局颁发特许状，给予其免遭任意征夺的充分保障；而王后或公主则可能恩赐一座修道院一片土地。</p></div><div class="sent"><p class="en"><mark>Successive</mark> monarchs imposed <mark>stiff</mark> levies, <mark>stiff</mark> enough to <mark>cushion</mark> the crown&#x27;s finances for a decade, and launched an <mark>offensive</mark> against common grazing rights.</p><p class="zh">一代又一代君主课以重税——重到足以给王室财政缓冲十年——并向公共放牧权发起侵犯。</p></div><div class="sent"><p class="en"><mark>Soldiers</mark> would <mark>clamp</mark> down <mark>on</mark> any village <mark>that</mark> tried to <mark>quit</mark> <mark>its</mark> <mark>lease</mark>; an <mark>ignorant</mark> tenant who failed to <mark>inherit</mark> even an <mark>eighth</mark> of the family plot had little choice but to <mark>sell</mark>.</p><p class="zh">士兵会镇压任何试图退租的村庄；一个无知的佃户若连祖传田产的八分之一都继承不到，便别无选择，只能变卖。</p></div><div class="sent"><p class="en">In <mark>accord</mark> with old custom, land passed from an <mark>uncle</mark> to a nephew, or from a <mark>bachelor</mark> to his heir.</p><p class="zh">按照古老习俗，土地由叔伯传给侄儿，或由单身汉传给继承人。</p></div><div class="sent"><p class="en"><mark>Cunning</mark> officials <mark>contrived</mark> to <mark>cheat</mark> the <mark>body</mark> of the law, and a <mark>notorious</mark> <mark>robber</mark> baron — a lord in name, a thief in practice — lived off the labour of <mark>others</mark>.</p><p class="zh">狡猾的官吏设法钻法律的空子，而臭名昭著的强盗男爵——名义上的领主、实际上的盗贼——靠他人的劳动为生。</p></div><div class="sent"><p class="en">The <mark>motive</mark> was blunt: grain was an <mark>asset</mark>, land an <mark>enterprise</mark>, and <mark>justice</mark> was <mark>invariably</mark> deferred.</p><p class="zh">动机很直白：谷物是资产，土地是产业，而正义总是被一再推迟。</p></div><div class="sent"><p class="en"><mark>Folk</mark> <mark>solidarity</mark> mattered more than any <mark>charter</mark>; whole communities would <mark>stop</mark> a foreclosure, <mark>accompany</mark> a wronged neighbour to court, and lend <mark>voice</mark> to the voiceless in <mark>tense</mark> negotiations to <mark>settle</mark> the matter.</p><p class="zh">民间的团结比特许状更重要；整个社区会阻止房屋抵卖，陪伴受屈的邻居上法庭，在紧张的谈判中为无声者发声，把事情定下来。</p></div></div><div class="para"><div class="sent"><p class="en">Domestic life centred <mark>on</mark> the <mark>dinner</mark> table.</p><p class="zh">家庭生活以餐桌为中心。</p></div><div class="sent"><p class="en">In a small cottage — a <mark>quilt</mark> <mark>on</mark> the bed, <mark>strong</mark> <mark>wine</mark> warming <mark>on</mark> the <mark>shelf</mark> — a family would <mark>wash</mark> down coarse bread with a <mark>shot</mark> of homemade <mark>liquor</mark> and recount the day.</p><p class="zh">在一间小农舍里——床上铺着棉被，架上温着烈酒——一家人会用自酿烈酒送下粗面包，讲述一天的见闻。</p></div><div class="sent"><p class="en">A <mark>bachelor</mark> <mark>uncle</mark>, <mark>asleep</mark> after the meal, would not stir; a <mark>junior</mark> <mark>assistant</mark> fresh from his apprenticeship would <mark>recite</mark> the prices he had <mark>overheard</mark> in the market in great <mark>detail</mark>, and a <mark>bright</mark> daughter, <mark>specially</mark> attentive, would catch his errors.</p><p class="zh">一位单身汉叔叔饭后睡得沉沉的，一动不动；刚出师的小学徒会把在市场上偷听到的价格一五一十地背出来，而细心又眼尖的女儿会挑出他的错。</p></div><div class="sent"><p class="en">Food was <mark>entertainment</mark> as well as fuel: a <mark>magnificent</mark> banquet at the manor might feature an <mark>orchestra</mark>, <mark>exotic</mark> fruit, <mark>white</mark> sugar, and a <mark>surprise</mark> dish of early strawberries, the whole <mark>splendid</mark> display being one of <mark>superiority</mark> meant to impress.</p><p class="zh">食物既是燃料，也是娱乐：庄园里一场华丽的宴席会有管弦乐、异国水果、白糖，还有一道早熟草莓的惊喜菜，整套排场为的是彰显优越、震慑宾客。</p></div><div class="sent"><p class="en">Such meals helped <mark>integrate</mark> a newcomer into village life.</p><p class="zh">这样的饭食帮助新来者融入乡村生活。</p></div><div class="sent"><p class="en">Yet <mark>grief</mark> and celebration <mark>invariably</mark> accompanied one another.</p><p class="zh">然而悲伤与欢庆总是相伴相生。</p></div><div class="sent"><p class="en">When the <mark>freeze</mark> came early or the <mark>flood</mark> returned, hunger would <mark>hover</mark> at every door like a <mark>wolf</mark>; families <mark>lingered</mark> over the last crust, <mark>accustoming</mark> themselves to smaller portions, and <mark>expected</mark> nothing.</p><p class="zh">当霜冻早至或洪水再来，饥饿便如狼般在每扇门前徘徊；家人守着最后一点面包屑恋恋不舍，让自己习惯更少的份量，不再期待什么。</p></div><div class="sent"><p class="en">The <mark>feeling</mark> was universal: a good harvest was a blessing, a bad one a <mark>curse</mark>; little was <mark>left</mark> to <mark>say</mark>, and a village of starving <mark>folk</mark> was a <mark>sorry</mark> sight indeed.</p><p class="zh">这种感受人皆有之：丰收是福，歉收是祸；人们已无话可说，村民挨饿的村庄确实是一幅惨景。</p></div></div><div class="para"><div class="sent"><p class="en">Knowledge travelled with the food.</p><p class="zh">知识随食物一起流动。</p></div><div class="sent"><p class="en"><mark>Anonymous</mark> monks copied recipe <mark>manuscripts</mark> in careful <mark>grammatical</mark> Latin, and the <mark>grammar</mark> of their kitchen notes was often poor, yet their <mark>reflections</mark> <mark>on</mark> diet were <mark>eloquent</mark>.</p><p class="zh">匿名的修士用严谨的拉丁文法抄写食谱手稿；他们厨房笔记的文法往往糟糕，但对饮食的思考却雄辩有力。</p></div><div class="sent"><p class="en">One <mark>section</mark> of a merchant&#x27;s register might <mark>facilitate</mark> honest trade; another, <mark>divorced</mark> from any moral purpose, merely recorded debts.</p><p class="zh">商人账簿的一部分或可促进诚实交易；另一部分与道德目的脱节，只是记录债务。</p></div><div class="sent"><p class="en">Physicians wrote dietaries for <mark>kings</mark> and <mark>athletes</mark> alike, while magistrates, <mark>aided</mark> by standard weights, tried to <mark>recognize</mark> a false measure before <mark>it</mark> could <mark>cheat</mark> the <mark>ignorant</mark>.</p><p class="zh">医生为国王和运动员开出饮食处方，而地方法官借助标准砝码，试图在虚假的量具骗到无知者之前识破它。</p></div><div class="sent"><p class="en">Records from an <mark>October</mark> fair in a town <mark>on</mark> the <mark>coast</mark> list fines for a trader <mark>selling</mark> <mark>rotten</mark> flour mixed with good — fraud was then regarded as an <mark>evil</mark> to be purged, and the official who <mark>detected</mark> <mark>it</mark> was praised.</p><p class="zh">沿海某镇十月集市的记录列有对一名商贩的罚款，他把霉变面粉掺进好面粉里卖——欺诈在当时被视为必须清除的恶行，查办它的官员受到褒奖。</p></div><div class="sent"><p class="en"><mark>Prior</mark> to such documents we hold only fragments: a price <mark>normally</mark> quoted in shillings, <mark>overheard</mark> here, a figure there.</p><p class="zh">在这类文献之前，我们只掌握碎片：这里偶然听到的一个价格，那里记下的一个数字。</p></div><div class="sent"><p class="en"><mark>Later</mark> ages <mark>likewise</mark> had to separate the <mark>usage</mark> of bread in the <mark>upper</mark> regions of law from the crust <mark>on</mark> the poor man&#x27;s table.</p><p class="zh">后世同样必须把法律上层的“面包”与穷人桌上的面包皮区分开来。</p></div></div><div class="para"><div class="sent"><p class="en">Trade nevertheless <mark>flourished</mark>.</p><p class="zh">贸易依然繁荣。</p></div><div class="sent"><p class="en"><mark>On</mark> the <mark>coast</mark> and in the <mark>outskirt</mark> markets of great cities, merchants would <mark>sell</mark> <mark>subsidiary</mark> crops — turnips, cabbage, and <mark>strawberry</mark> preserves — alongside <mark>exotic</mark> spices from the East.</p><p class="zh">在沿海和大城市的边缘市场，商贩出售辅助作物——芜菁、卷心菜和草莓酱——以及来自东方的异国香料。</p></div><div class="sent"><p class="en">A <mark>mobile</mark> trader prospered <mark>on</mark> sound market <mark>intelligence</mark>, knowing which <mark>flood</mark> had ruined which crop, and could <mark>still</mark> <mark>make</mark> a <mark>tidy</mark> profit at his <mark>pitch</mark>; a trader <mark>flush</mark> with cash might expand at once.</p><p class="zh">行商靠可靠的市场情报获利，知道哪场洪水毁了哪块地的庄稼，仍能在自己的摊位上赚到可观利润；手头现金充裕的商贩则可能立刻扩张。</p></div><div class="sent"><p class="en">A <mark>solo</mark> journey, however, carried real <mark>danger</mark>.</p><p class="zh">然而独自出行风险很大。</p></div><div class="sent"><p class="en"><mark>Robbers</mark> waited in the <mark>shade</mark> of the woods, ready to <mark>assault</mark> a merchant, strip him to the <mark>skin</mark>, and leave him with an <mark>injury</mark> from which he might <mark>badly</mark> suffer — a misfortune <mark>that</mark> fell like an <mark>arrow</mark>.</p><p class="zh">强盗埋伏在林荫深处，准备袭击商贩，把他剥得精光，再留他一处足以吃尽苦头的伤——一场如箭矢般落下的横祸。</p></div><div class="sent"><p class="en">Cities appointed <mark>specially</mark> trained guards and <mark>fixed</mark> the <mark>timetable</mark> of the weekly market: <mark>five</mark> days of trade then two of rest, a rhythm <mark>normally</mark> <mark>settled</mark> by <mark>charter</mark>, <mark>regardless</mark> of weather.</p><p class="zh">城市派驻专门训练的卫兵，并固定每周集市的时间表：五天交易、两天休息，这一节奏通常由特许状确定，风雨无阻。</p></div><div class="sent"><p class="en"><mark>Business</mark> rested <mark>on</mark> trust, a <mark>central</mark> <mark>component</mark> of every bargain; <mark>funds</mark> were lent <mark>on</mark> a handshake, a <mark>lease</mark> sealed in wax, and a good name was a merchant&#x27;s finest <mark>asset</mark>.</p><p class="zh">生意建立在信任之上，它是每笔交易的核心要素；资金凭握手借出，租约以蜡封缄，好名声是商贩最宝贵的资产。</p></div><div class="sent"><p class="en">An <mark>emergency</mark> might force a sale, a <mark>flood</mark> could <mark>postpone</mark> the <mark>October</mark> fair, and one <mark>accident</mark> or one public lie could ruin a house.</p><p class="zh">一场急用可能逼人变卖，一场洪水可能推迟十月集市，一次事故或一句当众的谎言就可能毁掉一个家族。</p></div><div class="sent"><p class="en"><mark>Those</mark> who could not <mark>withstand</mark> the risks <mark>quit</mark> the road and took a plot; <mark>those</mark> who <mark>stayed</mark> <mark>succeeded</mark> <mark>on</mark> a <mark>combination</mark> of courage, luck, and the goodwill of <mark>other</mark> <mark>folk</mark>.</p><p class="zh">扛不住风险的人退出行商之路，去耕一块地；留下来的则凭勇气、运气和其他乡亲的善意取得成功。</p></div></div><div class="para"><div class="sent"><p class="en">The modern age broke the pattern.</p><p class="zh">现代打破了这一格局。</p></div><div class="sent"><p class="en">Measured first in <mark>horsepower</mark> and <mark>later</mark> in <mark>amperes</mark>, <mark>advanced</mark> machinery freed humanity from the tyranny of weather: refrigeration stretched the <mark>shelf</mark> life of food, refrigerated ships and undersea <mark>cables</mark> knit the <mark>coast</mark> of one continent to the farms of another, and <mark>aviation</mark> shrank the world further <mark>still</mark>.</p><p class="zh">先以马力、后以安培计量的先进机械把人类从天气的暴政下解放出来：冷藏拉长了食物的保鲜期，冷藏船和海底电缆把一个大陆的海岸与另一片大陆的农场编织在一起，航空更让世界进一步缩小。</p></div><div class="sent"><p class="en"><mark>Apart</mark> from these gains, science won a quiet victory over the unseen <mark>organism</mark> <mark>that</mark> <mark>rots</mark> food in transit.</p><p class="zh">除了这些收益，科学还悄然战胜了让食物在运输途中腐烂的、肉眼难见的微生物。</p></div><div class="sent"><p class="en"><mark>Synthetic</mark> fertilizer and the study of the <mark>genes</mark> of wheat ended the ancient fear of a <mark>rotten</mark> harvest; <mark>smog</mark>, not frost, became the <mark>danger</mark> of the <mark>upper</mark> city, and a bad year need no longer mean hunger.</p><p class="zh">合成肥料与小麦基因研究终结了对霉变歉收的古老恐惧；雾霾——而非霜冻——成了上城的危险，坏年景不再意味着饥饿。</p></div><div class="sent"><p class="en">Yet the old <mark>grief</mark> did not vanish.</p><p class="zh">但旧日的悲伤并未消失。</p></div><div class="sent"><p class="en">Famines remain within living memory in <mark>other</mark> <mark>districts</mark>, and <mark>climate</mark> change now <mark>jeopardizes</mark> harvests anew; <mark>it</mark> would be <mark>useless</mark> to <mark>expect</mark> technology alone to <mark>stop</mark> <mark>it</mark>.</p><p class="zh">饥荒在另一些地区人们的记忆中依然鲜活，气候变化如今再次危及收成；单靠技术来阻止它是徒劳的。</p></div><div class="sent"><p class="en">The lesson of the past is <mark>intrinsic</mark> and <mark>central</mark>: food is never a matter of grain alone.</p><p class="zh">历史的教训内在而根本：食物从来不只是谷物的问题。</p></div><div class="sent"><p class="en">A wise policy must combine <mark>enterprise</mark> with <mark>justice</mark> and ambition with a <mark>tolerant</mark> regard for <mark>those</mark> who <mark>still</mark> <mark>sleep</mark> with an empty stomach beneath a thin <mark>quilt</mark>.</p><p class="zh">明智的政策必须把企业与正义结合起来，把雄心与对那些仍盖着薄被空腹入睡之人的宽容关怀结合起来。</p></div></div>
-</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">left</span><span class="chip on">assurance</span><span class="chip on">withstand</span><span class="chip on">pitch</span><span class="chip on">climate</span><span class="chip on">hill</span><span class="chip on">idea</span><span class="chip on">robber</span><span class="chip on">dinner</span><span class="chip on">cushion</span><span class="chip on">quit</span><span class="chip on">inherit</span><span class="chip on">hover</span><span class="chip on">stiff</span><span class="chip on">magnificent</span><span class="chip on">bachelor</span><span class="chip on">cunning</span><span class="chip on">assault</span><span class="chip on">stop</span><span class="chip on">invariably</span><span class="chip on">snowy</span><span class="chip on">horsepower</span><span class="chip on">that</span><span class="chip on">fix</span><span class="chip on">business</span><span class="chip on">lease</span><span class="chip on">timetable</span><span class="chip on">soldier</span><span class="chip on">value</span><span class="chip on">integrate</span><span class="chip on">stay</span><span class="chip on">clamp</span><span class="chip on">enterprise</span><span class="chip on">mobile</span><span class="chip on">skin</span><span class="chip on">whilst</span><span class="chip on">prince</span><span class="chip on">motive</span><span class="chip on">succeed</span><span class="chip on">later</span><span class="chip on">sleep</span><span class="chip on">given</span><span class="chip on">ascend</span><span class="chip on">grammar</span><span class="chip on">notorious</span><span class="chip on">solo</span><span class="chip on">normally</span><span class="chip on">strong</span><span class="chip on">grammatical</span><span class="chip on">feeling</span><span class="chip on">solidarity</span><span class="chip on">settle</span><span class="chip on">body</span><span class="chip on">make</span><span class="chip on">asset</span><span class="chip on">gradual</span><span class="chip on">intelligence</span><span class="chip on">section</span><span class="chip on">straightforward</span><span class="chip on">facilitate</span><span class="chip on">divorce</span><span class="chip on">shade</span><span class="chip on">queen</span><span class="chip on">charter</span><span class="chip on">aviation</span><span class="chip on">municipal</span><span class="chip on">eighth</span><span class="chip on">sorry</span><span class="chip on">entertainment</span><span class="chip on">shot</span><span class="chip on">emergency</span><span class="chip on">on</span><span class="chip on">chill</span><span class="chip on">white</span><span class="chip on">wolf</span><span class="chip on">asleep</span><span class="chip on">contrive</span><span class="chip on">aid</span><span class="chip on">district</span><span class="chip on">tense</span><span class="chip on">accompany</span><span class="chip on">freeze</span><span class="chip on">anonymous</span><span class="chip on">recognize</span><span class="chip on">those</span><span class="chip on">accustom</span><span class="chip on">smog</span><span class="chip on">voice</span><span class="chip on">wash</span><span class="chip on">jeopardize</span><span class="chip on">breadth</span><span class="chip on">protective</span><span class="chip on">superiority</span><span class="chip on">favour</span><span class="chip on">linger</span><span class="chip on">tolerant</span><span class="chip on">it</span><span class="chip on">tidy</span><span class="chip on">sow</span><span class="chip on">manuscript</span><span class="chip on">accord</span><span class="chip on">October</span><span class="chip on">postpone</span><span class="chip on">detail</span><span class="chip on">intrinsic</span><span class="chip on">outskirt</span><span class="chip on">ignorant</span><span class="chip on">junior</span><span class="chip on">apart</span><span class="chip on">assistant</span><span class="chip on">useless</span><span class="chip on">ampere</span><span class="chip on">recite</span><span class="chip on">surprise</span><span class="chip on">seat</span><span class="chip on">reflection</span><span class="chip on">sell</span><span class="chip on">overhear</span><span class="chip on">offensive</span><span class="chip on">cable</span><span class="chip on">detect</span><span class="chip on">plus</span><span class="chip on">settlement</span><span class="chip on">flood</span><span class="chip on">regardless</span><span class="chip on">successive</span><span class="chip on">rotten</span><span class="chip on">arctic</span><span class="chip on">say</span><span class="chip on">flush</span><span class="chip on">specially</span><span class="chip on">upper</span><span class="chip on">pit</span><span class="chip on">advanced</span><span class="chip on">weld</span><span class="chip on">gene</span><span class="chip on">other</span><span class="chip on">organism</span><span class="chip on">coast</span><span class="chip on">fund</span><span class="chip on">orchestra</span><span class="chip on">exotic</span><span class="chip on">component</span><span class="chip on">uncle</span><span class="chip on">still</span><span class="chip on">accident</span><span class="chip on">danger</span><span class="chip on">rot</span><span class="chip on">folk</span><span class="chip on">splendid</span><span class="chip on">quilt</span><span class="chip on">injury</span><span class="chip on">arrow</span><span class="chip on">central</span><span class="chip on">justice</span><span class="chip on">liquor</span><span class="chip on">eloquent</span><span class="chip on">flourish</span><span class="chip on">badly</span><span class="chip on">cheat</span><span class="chip on">curse</span><span class="chip on">serious</span><span class="chip on">provoke</span><span class="chip on">bright</span><span class="chip on">king</span><span class="chip on">athlete</span><span class="chip on">five</span><span class="chip on">certainly</span><span class="chip on">synthetic</span><span class="chip on">evil</span><span class="chip on">usage</span><span class="chip on">combination</span><span class="chip on">grief</span><span class="chip on">princess</span><span class="chip on">bloom</span><span class="chip on">shelf</span><span class="chip on">wine</span><span class="chip on">prior</span><span class="chip on">subsidiary</span><span class="chip on">strawberry</span><span class="chip on">hinder</span><span class="chip on">expect</span><span class="chip on">likewise</span><span class="chip on">feasible</span><span class="chip on">fossil</span></div></div><footer class="foot">原文：卡片机自动生成 · mimo-v2.6-pro (Hermes direct) · 2026-09-24<br>逐句译文：external · 2026-09-24<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮开关、阅读进度、回到顶部、锚点展开
-   真题页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。 */
+</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">left</span><span class="chip on">assurance</span><span class="chip on">withstand</span><span class="chip on">pitch</span><span class="chip on">climate</span><span class="chip on">hill</span><span class="chip on">idea</span><span class="chip on">robber</span><span class="chip on">dinner</span><span class="chip on">cushion</span><span class="chip on">quit</span><span class="chip on">inherit</span><span class="chip on">hover</span><span class="chip on">stiff</span><span class="chip on">magnificent</span><span class="chip on">bachelor</span><span class="chip on">cunning</span><span class="chip on">assault</span><span class="chip on">stop</span><span class="chip on">invariably</span><span class="chip on">snowy</span><span class="chip on">horsepower</span><span class="chip on">that</span><span class="chip on">fix</span><span class="chip on">business</span><span class="chip on">lease</span><span class="chip on">timetable</span><span class="chip on">soldier</span><span class="chip on">value</span><span class="chip on">integrate</span><span class="chip on">stay</span><span class="chip on">clamp</span><span class="chip on">enterprise</span><span class="chip on">mobile</span><span class="chip on">skin</span><span class="chip on">whilst</span><span class="chip on">prince</span><span class="chip on">motive</span><span class="chip on">succeed</span><span class="chip on">later</span><span class="chip on">sleep</span><span class="chip on">given</span><span class="chip on">ascend</span><span class="chip on">grammar</span><span class="chip on">notorious</span><span class="chip on">solo</span><span class="chip on">normally</span><span class="chip on">strong</span><span class="chip on">grammatical</span><span class="chip on">feeling</span><span class="chip on">solidarity</span><span class="chip on">settle</span><span class="chip on">body</span><span class="chip on">make</span><span class="chip on">asset</span><span class="chip on">gradual</span><span class="chip on">intelligence</span><span class="chip on">section</span><span class="chip on">straightforward</span><span class="chip on">facilitate</span><span class="chip on">divorce</span><span class="chip on">shade</span><span class="chip on">queen</span><span class="chip on">charter</span><span class="chip on">aviation</span><span class="chip on">municipal</span><span class="chip on">eighth</span><span class="chip on">sorry</span><span class="chip on">entertainment</span><span class="chip on">shot</span><span class="chip on">emergency</span><span class="chip on">on</span><span class="chip on">chill</span><span class="chip on">white</span><span class="chip on">wolf</span><span class="chip on">asleep</span><span class="chip on">contrive</span><span class="chip on">aid</span><span class="chip on">district</span><span class="chip on">tense</span><span class="chip on">accompany</span><span class="chip on">freeze</span><span class="chip on">anonymous</span><span class="chip on">recognize</span><span class="chip on">those</span><span class="chip on">accustom</span><span class="chip on">smog</span><span class="chip on">voice</span><span class="chip on">wash</span><span class="chip on">jeopardize</span><span class="chip on">breadth</span><span class="chip on">protective</span><span class="chip on">superiority</span><span class="chip on">favour</span><span class="chip on">linger</span><span class="chip on">tolerant</span><span class="chip on">it</span><span class="chip on">tidy</span><span class="chip on">sow</span><span class="chip on">manuscript</span><span class="chip on">accord</span><span class="chip on">October</span><span class="chip on">postpone</span><span class="chip on">detail</span><span class="chip on">intrinsic</span><span class="chip on">outskirt</span><span class="chip on">ignorant</span><span class="chip on">junior</span><span class="chip on">apart</span><span class="chip on">assistant</span><span class="chip on">useless</span><span class="chip on">ampere</span><span class="chip on">recite</span><span class="chip on">surprise</span><span class="chip on">seat</span><span class="chip on">reflection</span><span class="chip on">sell</span><span class="chip on">overhear</span><span class="chip on">offensive</span><span class="chip on">cable</span><span class="chip on">detect</span><span class="chip on">plus</span><span class="chip on">settlement</span><span class="chip on">flood</span><span class="chip on">regardless</span><span class="chip on">successive</span><span class="chip on">rotten</span><span class="chip on">arctic</span><span class="chip on">say</span><span class="chip on">flush</span><span class="chip on">specially</span><span class="chip on">upper</span><span class="chip on">pit</span><span class="chip on">advanced</span><span class="chip on">weld</span><span class="chip on">gene</span><span class="chip on">other</span><span class="chip on">organism</span><span class="chip on">coast</span><span class="chip on">fund</span><span class="chip on">orchestra</span><span class="chip on">exotic</span><span class="chip on">component</span><span class="chip on">uncle</span><span class="chip on">still</span><span class="chip on">accident</span><span class="chip on">danger</span><span class="chip on">rot</span><span class="chip on">folk</span><span class="chip on">splendid</span><span class="chip on">quilt</span><span class="chip on">injury</span><span class="chip on">arrow</span><span class="chip on">central</span><span class="chip on">justice</span><span class="chip on">liquor</span><span class="chip on">eloquent</span><span class="chip on">flourish</span><span class="chip on">badly</span><span class="chip on">cheat</span><span class="chip on">curse</span><span class="chip on">serious</span><span class="chip on">provoke</span><span class="chip on">bright</span><span class="chip on">king</span><span class="chip on">athlete</span><span class="chip on">five</span><span class="chip on">certainly</span><span class="chip on">synthetic</span><span class="chip on">evil</span><span class="chip on">usage</span><span class="chip on">combination</span><span class="chip on">grief</span><span class="chip on">princess</span><span class="chip on">bloom</span><span class="chip on">shelf</span><span class="chip on">wine</span><span class="chip on">prior</span><span class="chip on">subsidiary</span><span class="chip on">strawberry</span><span class="chip on">hinder</span><span class="chip on">expect</span><span class="chip on">likewise</span><span class="chip on">feasible</span><span class="chip on">fossil</span></div></div><footer class="foot">原文：卡片机自动生成 · mimo-v2.6-pro (Hermes direct) · 2026-09-24<br>逐句译文：external · 2026-09-24<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮/答案开关、单句点击展开译文、阅读进度、回到顶部、锚点展开
+   真题页与真题试卷页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。
+   body[data-remember] 的页面会把「藏译文 / 藏答案」记在本机，翻上一套下一套时保持。 */
 (function () {
   'use strict';
   var body = document.body;
+  var STORE = 'cet6-read-prefs';
+  var remember = body.hasAttribute('data-remember');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TOGGLES = {
+    zh: { cls: 'no-zh', on: '显示译文', off: '隐藏译文' },
+    fill: { cls: 'no-fill', on: '显示答案', off: '隐藏答案' },
+    mark: { cls: 'no-mark', on: '显示高亮', off: '隐藏高亮' }
+  };
+
+  function injectZhHint() {
+    var inner = document.querySelector('.ctrls .inner');
+    if (!inner || !inner.querySelector('[data-act="zh"]')) return;
+    if (!document.querySelector('.sent .zh') || inner.querySelector('.zh-hint')) return;
+    var hint = document.createElement('span');
+    hint.className = 'zh-hint';
+    hint.setAttribute('aria-live', 'polite');
+    hint.textContent = '点击英文句展开单句译文';
+    inner.appendChild(hint);
+  }
+  injectZhHint();
+
+  function clearZhStyle(zh) {
+    if (!zh) return;
+    if (zh._pt) { clearTimeout(zh._pt); zh._pt = 0; }
+    zh.style.height = '';
+    zh.style.overflow = '';
+    zh.style.opacity = '';
+    zh.style.marginTop = '';
+    zh.style.transform = '';
+    zh.style.transition = '';
+  }
+
+  function resetPeeks() {
+    document.querySelectorAll('.sent.peek, .sent.peeking-out').forEach(function (s) {
+      s.classList.remove('peek', 'peeking-out');
+      clearZhStyle(s.querySelector('.zh'));
+    });
+  }
+
+  function toggleSent(sent) {
+    var zh = sent.querySelector('.zh');
+    if (!zh) return;
+    var isOpen = sent.classList.contains('peek') && !sent.classList.contains('peeking-out');
+    if (reduce) {
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.toggle('peek', !isOpen);
+      return;
+    }
+    if (!isOpen) {
+      var startH = sent.classList.contains('peek') ? zh.offsetHeight : 0;
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.add('peek');
+      var targetH = zh.scrollHeight;
+      zh.style.overflow = 'hidden';
+      zh.style.height = startH + 'px';
+      if (startH === 0) {
+        zh.style.opacity = '0';
+        zh.style.marginTop = '0px';
+        zh.style.transform = 'translateY(-4px)';
+      }
+      zh.offsetHeight;
+      zh.style.transition = 'height .28s var(--ease),opacity .24s var(--ease),margin-top .28s var(--ease),transform .28s var(--ease)';
+      zh.style.height = targetH + 'px';
+      zh.style.opacity = '1';
+      zh.style.marginTop = '';
+      zh.style.transform = 'none';
+      zh._pt = setTimeout(function () { clearZhStyle(zh); }, 320);
+    } else {
+      var curH = zh.offsetHeight;
+      clearZhStyle(zh);
+      sent.classList.add('peeking-out');
+      zh.style.overflow = 'hidden';
+      zh.style.height = curH + 'px';
+      zh.style.opacity = '1';
+      zh.style.transform = 'none';
+      zh.offsetHeight;
+      zh.style.transition = 'height .24s var(--ease),opacity .2s var(--ease),margin-top .24s var(--ease),transform .24s var(--ease)';
+      zh.style.height = '0px';
+      zh.style.opacity = '0';
+      zh.style.marginTop = '0px';
+      zh.style.transform = 'translateY(-4px)';
+      zh._pt = setTimeout(function () {
+        sent.classList.remove('peek', 'peeking-out');
+        clearZhStyle(zh);
+      }, 270);
+    }
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     body.classList.toggle('scrolled', y > 6);
+    body.classList.toggle('deep', y > 480);
     var bar = document.querySelector('.rdbar i');
     if (bar) {
       var h = document.documentElement.scrollHeight - innerHeight;
@@ -363,36 +536,80 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 按钮：data-act = zh | mark | open | close */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'zh') {
-      var off = body.classList.toggle('no-zh');
-      b.setAttribute('aria-pressed', String(off));
+  /* 打开/关闭一个开关，并同步按钮的 aria-pressed 与文字 */
+  function apply(key, on) {
+    var t = TOGGLES[key];
+    if (!t) return null;
+    body.classList.toggle(t.cls, !!on);
+    if (key === 'zh' && !on) resetPeeks();
+    var b = document.querySelector('[data-act="' + key + '"]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on));
       var lab = b.querySelector('.lab');
-      if (lab) lab.textContent = off ? '显示译文' : '隐藏译文';
-    } else if (act === 'mark') {
-      var off2 = body.classList.toggle('no-mark');
-      b.setAttribute('aria-pressed', String(off2));
-      var lab2 = b.querySelector('.lab');
-      if (lab2) lab2.textContent = off2 ? '显示高亮' : '隐藏高亮';
-    } else if (act === 'open') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
-    } else if (act === 'close') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
-    } else if (act === 'top') {
+      if (lab) lab.textContent = on ? t.on : t.off;
+    }
+    return !!on;
+  }
+
+  function savePrefs() {
+    if (!remember) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        zh: body.classList.contains('no-zh'),
+        fill: body.classList.contains('no-fill')
+      }));
+    } catch (e) { /* 隐私模式或 file:// 下忽略 */ }
+  }
+
+  function loadPrefs() {
+    if (!remember) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return; }
+    if (!p) return;
+    apply('zh', p.zh);
+    apply('fill', p.fill);
+  }
+  loadPrefs();
+
+  /* 按钮：data-act = zh | fill | mark | open | close | top；吸顶导航的 .topbtn 也回顶；
+     隐藏译文模式下点击英文句切换该句译文 */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('.topbtn') : null;
+    if (tb) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) {
+      var act = b.getAttribute('data-act');
+      if (TOGGLES[act]) {
+        apply(act, !body.classList.contains(TOGGLES[act].cls));
+        savePrefs();
+      } else if (act === 'open') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
+      } else if (act === 'close') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
+      } else if (act === 'top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (body.classList.contains('no-zh')) {
+      if (e.target.closest && e.target.closest('a, button, summary, details, input')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).trim()) return;
+      var sent = e.target.closest ? e.target.closest('.sent') : null;
+      if (sent) toggleSent(sent);
     }
   });
 
-  /* 锚点：展开祖先 details 再滚动 */
+  /* 锚点：展开祖先 details 再滚动（真题原锚点形如 #2023-06-1-A，选择器非法时跳过） */
   function openHash() {
     if (!location.hash) return;
     var el = null;
-    try { el = document.querySelector(location.hash); } catch (err) { return; }
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
     if (!el) return;
     var d = el.closest('details');
     if (d) d.open = true;

@@ -167,12 +167,16 @@ h1 .l:nth-child(2){animation-delay:.20s}
   color:var(--accent);margin-bottom:18px;
 }
 .rhead h1{
-  font-size:clamp(31px,4.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.038em;
+  font-size:clamp(31px,4.6vw,50px);line-height:1.15;font-weight:600;letter-spacing:-.022em;
   margin-bottom:18px;text-wrap:balance;animation:softIn .8s var(--ease) .08s both;
 }
+.rhead h1 .dim{
+  display:block;margin-top:8px;font-size:.56em;font-weight:600;letter-spacing:-.02em;
+  color:var(--faint);
+}
 .rhead .rlede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.66;letter-spacing:-.005em;
-  max-width:56ch;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;letter-spacing:-.004em;
+  max-width:38em;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
 }
 .rhead .rfact{
   margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -224,7 +228,26 @@ h1 .l:nth-child(2){animation-delay:.20s}
   transition:opacity .3s var(--ease);text-wrap:pretty;
 }
 .zh-empty{color:var(--warn);font-size:12.5px;padding-left:0;border-left-color:transparent}
-body.no-zh .zh{display:none}
+body.no-zh .sent:not(.peek) .zh{display:none}
+body.no-zh .sent{
+  border-radius:10px;margin:0 -10px 10px;padding:5px 10px;cursor:pointer;
+  transition:background .22s var(--ease);
+}
+body.no-zh .sent:last-child{margin-bottom:0}
+@media (hover:hover){
+  body.no-zh .sent:hover{background:var(--fill)}
+}
+body.no-zh .sent:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.no-zh .sent.peek{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.no-zh .sent.peek .zh{
+  display:block;border-left-color:color-mix(in srgb,var(--accent) 48%,transparent);
+}
+.ctrls .zh-hint{
+  font-size:12px;color:var(--faint);letter-spacing:.01em;margin-left:4px;
+  opacity:0;max-width:0;overflow:hidden;white-space:nowrap;pointer-events:none;
+  transition:opacity .26s var(--ease),max-width .3s var(--ease);
+}
+body.no-zh .ctrls .zh-hint{opacity:1;max-width:220px}
 mark{
   background:color-mix(in srgb,var(--accent) 15%,transparent);color:inherit;
   border-radius:2px;padding:0 1.5px;transition:background .3s var(--ease);
@@ -247,9 +270,33 @@ body.no-mark mark{background:transparent;padding:0}
 .bchip.off,.chips .chip.off{background:var(--fill);color:var(--faint);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px}
 .bchip:hover{transform:translateY(-1px)}
 
-/* ───────── 真题页：考期 / 套题 / 文章 ───────── */
+/* ───────── 真题目录页：考期分组 + 套题行 ───────── */
+.sgrp{margin:0 0 clamp(28px,4.4vh,42px)}
+.sgrp:last-child{margin-bottom:0}
+.sgrph{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:0 0 2px;padding:0 6px 12px;border-bottom:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.028em;
+  scroll-margin-top:64px;
+}
+.sgrph .sgmeta{
+  margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);
+  letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.sgrph + .rowline{border-top:none}
+/* 目录行：本页没有左侧编号列（套号已在标题里），两列即可（.list 提权，避免被 site.css 的三列覆盖） */
+.list .rowline{grid-template-columns:1fr auto}
+.list .rowline .rgo{justify-self:end}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stags i{
+  font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em;
+  padding:3px 8px;border-radius:6px;background:var(--fill);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ───────── 单套试卷页：分节跳转 / 文章卡 / 上一套下一套 ───────── */
 .toc{
-  max-width:760px;margin:0 auto;padding:18px 24px 0;
+  max-width:760px;margin:0 auto;padding:20px 24px 0;
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
 }
 .toc a{
@@ -259,36 +306,15 @@ body.no-mark mark{background:transparent;padding:0}
 }
 .toc a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.year{
-  max-width:760px;margin:clamp(34px,5vh,52px) auto 14px;padding:0 24px;
-  font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.03em;
-  display:flex;align-items:center;gap:14px;
+.papers{max-width:808px;margin:0 auto;padding:clamp(20px,3.4vh,30px) 24px 0}
+.art{
+  max-width:760px;margin:0 auto 14px;padding:clamp(22px,3vw,32px) clamp(18px,3.2vw,28px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  scroll-margin-top:112px;
+  transition:box-shadow .4s var(--ease),border-color .3s var(--ease);
 }
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.sets{max-width:760px;margin:0 auto;padding:0 24px 40px}
-details.setblk{
-  border:1px solid var(--line);border-radius:16px;background:var(--card);
-  margin:10px 0;overflow:hidden;transition:box-shadow .35s var(--ease),border-color .3s var(--ease);
-}
-details.setblk:hover{box-shadow:var(--shadow-sm)}
-details.setblk[open]{box-shadow:var(--shadow-sm);border-color:transparent}
-details.setblk > summary{
-  list-style:none;cursor:pointer;padding:17px 24px;display:flex;align-items:center;gap:12px;
-  font-size:14px;font-weight:500;letter-spacing:-.012em;
-}
-details.setblk > summary::-webkit-details-marker{display:none}
-details.setblk > summary::before{
-  content:"";width:6px;height:6px;flex:0 0 auto;margin-top:-3px;
-  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
-  transform:rotate(-45deg);transition:transform .3s var(--ease);
-}
-details.setblk[open] > summary::before{transform:rotate(45deg);margin-top:2px}
-details.setblk > summary .smeta{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
-details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
-
-.art{padding:clamp(22px,3vw,32px) 24px;border-top:1px solid var(--hair)}
-.art:first-of-type{border-top:none}
+.art:last-child{margin-bottom:0}
+.art:hover{box-shadow:var(--shadow-sm);border-color:transparent}
 .art h3{
   font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--sub);
   margin:0 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -299,6 +325,35 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   border-radius:6px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:600;
   margin-right:9px;vertical-align:1px;letter-spacing:.02em;
 }
+/* 隐藏答案：只留点线空位，词与词库都不露底 */
+body.no-fill .fill{
+  color:transparent;background:var(--fill);border-bottom-color:var(--faint);border-radius:3px;
+}
+body.no-fill .bchip.on{background:var(--fill);color:var(--faint);border-color:transparent}
+
+.pager{
+  max-width:760px;margin:0 auto;padding:clamp(26px,4vh,40px) 24px 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.pg{
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);
+  transition:background .26s var(--ease),border-color .26s var(--ease),transform .2s var(--ease);
+}
+.pg:hover{background:var(--fill);border-color:transparent}
+.pg:active{transform:scale(.985)}
+.pg svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--sub);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.pg .pgt{min-width:0}
+.pg .pgt em{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:-.012em}
+.pg .pgt s{
+  display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pg.next{justify-content:flex-end;text-align:right}
+.pg.off{opacity:.42;pointer-events:none;background:transparent;border-style:dashed}
 
 /* 回到顶部 / 底部导航 */
 #topBtn{
@@ -322,6 +377,8 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   transition:background .24s var(--ease),border-color .24s var(--ease),color .24s var(--ease);
 }
 .foot .big:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.foot .flinks{margin-top:14px}
+.foot .flinks a{margin:0 8px}
 
 @media (max-width:640px){
   .ctrls{top:44px;padding:10px 14px}
@@ -330,28 +387,144 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   .rhead{padding-top:34px}
   .passage,.bank,.wordbank,.foot{padding-left:16px;padding-right:16px}
   .toc{padding-left:16px;padding-right:16px}
-  .year,.sets{padding-left:14px;padding-right:14px}
-  details.setblk[open] > summary{top:100px}
+  .papers{padding-left:14px;padding-right:14px}
+  .pager{padding-left:14px;padding-right:14px;gap:8px}
+  .pg{min-height:50px;padding:8px 12px;gap:8px}
+  .pg .pgt s{font-size:10.5px}
+  .art{padding:22px 16px;scroll-margin-top:96px}
+  .sgrph{font-size:17px}
+  .sgrph .sgmeta{font-size:11px}
   .zh{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .rhead h1,.rhead .rlede,.rhead .rfact{animation:none}
+  body.no-zh .sent,.ctrls .zh-hint{transition:none}
 }
+
+/* ── 吸顶导航右上角「回到顶部」：由 read.js 的 body.deep（scrollY>480）控制显隐 ── */
+.nav .topbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s var(--ease),
+             border-color .2s var(--ease),background .2s var(--ease);
+}
+body.deep .nav .topbtn{opacity:1;visibility:visible;transform:none}
+.nav .topbtn:hover{
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+.nav .topbtn:active{transform:scale(.94)}
+.nav .topbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.nav .topbtn{width:30px;height:30px}}
 </style>
 <style>.rhead h1{font-size:clamp(28px,4vw,42px)}</style>
 </head>
 <body>
 <div class="rdbar"><i></i></div><nav class="nav"><a class="navbtn" href="daily.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>每日</a><span class="navtitle">Day 16</span><div class="spacer"></div><a class="lnk" href="cet6.html">主页</a><a class="lnk" href="words.html">词表</a></nav><header class="rhead"><p class="kick">Daily Reading · Day 16</p><h1>The Paradox of Virtual Proximity</h1><div class="rfact"><span>2026-09-08</span><span class="ok">词汇嵌入 100/185 · 54%</span><span>deepseek-v4-pro @ opencode-go</span></div></header><div class="ctrls"><div class="inner"><button class="btn" data-act="zh" aria-pressed="false"><span class="lab">隐藏译文</span></button><button class="btn" data-act="mark" aria-pressed="false"><span class="lab">隐藏高亮</span></button></div></div><div class="passage">
 <div class="para"><div class="sent"><p class="en">In the <mark>basement</mark> archives of a provincial university, a <mark>French</mark> historian named Dr.</p><p class="zh">在一所地方大学的地下档案室里，一位名叫克莱尔·方丹的法国历史学家</p></div><div class="sent"><p class="en">Claire Fontaine was retrieving a <mark>batch</mark> of nineteenth-century <mark>essays</mark> when she stumbled upon a <mark>strange</mark> <mark>riddle</mark>.</p><p class="zh">正在取阅一批十九世纪的文章时，偶然发现了一个奇怪的谜题。</p></div><div class="sent"><p class="en">The document, <mark><mark>dated</mark></mark> <mark>springtime</mark> 1873, described how the <mark>owner</mark> of a <mark>silk</mark> mill had installed a new steam-powered <mark>generator</mark> <mark>beneath</mark> the factory floor.</p><p class="zh">这份文件标注日期为1873年春，描述了一家丝绸厂老板在厂房地下安装了一台新型蒸汽发电机。</p></div><div class="sent"><p class="en">The <mark>vibration</mark> from the <mark>cylinder</mark> <mark>shafts</mark>, the <mark>essay</mark> claimed, produced a low hum that the workers found oddly <mark>cheering</mark>—a <mark>spontaneous</mark> <mark>symphony</mark> of industry.</p><p class="zh">文章称，气缸轴产生的震动发出一种低沉的嗡鸣，工人们竟觉得这种声音令人愉快——一场自发的工业交响曲。</p></div><div class="sent"><p class="en">But the real <mark>paradox</mark> lay elsewhere: the mill <mark>owner</mark> had also built a <mark>row</mark> of <mark>wooden</mark> <mark>motel</mark> rooms in the <mark>vicinity</mark>, <mark><mark>vacant</mark></mark> for most of the year, to house <mark>sailors</mark> and traveling merchants.</p><p class="zh">但真正的悖论在别处：这位厂主还在附近建了一排木制汽车旅馆房间，一年中大部分时间空置，用来接待水手和流动商贩。</p></div><div class="sent"><p class="en">These transient guests, the <mark>essay</mark> noted, rarely <mark><mark>exchanged</mark></mark> more than a <mark>whisper</mark> with the local residents, yet their <mark>departure</mark> left a peculiar <mark>sorrow</mark> among the villagers.</p><p class="zh">文章指出，这些来去匆匆的客人很少与当地居民有过低声交谈以上的交流，然而他们的离去却让村民们感到一种奇特的惆怅。</p></div><div class="sent"><p class="en">Claire <mark>suspected</mark> that this obscure detail might <mark>clarify</mark> a broader truth about the relationship between physical proximity and emotional connection—a truth that, she <mark>increasingly</mark> believed, modern society had forgotten.</p><p class="zh">克莱尔怀疑，这个不起眼的细节或许能阐明一个更广泛的真理：物理上的接近与情感上的联系之间的关系——她越来越相信，现代社会已经遗忘了这个真理。</p></div></div><div class="para"><div class="sent"><p class="en">At first glance, the scene seems like a footnote from a distant <mark>empire</mark>&#x27;s industrial past, with little <mark>link</mark> to the <mark>everyday</mark> <mark>journey</mark> of a contemporary <mark><mark>teenager</mark></mark> scrolling through <mark>virtual</mark> <mark>media</mark>.</p><p class="zh">乍一看，这个场景像是遥远帝国工业往昔的一个注脚，与当代青少年滑动虚拟媒体的日常旅程几乎毫无关联。</p></div><div class="sent"><p class="en">But Claire, who had spent years studying the <mark>aesthetics</mark> of urban design, saw a direct <mark>trail</mark> from that mill <mark>basement</mark> to the glowing screens of today.</p><p class="zh">但研究城市设计美学多年的克莱尔，却看到了一条从那个厂房地下室直通今日发光屏幕的清晰线索。</p></div><div class="sent"><p class="en">The <mark>motel</mark>, she argued in a <mark>review</mark> for an academic journal, was an early <mark>facility</mark> for what we now call &quot;contactless <mark>transaction</mark>.&quot;</p><p class="zh">她在一篇学术期刊评论中提出，那家汽车旅馆是我们如今所谓“无接触交易”的早期设施。</p></div><div class="sent"><p class="en">Travelers could <mark><mark>arrive</mark></mark>, pay their fee, and depart without ever learning the <mark>surname</mark> of the person in the adjacent <mark>chamber</mark>.</p><p class="zh">旅客可以到达、付费、离开，自始至终不必知道隔壁房间那个人的姓氏。</p></div><div class="sent"><p class="en">The <mark>establishment</mark> <mark>guaranteed</mark> privacy, but it also stripped away the <mark>spontaneous</mark> <mark>knots</mark> of human <mark>bond</mark>—the <mark>clumsy</mark> <mark><mark>exchange</mark></mark> of greetings, the <mark><mark>impatient</mark></mark> <mark>inquiry</mark> about the weather, the shared laughter at a <mark>funny</mark> incident in the dining hall.</p><p class="zh">这种经营方式保障了隐私，却也剥去了人与人之间自然形成的纽带——笨拙的问候交流、不耐烦地询问天气、在餐厅里因一件趣事而共享的笑声。</p></div><div class="sent"><p class="en">Instead of a <mark>proper</mark> conversation, guests got a clean, <mark>trim</mark> room and <mark>total</mark> anonymity.</p><p class="zh">客人们得到的不是真正的交谈，而是一间干净整洁的房间和彻底的匿名。</p></div><div class="sent"><p class="en">This, Claire wrote, was the seed of a modern <mark>attitude</mark>: the belief that convenience can substitute for connection, and that proximity alone is enough.</p><p class="zh">克莱尔写道，这正是现代态度的种子：相信便利可以替代联系，相信仅仅接近就足够了。</p></div></div><div class="para"><div class="sent"><p class="en">Her colleagues were <mark>doubtful</mark>.</p><p class="zh">她的同事们对此表示怀疑。</p></div><div class="sent"><p class="en">One senior <mark>faculty</mark> member, a <mark>Marxist</mark> cultural critic, <mark>opposed</mark> her interpretation, denouncing it as a romantic <mark>stereotype</mark> of pre-industrial life.</p><p class="zh">一位资深教员，马克思主义文化批评家，反对她的解读，斥之为对前工业生活的浪漫化刻板印象。</p></div><div class="sent"><p class="en">He pointed out that the mill workers lived in <mark>severely</mark> crowded conditions, that their <mark>earnings</mark> were meager, and that the <mark>owner</mark>&#x27;s <mark>scheme</mark> was hardly a model of social harmony.</p><p class="zh">他指出，磨坊工人居住条件极度拥挤，收入微薄，厂主的方案根本算不上社会和谐的典范。</p></div><div class="sent"><p class="en">Claire did not deny the exploitation.</p><p class="zh">克莱尔并不否认剥削的存在。</p></div><div class="sent"><p class="en">But she insisted that the architectural layout itself was a form of <mark>inquiry</mark>—an implicit question about how much human <mark>contact</mark> is necessary for a healthy community.</p><p class="zh">但她坚持认为，建筑布局本身就是一种探究——一个隐含的问题：一个健康的社区究竟需要多少人际接触。</p></div><div class="sent"><p class="en">The <mark>wooden</mark> walls of the <mark>motel</mark>, she noted, were thin enough to let a person hear the <mark>scrape</mark> of a chair or the murmur of a neighbor&#x27;s <mark>song</mark>, yet thick enough to discourage any real intimacy.</p><p class="zh">她指出，汽车旅馆的木墙薄得足以让人听见椅子挪动的声响或邻居哼歌的低语，却又厚得足以阻止任何真正的亲密。</p></div><div class="sent"><p class="en">It was a deliberately ambiguous design, a physical <mark>riddle</mark> that asked whether strangers should remain strangers.</p><p class="zh">这是一种刻意为之的模糊设计，一个物理谜题，在问陌生人是否应当继续保持陌生。</p></div><div class="sent"><p class="en">The more she studied it, the more she <mark>visualized</mark> a <mark>spiral</mark>: as physical infrastructure improved, emotional infrastructure shrank.</p><p class="zh">她研究得越深入，就越清晰地想象出一条螺旋：物质基础设施越完善，情感基础设施越萎缩。</p></div></div><div class="para"><div class="sent"><p class="en">Modern technology has accelerated this <mark>spiral</mark>.</p><p class="zh">现代技术加速了这一螺旋。</p></div><div class="sent"><p class="en">A young <mark>woman</mark> in a metropolitan apartment can now <mark><mark>retrieve</mark></mark> a meal, a movie, and a <mark><mark>date</mark></mark> through a single <mark>application</mark>, all without leaving her bed.</p><p class="zh">如今，大都市公寓里的年轻女子只需一个应用程序，就能搞定一顿饭、一部电影和一次约会，全程不必离开床铺。</p></div><div class="sent"><p class="en">The <mark>transaction</mark> is smooth, the interface is elegant, and the <mark>mood</mark> is one of frictionless <mark>ease</mark>.</p><p class="zh">交易顺畅，界面优雅，氛围是无摩擦的轻松。</p></div><div class="sent"><p class="en">But <mark>observers</mark> of this <mark>generation</mark> have begun to <mark>uncover</mark> a <mark>growing</mark> sense of loneliness <mark>beneath</mark> the surface—a loneliness that no amount of <mark>additional</mark> content can fill.</p><p class="zh">但观察这一代人的人已经开始发现，表面之下滋长着越来越强烈的孤独感——一种再多内容也无法填补的孤独。</p></div><div class="sent"><p class="en"><mark>Virtual</mark> platforms promise an <mark><mark>exchange</mark></mark> of ideas, yet they often deliver only the illusion of company.</p><p class="zh">虚拟平台承诺思想的交流，却往往只提供陪伴的幻觉。</p></div><div class="sent"><p class="en">A <mark><mark>teenager</mark></mark> may rack up hundreds of &quot;friends&quot; while feeling profoundly isolated; a remote worker may attend a dozen video meetings and still long for the casual <mark>contact</mark> of an office corridor.</p><p class="zh">一个青少年可能拥有数百个“好友”，却感到极度孤立；一个远程工作者可能参加十几场视频会议，却依然渴望办公室走廊里不经意的接触。</p></div><div class="sent"><p class="en">The <mark>paradox</mark> is that we have never been more connected, and never more alone.</p><p class="zh">悖论在于，我们从未如此紧密相连，也从未如此孤独。</p></div><div class="sent"><p class="en">The very tools that were supposed to <mark><mark>assemble</mark></mark> us have, in many cases, scattered us into separate <mark>chambers</mark> of our own making.</p><p class="zh">那些本应把我们聚拢起来的工具，在许多情况下，反而把我们分散进了各自营造的独立隔间。</p></div></div><div class="para"><div class="sent"><p class="en">The scientific evidence is <mark>increasingly</mark> clear.</p><p class="zh">科学证据日益清晰。</p></div><div class="sent"><p class="en">Researchers who study the <mark>health</mark> effects of social isolation have <mark>demonstrated</mark> that chronic loneliness <mark>affects</mark> the body much like chronic stress, raising the risk of cardiovascular disease and weakening the immune system.</p><p class="zh">研究社交孤立对健康影响的学者已经证明，长期孤独对身体的影响与长期压力相似，会增加心血管疾病的风险并削弱免疫系统。</p></div><div class="sent"><p class="en">One longitudinal study found that people who reported feeling <mark><mark><mark>lonely</mark></mark></mark> in their twenties showed measurable differences in brain structure by middle age.</p><p class="zh">一项纵向研究发现，那些在二十多岁时报告感到孤独的人，到中年时大脑结构出现了可测量的差异。</p></div><div class="sent"><p class="en">It is not a matter of mere <mark>mood</mark>; it is a physiological condition.</p><p class="zh">这不仅仅是情绪问题，而是一种生理状态。</p></div><div class="sent"><p class="en"><mark>Experts</mark> in public <mark>health</mark> now argue that social connection should be treated as a fundamental human need, as vital as nutrition or sleep.</p><p class="zh">公共卫生专家现在主张，社会联系应被视为人类的基本需求，与营养或睡眠同等重要。</p></div><div class="sent"><p class="en">The body, it seems, does not <mark>differentiate</mark> between the stress of physical danger and the quieter <mark>sorrow</mark> of feeling unseen.</p><p class="zh">身体似乎并不区分身体危险带来的压力和感到不被看见的安静悲伤。</p></div><div class="sent"><p class="en">When we <mark>waken</mark> each morning to a screen rather than a face, something in us <mark>grows</mark> <mark><mark>impatient</mark></mark> for a <mark>contact</mark> that never <mark><mark>arrives</mark></mark>.</p><p class="zh">当我们每天早晨醒来面对的是屏幕而不是面孔时，我们内心会对一种从未到来的接触变得焦躁不安。</p></div></div><div class="para"><div class="sent"><p class="en">Some communities are fighting back.</p><p class="zh">一些社区正在反击。</p></div><div class="sent"><p class="en">In several <mark>western</mark> <mark>provinces</mark>, urban planners have begun to <mark>implement</mark> what they call &quot;proximity by design&quot;—a <mark>method</mark> that <mark>combines</mark> residential housing with shared gardens, public courtyards, and ground-floor workshops.</p><p class="zh">在几个西部省份，城市规划者已经开始实施他们所谓的“设计亲近感”——一种将住宅与共享花园、公共庭院和底层工作坊相结合的方法。</p></div><div class="sent"><p class="en">The goal is not to force interaction but to make it <mark>naturally</mark> available, like <mark>fruit</mark> on a low branch.</p><p class="zh">目标不是强迫互动，而是让它自然可得，就像低枝上的果实。</p></div><div class="sent"><p class="en">One project in a former industrial district transformed a <mark><mark>vacant</mark></mark> factory into a mixed-use <mark>facility</mark> with a library, a daycare center, and a small performance hall.</p><p class="zh">在一个前工业区的一个项目中，一座空置的工厂被改造成了一个混合用途设施，包括图书馆、日托中心和小型表演厅。</p></div><div class="sent"><p class="en">The architects explicitly rejected the <mark>motel</mark> model, arguing that a building should encourage what they call &quot;<mark>spontaneous</mark> collision&quot;: the unplanned encounter that can spark a friendship, a collaboration, or simply a momentary sense of belonging.</p><p class="zh">建筑师们明确拒绝了汽车旅馆模式，认为建筑应该鼓励他们所谓的“自发碰撞”：那种可能引发友谊、合作，或仅仅是一瞬间归属感的计划外相遇。</p></div><div class="sent"><p class="en">Early results are <mark>promising</mark>.</p><p class="zh">早期结果令人鼓舞。</p></div><div class="sent"><p class="en">Residents report lower levels of stress, and the neighborhood has seen a measurable <mark>increase</mark> in what sociologists call &quot;weak ties&quot;—the casual acquaintances who make a place feel like a community.</p><p class="zh">居民报告压力水平降低，该社区在社会学家所谓的“弱联系”——那些让一个地方感觉像社区的泛泛之交——方面出现了可测量的增长。</p></div></div><div class="para"><div class="sent"><p class="en">Claire Fontaine&#x27;s <mark>riddle</mark>, then, is not merely an academic curiosity.</p><p class="zh">那么，克莱尔·方丹的谜题就不仅仅是一种学术上的好奇了。</p></div><div class="sent"><p class="en">It is a question about the kind of world we want to <mark><mark>assemble</mark></mark>.</p><p class="zh">这是一个关于我们想要构建何种世界的问题。</p></div><div class="sent"><p class="en">The old mill <mark>owner</mark> built a machine that hummed with productive energy, but he also built a <mark>row</mark> of rooms that <mark>guaranteed</mark> isolation.</p><p class="zh">老磨坊主造了一台充满生产活力的机器，但他也造了一排注定彼此隔绝的房间。</p></div><div class="sent"><p class="en">We have inherited his faith in infrastructure, and we have amplified it beyond anything he could have imagined.</p><p class="zh">我们继承了他对基础设施的信念，并将其放大到超出他想象的程度。</p></div><div class="sent"><p class="en">The challenge now is to remember that a <mark>facility</mark> is only as good as the <mark>bonds</mark> it fosters.</p><p class="zh">当下的挑战在于记住：一处设施的好坏，取决于它所促成的联结。</p></div><div class="sent"><p class="en">A truly <mark>promising</mark> society would not merely house people; it would give them reasons to linger, to <mark><mark>exchange</mark></mark> a greeting, to hear the <mark>scrape</mark> of a neighbor&#x27;s chair and know that someone is there.</p><p class="zh">一个真正有希望的社会，不应只是安置人；它应给人理由去停留、去打个招呼、去听见邻居椅子挪动的声响，从而知道有人在。</p></div><div class="sent"><p class="en">The <mark>victory</mark> of technology should not be measured by how much we can <mark><mark>retrieve</mark></mark> without effort, but by how well it helps us <mark><mark>arrive</mark></mark> at the one destination that matters: each other.</p><p class="zh">技术的胜利，不应以我们能毫不费力地获取多少来衡量，而应看它能否帮我们抵达那个唯一重要的终点：彼此。</p></div></div>
-</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">French</span><span class="chip on">basement</span><span class="chip on">empire</span><span class="chip on">link</span><span class="chip on">exchange</span><span class="chip on">promising</span><span class="chip off">car</span><span class="chip on">facility</span><span class="chip on">mood</span><span class="chip off">grind</span><span class="chip on">province</span><span class="chip on">essay</span><span class="chip on">date</span><span class="chip on">transaction</span><span class="chip on">springtime</span><span class="chip on">funny</span><span class="chip on">surname</span><span class="chip on">batch</span><span class="chip on">retrieve</span><span class="chip off">feature</span><span class="chip on">generation</span><span class="chip on">observer</span><span class="chip on">beneath</span><span class="chip on">uncover</span><span class="chip on">paradox</span><span class="chip on">trim</span><span class="chip on">vacant</span><span class="chip on">motel</span><span class="chip on">faculty</span><span class="chip on">application</span><span class="chip on">proper</span><span class="chip on">aesthetic</span><span class="chip on">oppose</span><span class="chip off">fantastic</span><span class="chip on">generator</span><span class="chip off">income</span><span class="chip on">increasingly</span><span class="chip on">lonely</span><span class="chip off">pearl</span><span class="chip off">your</span><span class="chip off">snow</span><span class="chip on">severely</span><span class="chip off">slam</span><span class="chip off">voluntary</span><span class="chip on">cylinder</span><span class="chip off">fool</span><span class="chip on">waken</span><span class="chip on">attitude</span><span class="chip off">act</span><span class="chip on">Marxist</span><span class="chip off">among</span><span class="chip on">sorrow</span><span class="chip off">scratch</span><span class="chip on">method</span><span class="chip off">congratulation</span><span class="chip on">stereotype</span><span class="chip on">owner</span><span class="chip on">fruit</span><span class="chip off">vehicle</span><span class="chip off">military</span><span class="chip on">symphony</span><span class="chip off">escort</span><span class="chip on">expert</span><span class="chip on">vibration</span><span class="chip on">woman</span><span class="chip off">optical</span><span class="chip off">raid</span><span class="chip on">song</span><span class="chip on">victory</span><span class="chip on">impatient</span><span class="chip on">everyday</span><span class="chip on">journey</span><span class="chip on">grow</span><span class="chip off">specific</span><span class="chip off">when</span><span class="chip off">monkey</span><span class="chip off">education</span><span class="chip off">outlet</span><span class="chip on">additional</span><span class="chip off">cloth</span><span class="chip off">equator</span><span class="chip off">layman</span><span class="chip on">strange</span><span class="chip on">assemble</span><span class="chip off">zinc</span><span class="chip off">flight</span><span class="chip off">indicate</span><span class="chip on">total</span><span class="chip on">differentiate</span><span class="chip on">trail</span><span class="chip off">relatively</span><span class="chip on">ease</span><span class="chip on">whisper</span><span class="chip on">increase</span><span class="chip on">shaft</span><span class="chip off">denial</span><span class="chip on">vicinity</span><span class="chip on">demonstrate</span><span class="chip off">imagination</span><span class="chip off">breast</span><span class="chip on">establishment</span><span class="chip off">youthful</span><span class="chip on">suspect</span><span class="chip off">gross</span><span class="chip off">mankind</span><span class="chip on">arrive</span><span class="chip on">health</span><span class="chip on">sailor</span><span class="chip off">start</span><span class="chip off">foot</span><span class="chip off">quest</span><span class="chip on">silk</span><span class="chip off">instead</span><span class="chip on">scheme</span><span class="chip off">hitherto</span><span class="chip off">view</span><span class="chip on">clarify</span><span class="chip off">cold</span><span class="chip on">visualize</span><span class="chip on">doubtful</span><span class="chip on">contact</span><span class="chip off">adventure</span><span class="chip off">soon</span><span class="chip off">mile</span><span class="chip off">onion</span><span class="chip on">guarantee</span><span class="chip on">earnings</span><span class="chip off">disgust</span><span class="chip off">galaxy</span><span class="chip off">underground</span><span class="chip off">much</span><span class="chip off">proximity</span><span class="chip off">support</span><span class="chip on">clumsy</span><span class="chip on">combine</span><span class="chip on">naturally</span><span class="chip off">butterfly</span><span class="chip on">media</span><span class="chip off">actress</span><span class="chip off">prevail</span><span class="chip off">tree</span><span class="chip on">teenager</span><span class="chip off">denounce</span><span class="chip off">nervous</span><span class="chip off">editor</span><span class="chip on">knot</span><span class="chip off">pregnant</span><span class="chip off">customary</span><span class="chip off">eat</span><span class="chip on">cheer</span><span class="chip off">suppose</span><span class="chip off">automation</span><span class="chip on">wooden</span><span class="chip on">western</span><span class="chip off">manufacturer</span><span class="chip off">exposition</span><span class="chip on">riddle</span><span class="chip off">haul</span><span class="chip on">row</span><span class="chip on">affect</span><span class="chip on">inquiry</span><span class="chip off">clear</span><span class="chip on">virtual</span><span class="chip off">load</span><span class="chip on">scrape</span><span class="chip off">program</span><span class="chip on">implement</span><span class="chip on">review</span><span class="chip off">television</span><span class="chip off">really</span><span class="chip off">auxiliary</span><span class="chip on">bond</span><span class="chip off">perfume</span><span class="chip off">explicit</span><span class="chip off">memorial</span><span class="chip on">departure</span><span class="chip on">chamber</span><span class="chip off">pluck</span><span class="chip on">spiral</span><span class="chip off">complaint</span><span class="chip on">spontaneous</span><span class="chip off">at</span><span class="chip off">shrink</span><span class="chip off">foundation</span><span class="chip off">cent</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-08<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-08<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮开关、阅读进度、回到顶部、锚点展开
-   真题页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。 */
+</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">French</span><span class="chip on">basement</span><span class="chip on">empire</span><span class="chip on">link</span><span class="chip on">exchange</span><span class="chip on">promising</span><span class="chip off">car</span><span class="chip on">facility</span><span class="chip on">mood</span><span class="chip off">grind</span><span class="chip on">province</span><span class="chip on">essay</span><span class="chip on">date</span><span class="chip on">transaction</span><span class="chip on">springtime</span><span class="chip on">funny</span><span class="chip on">surname</span><span class="chip on">batch</span><span class="chip on">retrieve</span><span class="chip off">feature</span><span class="chip on">generation</span><span class="chip on">observer</span><span class="chip on">beneath</span><span class="chip on">uncover</span><span class="chip on">paradox</span><span class="chip on">trim</span><span class="chip on">vacant</span><span class="chip on">motel</span><span class="chip on">faculty</span><span class="chip on">application</span><span class="chip on">proper</span><span class="chip on">aesthetic</span><span class="chip on">oppose</span><span class="chip off">fantastic</span><span class="chip on">generator</span><span class="chip off">income</span><span class="chip on">increasingly</span><span class="chip on">lonely</span><span class="chip off">pearl</span><span class="chip off">your</span><span class="chip off">snow</span><span class="chip on">severely</span><span class="chip off">slam</span><span class="chip off">voluntary</span><span class="chip on">cylinder</span><span class="chip off">fool</span><span class="chip on">waken</span><span class="chip on">attitude</span><span class="chip off">act</span><span class="chip on">Marxist</span><span class="chip off">among</span><span class="chip on">sorrow</span><span class="chip off">scratch</span><span class="chip on">method</span><span class="chip off">congratulation</span><span class="chip on">stereotype</span><span class="chip on">owner</span><span class="chip on">fruit</span><span class="chip off">vehicle</span><span class="chip off">military</span><span class="chip on">symphony</span><span class="chip off">escort</span><span class="chip on">expert</span><span class="chip on">vibration</span><span class="chip on">woman</span><span class="chip off">optical</span><span class="chip off">raid</span><span class="chip on">song</span><span class="chip on">victory</span><span class="chip on">impatient</span><span class="chip on">everyday</span><span class="chip on">journey</span><span class="chip on">grow</span><span class="chip off">specific</span><span class="chip off">when</span><span class="chip off">monkey</span><span class="chip off">education</span><span class="chip off">outlet</span><span class="chip on">additional</span><span class="chip off">cloth</span><span class="chip off">equator</span><span class="chip off">layman</span><span class="chip on">strange</span><span class="chip on">assemble</span><span class="chip off">zinc</span><span class="chip off">flight</span><span class="chip off">indicate</span><span class="chip on">total</span><span class="chip on">differentiate</span><span class="chip on">trail</span><span class="chip off">relatively</span><span class="chip on">ease</span><span class="chip on">whisper</span><span class="chip on">increase</span><span class="chip on">shaft</span><span class="chip off">denial</span><span class="chip on">vicinity</span><span class="chip on">demonstrate</span><span class="chip off">imagination</span><span class="chip off">breast</span><span class="chip on">establishment</span><span class="chip off">youthful</span><span class="chip on">suspect</span><span class="chip off">gross</span><span class="chip off">mankind</span><span class="chip on">arrive</span><span class="chip on">health</span><span class="chip on">sailor</span><span class="chip off">start</span><span class="chip off">foot</span><span class="chip off">quest</span><span class="chip on">silk</span><span class="chip off">instead</span><span class="chip on">scheme</span><span class="chip off">hitherto</span><span class="chip off">view</span><span class="chip on">clarify</span><span class="chip off">cold</span><span class="chip on">visualize</span><span class="chip on">doubtful</span><span class="chip on">contact</span><span class="chip off">adventure</span><span class="chip off">soon</span><span class="chip off">mile</span><span class="chip off">onion</span><span class="chip on">guarantee</span><span class="chip on">earnings</span><span class="chip off">disgust</span><span class="chip off">galaxy</span><span class="chip off">underground</span><span class="chip off">much</span><span class="chip off">proximity</span><span class="chip off">support</span><span class="chip on">clumsy</span><span class="chip on">combine</span><span class="chip on">naturally</span><span class="chip off">butterfly</span><span class="chip on">media</span><span class="chip off">actress</span><span class="chip off">prevail</span><span class="chip off">tree</span><span class="chip on">teenager</span><span class="chip off">denounce</span><span class="chip off">nervous</span><span class="chip off">editor</span><span class="chip on">knot</span><span class="chip off">pregnant</span><span class="chip off">customary</span><span class="chip off">eat</span><span class="chip on">cheer</span><span class="chip off">suppose</span><span class="chip off">automation</span><span class="chip on">wooden</span><span class="chip on">western</span><span class="chip off">manufacturer</span><span class="chip off">exposition</span><span class="chip on">riddle</span><span class="chip off">haul</span><span class="chip on">row</span><span class="chip on">affect</span><span class="chip on">inquiry</span><span class="chip off">clear</span><span class="chip on">virtual</span><span class="chip off">load</span><span class="chip on">scrape</span><span class="chip off">program</span><span class="chip on">implement</span><span class="chip on">review</span><span class="chip off">television</span><span class="chip off">really</span><span class="chip off">auxiliary</span><span class="chip on">bond</span><span class="chip off">perfume</span><span class="chip off">explicit</span><span class="chip off">memorial</span><span class="chip on">departure</span><span class="chip on">chamber</span><span class="chip off">pluck</span><span class="chip on">spiral</span><span class="chip off">complaint</span><span class="chip on">spontaneous</span><span class="chip off">at</span><span class="chip off">shrink</span><span class="chip off">foundation</span><span class="chip off">cent</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-08<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-08<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮/答案开关、单句点击展开译文、阅读进度、回到顶部、锚点展开
+   真题页与真题试卷页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。
+   body[data-remember] 的页面会把「藏译文 / 藏答案」记在本机，翻上一套下一套时保持。 */
 (function () {
   'use strict';
   var body = document.body;
+  var STORE = 'cet6-read-prefs';
+  var remember = body.hasAttribute('data-remember');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TOGGLES = {
+    zh: { cls: 'no-zh', on: '显示译文', off: '隐藏译文' },
+    fill: { cls: 'no-fill', on: '显示答案', off: '隐藏答案' },
+    mark: { cls: 'no-mark', on: '显示高亮', off: '隐藏高亮' }
+  };
+
+  function injectZhHint() {
+    var inner = document.querySelector('.ctrls .inner');
+    if (!inner || !inner.querySelector('[data-act="zh"]')) return;
+    if (!document.querySelector('.sent .zh') || inner.querySelector('.zh-hint')) return;
+    var hint = document.createElement('span');
+    hint.className = 'zh-hint';
+    hint.setAttribute('aria-live', 'polite');
+    hint.textContent = '点击英文句展开单句译文';
+    inner.appendChild(hint);
+  }
+  injectZhHint();
+
+  function clearZhStyle(zh) {
+    if (!zh) return;
+    if (zh._pt) { clearTimeout(zh._pt); zh._pt = 0; }
+    zh.style.height = '';
+    zh.style.overflow = '';
+    zh.style.opacity = '';
+    zh.style.marginTop = '';
+    zh.style.transform = '';
+    zh.style.transition = '';
+  }
+
+  function resetPeeks() {
+    document.querySelectorAll('.sent.peek, .sent.peeking-out').forEach(function (s) {
+      s.classList.remove('peek', 'peeking-out');
+      clearZhStyle(s.querySelector('.zh'));
+    });
+  }
+
+  function toggleSent(sent) {
+    var zh = sent.querySelector('.zh');
+    if (!zh) return;
+    var isOpen = sent.classList.contains('peek') && !sent.classList.contains('peeking-out');
+    if (reduce) {
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.toggle('peek', !isOpen);
+      return;
+    }
+    if (!isOpen) {
+      var startH = sent.classList.contains('peek') ? zh.offsetHeight : 0;
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.add('peek');
+      var targetH = zh.scrollHeight;
+      zh.style.overflow = 'hidden';
+      zh.style.height = startH + 'px';
+      if (startH === 0) {
+        zh.style.opacity = '0';
+        zh.style.marginTop = '0px';
+        zh.style.transform = 'translateY(-4px)';
+      }
+      zh.offsetHeight;
+      zh.style.transition = 'height .28s var(--ease),opacity .24s var(--ease),margin-top .28s var(--ease),transform .28s var(--ease)';
+      zh.style.height = targetH + 'px';
+      zh.style.opacity = '1';
+      zh.style.marginTop = '';
+      zh.style.transform = 'none';
+      zh._pt = setTimeout(function () { clearZhStyle(zh); }, 320);
+    } else {
+      var curH = zh.offsetHeight;
+      clearZhStyle(zh);
+      sent.classList.add('peeking-out');
+      zh.style.overflow = 'hidden';
+      zh.style.height = curH + 'px';
+      zh.style.opacity = '1';
+      zh.style.transform = 'none';
+      zh.offsetHeight;
+      zh.style.transition = 'height .24s var(--ease),opacity .2s var(--ease),margin-top .24s var(--ease),transform .24s var(--ease)';
+      zh.style.height = '0px';
+      zh.style.opacity = '0';
+      zh.style.marginTop = '0px';
+      zh.style.transform = 'translateY(-4px)';
+      zh._pt = setTimeout(function () {
+        sent.classList.remove('peek', 'peeking-out');
+        clearZhStyle(zh);
+      }, 270);
+    }
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     body.classList.toggle('scrolled', y > 6);
+    body.classList.toggle('deep', y > 480);
     var bar = document.querySelector('.rdbar i');
     if (bar) {
       var h = document.documentElement.scrollHeight - innerHeight;
@@ -363,36 +536,80 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 按钮：data-act = zh | mark | open | close */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'zh') {
-      var off = body.classList.toggle('no-zh');
-      b.setAttribute('aria-pressed', String(off));
+  /* 打开/关闭一个开关，并同步按钮的 aria-pressed 与文字 */
+  function apply(key, on) {
+    var t = TOGGLES[key];
+    if (!t) return null;
+    body.classList.toggle(t.cls, !!on);
+    if (key === 'zh' && !on) resetPeeks();
+    var b = document.querySelector('[data-act="' + key + '"]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on));
       var lab = b.querySelector('.lab');
-      if (lab) lab.textContent = off ? '显示译文' : '隐藏译文';
-    } else if (act === 'mark') {
-      var off2 = body.classList.toggle('no-mark');
-      b.setAttribute('aria-pressed', String(off2));
-      var lab2 = b.querySelector('.lab');
-      if (lab2) lab2.textContent = off2 ? '显示高亮' : '隐藏高亮';
-    } else if (act === 'open') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
-    } else if (act === 'close') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
-    } else if (act === 'top') {
+      if (lab) lab.textContent = on ? t.on : t.off;
+    }
+    return !!on;
+  }
+
+  function savePrefs() {
+    if (!remember) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        zh: body.classList.contains('no-zh'),
+        fill: body.classList.contains('no-fill')
+      }));
+    } catch (e) { /* 隐私模式或 file:// 下忽略 */ }
+  }
+
+  function loadPrefs() {
+    if (!remember) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return; }
+    if (!p) return;
+    apply('zh', p.zh);
+    apply('fill', p.fill);
+  }
+  loadPrefs();
+
+  /* 按钮：data-act = zh | fill | mark | open | close | top；吸顶导航的 .topbtn 也回顶；
+     隐藏译文模式下点击英文句切换该句译文 */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('.topbtn') : null;
+    if (tb) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) {
+      var act = b.getAttribute('data-act');
+      if (TOGGLES[act]) {
+        apply(act, !body.classList.contains(TOGGLES[act].cls));
+        savePrefs();
+      } else if (act === 'open') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
+      } else if (act === 'close') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
+      } else if (act === 'top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (body.classList.contains('no-zh')) {
+      if (e.target.closest && e.target.closest('a, button, summary, details, input')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).trim()) return;
+      var sent = e.target.closest ? e.target.closest('.sent') : null;
+      if (sent) toggleSent(sent);
     }
   });
 
-  /* 锚点：展开祖先 details 再滚动 */
+  /* 锚点：展开祖先 details 再滚动（真题原锚点形如 #2023-06-1-A，选择器非法时跳过） */
   function openHash() {
     if (!location.hash) return;
     var el = null;
-    try { el = document.querySelector(location.hash); } catch (err) { return; }
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
     if (!el) return;
     var d = el.closest('details');
     if (d) d.open = true;

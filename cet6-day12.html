@@ -167,12 +167,16 @@ h1 .l:nth-child(2){animation-delay:.20s}
   color:var(--accent);margin-bottom:18px;
 }
 .rhead h1{
-  font-size:clamp(31px,4.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.038em;
+  font-size:clamp(31px,4.6vw,50px);line-height:1.15;font-weight:600;letter-spacing:-.022em;
   margin-bottom:18px;text-wrap:balance;animation:softIn .8s var(--ease) .08s both;
 }
+.rhead h1 .dim{
+  display:block;margin-top:8px;font-size:.56em;font-weight:600;letter-spacing:-.02em;
+  color:var(--faint);
+}
 .rhead .rlede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.66;letter-spacing:-.005em;
-  max-width:56ch;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;letter-spacing:-.004em;
+  max-width:38em;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
 }
 .rhead .rfact{
   margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -224,7 +228,26 @@ h1 .l:nth-child(2){animation-delay:.20s}
   transition:opacity .3s var(--ease);text-wrap:pretty;
 }
 .zh-empty{color:var(--warn);font-size:12.5px;padding-left:0;border-left-color:transparent}
-body.no-zh .zh{display:none}
+body.no-zh .sent:not(.peek) .zh{display:none}
+body.no-zh .sent{
+  border-radius:10px;margin:0 -10px 10px;padding:5px 10px;cursor:pointer;
+  transition:background .22s var(--ease);
+}
+body.no-zh .sent:last-child{margin-bottom:0}
+@media (hover:hover){
+  body.no-zh .sent:hover{background:var(--fill)}
+}
+body.no-zh .sent:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.no-zh .sent.peek{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.no-zh .sent.peek .zh{
+  display:block;border-left-color:color-mix(in srgb,var(--accent) 48%,transparent);
+}
+.ctrls .zh-hint{
+  font-size:12px;color:var(--faint);letter-spacing:.01em;margin-left:4px;
+  opacity:0;max-width:0;overflow:hidden;white-space:nowrap;pointer-events:none;
+  transition:opacity .26s var(--ease),max-width .3s var(--ease);
+}
+body.no-zh .ctrls .zh-hint{opacity:1;max-width:220px}
 mark{
   background:color-mix(in srgb,var(--accent) 15%,transparent);color:inherit;
   border-radius:2px;padding:0 1.5px;transition:background .3s var(--ease);
@@ -247,9 +270,33 @@ body.no-mark mark{background:transparent;padding:0}
 .bchip.off,.chips .chip.off{background:var(--fill);color:var(--faint);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px}
 .bchip:hover{transform:translateY(-1px)}
 
-/* ───────── 真题页：考期 / 套题 / 文章 ───────── */
+/* ───────── 真题目录页：考期分组 + 套题行 ───────── */
+.sgrp{margin:0 0 clamp(28px,4.4vh,42px)}
+.sgrp:last-child{margin-bottom:0}
+.sgrph{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:0 0 2px;padding:0 6px 12px;border-bottom:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.028em;
+  scroll-margin-top:64px;
+}
+.sgrph .sgmeta{
+  margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);
+  letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.sgrph + .rowline{border-top:none}
+/* 目录行：本页没有左侧编号列（套号已在标题里），两列即可（.list 提权，避免被 site.css 的三列覆盖） */
+.list .rowline{grid-template-columns:1fr auto}
+.list .rowline .rgo{justify-self:end}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stags i{
+  font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em;
+  padding:3px 8px;border-radius:6px;background:var(--fill);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ───────── 单套试卷页：分节跳转 / 文章卡 / 上一套下一套 ───────── */
 .toc{
-  max-width:760px;margin:0 auto;padding:18px 24px 0;
+  max-width:760px;margin:0 auto;padding:20px 24px 0;
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
 }
 .toc a{
@@ -259,36 +306,15 @@ body.no-mark mark{background:transparent;padding:0}
 }
 .toc a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.year{
-  max-width:760px;margin:clamp(34px,5vh,52px) auto 14px;padding:0 24px;
-  font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.03em;
-  display:flex;align-items:center;gap:14px;
+.papers{max-width:808px;margin:0 auto;padding:clamp(20px,3.4vh,30px) 24px 0}
+.art{
+  max-width:760px;margin:0 auto 14px;padding:clamp(22px,3vw,32px) clamp(18px,3.2vw,28px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  scroll-margin-top:112px;
+  transition:box-shadow .4s var(--ease),border-color .3s var(--ease);
 }
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.sets{max-width:760px;margin:0 auto;padding:0 24px 40px}
-details.setblk{
-  border:1px solid var(--line);border-radius:16px;background:var(--card);
-  margin:10px 0;overflow:hidden;transition:box-shadow .35s var(--ease),border-color .3s var(--ease);
-}
-details.setblk:hover{box-shadow:var(--shadow-sm)}
-details.setblk[open]{box-shadow:var(--shadow-sm);border-color:transparent}
-details.setblk > summary{
-  list-style:none;cursor:pointer;padding:17px 24px;display:flex;align-items:center;gap:12px;
-  font-size:14px;font-weight:500;letter-spacing:-.012em;
-}
-details.setblk > summary::-webkit-details-marker{display:none}
-details.setblk > summary::before{
-  content:"";width:6px;height:6px;flex:0 0 auto;margin-top:-3px;
-  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
-  transform:rotate(-45deg);transition:transform .3s var(--ease);
-}
-details.setblk[open] > summary::before{transform:rotate(45deg);margin-top:2px}
-details.setblk > summary .smeta{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
-details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
-
-.art{padding:clamp(22px,3vw,32px) 24px;border-top:1px solid var(--hair)}
-.art:first-of-type{border-top:none}
+.art:last-child{margin-bottom:0}
+.art:hover{box-shadow:var(--shadow-sm);border-color:transparent}
 .art h3{
   font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--sub);
   margin:0 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -299,6 +325,35 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   border-radius:6px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:600;
   margin-right:9px;vertical-align:1px;letter-spacing:.02em;
 }
+/* 隐藏答案：只留点线空位，词与词库都不露底 */
+body.no-fill .fill{
+  color:transparent;background:var(--fill);border-bottom-color:var(--faint);border-radius:3px;
+}
+body.no-fill .bchip.on{background:var(--fill);color:var(--faint);border-color:transparent}
+
+.pager{
+  max-width:760px;margin:0 auto;padding:clamp(26px,4vh,40px) 24px 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.pg{
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);
+  transition:background .26s var(--ease),border-color .26s var(--ease),transform .2s var(--ease);
+}
+.pg:hover{background:var(--fill);border-color:transparent}
+.pg:active{transform:scale(.985)}
+.pg svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--sub);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.pg .pgt{min-width:0}
+.pg .pgt em{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:-.012em}
+.pg .pgt s{
+  display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pg.next{justify-content:flex-end;text-align:right}
+.pg.off{opacity:.42;pointer-events:none;background:transparent;border-style:dashed}
 
 /* 回到顶部 / 底部导航 */
 #topBtn{
@@ -322,6 +377,8 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   transition:background .24s var(--ease),border-color .24s var(--ease),color .24s var(--ease);
 }
 .foot .big:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.foot .flinks{margin-top:14px}
+.foot .flinks a{margin:0 8px}
 
 @media (max-width:640px){
   .ctrls{top:44px;padding:10px 14px}
@@ -330,28 +387,144 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   .rhead{padding-top:34px}
   .passage,.bank,.wordbank,.foot{padding-left:16px;padding-right:16px}
   .toc{padding-left:16px;padding-right:16px}
-  .year,.sets{padding-left:14px;padding-right:14px}
-  details.setblk[open] > summary{top:100px}
+  .papers{padding-left:14px;padding-right:14px}
+  .pager{padding-left:14px;padding-right:14px;gap:8px}
+  .pg{min-height:50px;padding:8px 12px;gap:8px}
+  .pg .pgt s{font-size:10.5px}
+  .art{padding:22px 16px;scroll-margin-top:96px}
+  .sgrph{font-size:17px}
+  .sgrph .sgmeta{font-size:11px}
   .zh{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .rhead h1,.rhead .rlede,.rhead .rfact{animation:none}
+  body.no-zh .sent,.ctrls .zh-hint{transition:none}
 }
+
+/* ── 吸顶导航右上角「回到顶部」：由 read.js 的 body.deep（scrollY>480）控制显隐 ── */
+.nav .topbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s var(--ease),
+             border-color .2s var(--ease),background .2s var(--ease);
+}
+body.deep .nav .topbtn{opacity:1;visibility:visible;transform:none}
+.nav .topbtn:hover{
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+.nav .topbtn:active{transform:scale(.94)}
+.nav .topbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.nav .topbtn{width:30px;height:30px}}
 </style>
 <style>.rhead h1{font-size:clamp(28px,4vw,42px)}</style>
 </head>
 <body>
 <div class="rdbar"><i></i></div><nav class="nav"><a class="navbtn" href="daily.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>每日</a><span class="navtitle">Day 12</span><div class="spacer"></div><a class="lnk" href="cet6.html">主页</a><a class="lnk" href="words.html">词表</a></nav><header class="rhead"><p class="kick">Daily Reading · Day 12</p><h1>The Science of Urban Heat: How Data Transforms Our Understanding of Climate Risk</h1><div class="rfact"><span>2026-09-02</span><span class="ok">词汇嵌入 108/185 · 58%</span><span>deepseek-v4-pro @ opencode-go</span></div></header><div class="ctrls"><div class="inner"><button class="btn" data-act="zh" aria-pressed="false"><span class="lab">隐藏译文</span></button><button class="btn" data-act="mark" aria-pressed="false"><span class="lab">隐藏高亮</span></button></div></div><div class="passage">
 <div class="para"><div class="sent"><p class="en">For decades, <mark>researchers</mark> <mark>who</mark> study climate change have worked to <mark>estimate</mark> the <mark>scale</mark> of urban heat <mark>hazards</mark> with increasing precision.</p><p class="zh">几十年来，研究气候变化的研究人员一直在努力提高对城市热浪危害规模的估算精度。</p></div><div class="sent"><p class="en">On any given <mark>Friday</mark> afternoon, a <mark>variety</mark> of specialists—from meteorologists to public health officials—can be found hunched over a <mark>desk</mark>, sifting through an <mark>array</mark> of satellite data, temperature logs, and demographic <mark>maps</mark>.</p><p class="zh">任何一个周五下午，从气象学家到公共卫生官员等各类专家都可能伏案工作，仔细筛查卫星数据、温度记录和人口地图。</p></div><div class="sent"><p class="en">Their <mark>purpose</mark> is not merely to describe the weather, but to <mark>locate</mark> the invisible <mark>intersections</mark> where social vulnerability and environmental stress <mark>coincide</mark>.</p><p class="zh">他们的目的不只是描述天气，而是找出社会脆弱性与环境压力交汇的无形地带。</p></div><div class="sent"><p class="en">A <mark>neat</mark> spreadsheet of <mark>decimal</mark>-point temperature readings may look dull, but beneath those <mark>orderly</mark> columns lies the <mark>essence</mark> of a <mark>deepening</mark> crisis.</p><p class="zh">一张排列整齐、满是小数位温度读数的表格看似枯燥，但在那些有序的列下，隐藏着一场日益加深的危机的本质。</p></div><div class="sent"><p class="en">One <mark>researcher</mark>, frankly acknowledging the challenge, recently told a <mark>news</mark> outlet that the <mark>evidence</mark> is now too strong to ignore: heat is not a <mark>temporary</mark> inconvenience but a <mark>steady</mark>, structural threat that will <mark>define</mark> the <mark>future</mark> of urban life.</p><p class="zh">一位研究人员坦率承认这一挑战，最近对一家新闻媒体表示，证据已经强到无法忽视：高温不是暂时的麻烦，而是一种持续的、结构性的威胁，将决定城市生活的未来。</p></div></div><div class="para"><div class="sent"><p class="en">The <mark>transformation</mark> of raw measurements into actionable knowledge <mark>requires</mark> more than sophisticated <mark>devices</mark>.</p><p class="zh">将原始测量数据转化为可操作的知识，需要的不仅是精密设备。</p></div><div class="sent"><p class="en">A <mark>skilled</mark> analyst must <mark>grasp</mark> how a <mark>cloudy</mark> morning can <mark>lessen</mark> the heat absorbed by asphalt, while a clear night allows stored warmth to radiate back into bedrooms without air conditioning.</p><p class="zh">熟练的分析人员必须明白，多云的早晨如何减少沥青吸收的热量，而晴朗的夜晚又如何让储存的热量辐射回没有空调的卧室。</p></div><div class="sent"><p class="en">Satellite imagery can reveal how a concrete <mark>ceiling</mark> of rooftops, a tangle of <mark>transit</mark> <mark>lanes</mark>, and the absence of tree canopy combine to form a <mark>compound</mark> <mark>hazard</mark>.</p><p class="zh">卫星图像可以揭示大片屋顶形成的混凝土顶盖、纵横交错的车道以及树冠缺失如何共同构成复合危险。</p></div><div class="sent"><p class="en"><mark>Inhabitants</mark> of low-income <mark>sectors</mark> often live in buildings that <mark>trap</mark> heat, and <mark>they</mark> may lack the <mark>money</mark> to <mark>insure</mark> their homes against damage or to pay for <mark>extra</mark> cooling.</p><p class="zh">低收入地区的居民往往住在容易积热的建筑里，而且可能没有钱为房屋投保或支付额外降温费用。</p></div><div class="sent"><p class="en">When a <mark>hurricane</mark> knocks out power, the same neighborhoods frequently suffer the most.</p><p class="zh">当飓风导致停电时，同样的社区往往受害最深。</p></div><div class="sent"><p class="en"><mark>Moreover</mark>, the <mark>confusion</mark> that <mark>arises</mark> during an emergency is <mark>aggravated</mark> by language barriers and by the fact that many residents are <mark>temporary</mark> renters with few <mark>qualifications</mark> to demand <mark>better</mark> housing from landlords.</p><p class="zh">此外，紧急情况中出现的混乱会因语言障碍而加剧，也因许多居民是临时租户、几乎没有资格要求房东改善住房条件而更加严重。</p></div><div class="sent"><p class="en"><mark>Nobody</mark> should have to <mark>grope</mark> through a heat wave without reliable information, yet that is precisely what happens in many cities.</p><p class="zh">任何人都不该在热浪中因缺乏可靠信息而手足无措，然而在许多城市，这恰恰是现实。</p></div></div><div class="para"><div class="sent"><p class="en">The drive to <mark>communicate</mark> risk effectively has pushed <mark>researchers</mark> to borrow tools from fields as diverse as psychology and transportation planning.</p><p class="zh">有效传达风险的动力促使研究人员借用心理学、交通规划等多个领域的工具。</p></div><div class="sent"><p class="en">One influential <mark>director</mark> of a climate institute argues that a single, <mark>universal</mark> heat index is less useful than a <mark>series</mark> of location-specific warnings.</p><p class="zh">一位有影响力的气候研究所所长认为，单一通用的热指数不如一系列针对具体地点的预警有用。</p></div><div class="sent"><p class="en">A temperature of 38 degrees Celsius may be merely unpleasant in a dry, breezy suburb but lethal in a humid, stagnant apartment block.</p><p class="zh">38摄氏度的气温在干燥多风的郊区或许只是令人不适，但在潮湿闷热、空气不流通的公寓楼里却可能致命。</p></div><div class="sent"><p class="en">To <mark>discriminate</mark> between these conditions, scientists now <mark>map</mark> surface temperatures at the <mark>scale</mark> of individual buildings, using sensors mounted on cars, drones, and even bicycles.</p><p class="zh">为了区分这些情况，科学家现在利用安装在汽车、无人机甚至自行车上的传感器，以单栋建筑为尺度绘制地表温度图。</p></div><div class="sent"><p class="en">This approach allows them to detect a <mark>noticeable</mark> <mark>glow</mark> of retained heat around certain <mark>intersections</mark>, where a lack of shade and a <mark>surplus</mark> of exhaust fumes create a <mark>foul</mark> microclimate.</p><p class="zh">这种方法使他们能够探测到某些交叉路口周围明显滞留的热量，那里缺乏遮阴且尾气过多，形成了恶劣的微气候。</p></div><div class="sent"><p class="en">The resulting <mark>maps</mark> are not static; <mark>they</mark> are periodically updated to capture the <mark>cycle</mark> of daily heating and cooling.</p><p class="zh">由此生成的地图并非一成不变；它们会定期更新，以捕捉每日升温和降温的循环。</p></div><div class="sent"><p class="en">A <mark>rider</mark> on a bicycle equipped with a small sensor can, in a single afternoon, <mark>dispatch</mark> thousands of readings to a central database, helping to <mark>purify</mark> the picture of how heat accumulates across a <mark>town</mark>.</p><p class="zh">骑着一辆装有小型传感器的自行车，一个下午就能向中央数据库发送数千条读数，帮助更清晰地呈现热量如何在城镇中积聚。</p></div></div><div class="para"><div class="sent"><p class="en">The political implications of this research are impossible to dismiss.</p><p class="zh">这项研究的政治影响不容忽视。</p></div><div class="sent"><p class="en">Urban heat is a <mark>scandal</mark> that <mark>haunts</mark> every level of <mark>administration</mark>, from the mayor&#x27;s office to the federal agencies that control disaster relief.</p><p class="zh">城市高温是一个困扰各级行政部门的丑闻，从市长办公室到负责救灾的联邦机构无一幸免。</p></div><div class="sent"><p class="en">When officials <mark>appoint</mark> task forces to study the problem, <mark>they</mark> often <mark>recruit</mark> <mark>enthusiastic</mark> volunteers, but sustained change <mark>requires</mark> the <mark>restraint</mark> to avoid quick fixes.</p><p class="zh">当官员们任命工作组研究这一问题时，他们常常招募热心的志愿者，但持续的改变需要克制，避免急功近利的权宜之计。</p></div><div class="sent"><p class="en">A <mark>patriotic</mark> appeal to shared sacrifice may <mark>excite</mark> a crowd at a rally, yet it cannot replace the slow, unglamorous work of rewriting building codes, expanding tree-planting <mark>campaigns</mark>, and retrofitting schools.</p><p class="zh">呼吁共同牺牲的爱国号召或许能在集会上激起人群的热情，但它无法取代重写建筑规范、扩大植树活动和改造学校这类缓慢而不起眼的工作。</p></div><div class="sent"><p class="en">Some legislators have tried to <mark>veto</mark> stricter regulations, claiming that the cost of compliance would <mark>drag</mark> <mark>down</mark> the construction <mark>sector</mark>.</p><p class="zh">一些立法者试图否决更严格的法规，声称合规成本会拖累建筑业。</p></div><div class="sent"><p class="en">But a <mark>frank</mark> look at the numbers suggests otherwise: every dollar spent on reflective roofs and shaded bus stops <mark>relieves</mark> pressure on emergency rooms and <mark>lessens</mark> the long-term <mark>tax</mark> burden.</p><p class="zh">但坦率地审视数据却得出相反的结论：花在反光屋顶和遮阴公交站上的每一美元，都能减轻急诊室的压力，并降低长期税收负担。</p></div><div class="sent"><p class="en">The <mark>validity</mark> of this argument is reinforced by studies that compare cities with similar climates but different policies.</p><p class="zh">这一论点的有效性得到了比较气候相似但政策不同城市的研究的支持。</p></div></div><div class="para"><div class="sent"><p class="en">There is also a deeper, almost philosophical question about what <mark>we</mark> owe to one another.</p><p class="zh">还有一个更深层、近乎哲学性的问题：我们彼此之间究竟亏欠什么。</p></div><div class="sent"><p class="en">The word &quot;community&quot; <mark>originates</mark> from the Latin for &quot;shared obligation,&quot; and a <mark>thoughtful</mark> observer might <mark>reckon</mark> that no amount of individual effort can substitute for collective action.</p><p class="zh">“社区”一词源自拉丁语，意为“共同的义务”，而有心的观察者可能会认为，任何个人的努力都无法替代集体行动。</p></div><div class="sent"><p class="en">When a family can afford a <mark>vacation</mark> to a cooler region, <mark>they</mark> can temporarily escape the worst of a heat wave.</p><p class="zh">当一个家庭负担得起去凉爽地区度假时，他们可以暂时避开最严重的酷热。</p></div><div class="sent"><p class="en">But the old man <mark>who</mark> lives alone on the top floor, the child waiting at an unsheltered bus stop, and the night-shift worker <mark>who</mark> cannot afford a taxi cannot simply <mark>lift</mark> themselves out of harm&#x27;s way.</p><p class="zh">但独居在顶楼的老人、在没有遮蔽的公交站等车的孩子，以及付不起出租车费的夜班工人，却无法自行脱离险境。</p></div><div class="sent"><p class="en">The <mark>latent</mark> danger of extreme heat is that it <mark>punishes</mark> precisely those <mark>who</mark> have the fewest options.</p><p class="zh">极端高温的潜在危险在于，它恰恰惩罚那些选择最少的人。</p></div><div class="sent"><p class="en">To <mark>snatch</mark> a few hours of sleep, some residents <mark>drag</mark> mattresses onto fire escapes or sleep in parked cars with the engine running—a decision that introduces its own set of risks.</p><p class="zh">为了抢得几个小时的睡眠，一些居民把床垫拖到消防梯上，或睡在发动机仍在运转的汽车里——这一决定本身就带来一系列风险。</p></div><div class="sent"><p class="en">The <mark>sadness</mark> of these <mark>scenes</mark> should not <mark>bore</mark> us into indifference; it should <mark>bind</mark> us to a higher <mark>standard</mark> of care.</p><p class="zh">这些场景的悲哀不应让我们麻木到无动于衷；它应当促使我们达到更高的照护标准。</p></div></div><div class="para"><div class="sent"><p class="en">Looking ahead, the challenge is to move from mapping to mitigation.</p><p class="zh">展望未来，挑战在于从绘图走向缓解。</p></div><div class="sent"><p class="en">A <mark>revolutionary</mark> shift in building design is already underway, with architects experimenting with materials that <mark>quench</mark> heat rather than store it.</p><p class="zh">建筑设计领域的一场革命性转变已经开始，建筑师们正在试验能够消解热量而非储存热量的材料。</p></div><div class="sent"><p class="en">Green roofs planted with native grasses act as natural <mark>transformers</mark>, converting sunlight into evaporation instead of thermal mass.</p><p class="zh">种植本地草的绿色屋顶充当天然的转换器，把阳光转化为蒸发，而不是热质量。</p></div><div class="sent"><p class="en">Some cities are installing misting stations at busy <mark>intersections</mark>, while others are <mark>dispatching</mark> mobile teams to check on vulnerable residents during heat alerts.</p><p class="zh">一些城市正在繁忙路口安装喷雾降温站，另一些则在高温警报期间派出流动小组探访易受影响居民。</p></div><div class="sent"><p class="en">The goal is not to eliminate heat—an impossible task—but to make it survivable for everyone, regardless of income or neighborhood.</p><p class="zh">目标不是消除高温——那是不可能完成的任务——而是让每个人都能在高温中生存下来，无论收入高低或住在哪个社区。</p></div><div class="sent"><p class="en">A <mark>director</mark> of a public health agency recently put it this way: &quot;<mark>We</mark> cannot control the sun, but <mark>we</mark> can control the surfaces beneath it.</p><p class="zh">一位公共卫生机构负责人最近这样说道：“我们无法控制太阳，但我们可以控制太阳底下的表面。</p></div><div class="sent"><p class="en">&quot; That <mark>message</mark>, simple as it sounds, implies a profound shift in responsibility.</p><p class="zh">” 这句话听起来简单，却意味着责任上的深刻转变。</p></div><div class="sent"><p class="en">It asks us to see urban design not as a neutral backdrop but as a <mark>decisive</mark> factor in <mark>who</mark> lives and <mark>who</mark> dies when temperatures soar.</p><p class="zh">它要求我们不要把城市设计看作中性的背景，而要把它视为气温飙升时决定谁生谁死的关键因素。</p></div></div><div class="para"><div class="sent"><p class="en">In the end, the fight against urban heat is a test of whether <mark>we</mark> can use knowledge to <mark>lessen</mark> suffering.</p><p class="zh">归根结底，对抗城市高温是一场考验，考验我们能否运用知识来减轻苦难。</p></div><div class="sent"><p class="en">The data are there, waiting to be read.</p><p class="zh">数据就在那里，等待被解读。</p></div><div class="sent"><p class="en">The technology exists to <mark>map</mark>, <mark>communicate</mark>, and respond.</p><p class="zh">用于绘图、沟通和响应的技术已经存在。</p></div><div class="sent"><p class="en">What remains is the harder work of political will and moral imagination.</p><p class="zh">剩下的是更艰难的工作：政治意愿和道德想象力。</p></div><div class="sent"><p class="en">A <mark>boy</mark> growing up in a treeless apartment complex, a <mark>frog</mark> stranded in a drying urban wetland, a <mark>cherry</mark> tree struggling to bloom beside a heat-belching <mark>transformer</mark>—all are sending <mark>signals</mark> about the same underlying reality.</p><p class="zh">一个在没有树木的公寓楼群里长大的男孩，一只被困在日渐干涸的城市湿地中的青蛙，一棵在喷吐热气的变压器旁艰难开花的樱桃树——它们都在传递着同一个现实底层的信号。</p></div><div class="sent"><p class="en">To ignore those <mark>signals</mark> is to choose <mark>confusion</mark> over clarity, and neglect over care.</p><p class="zh">忽视这些信号，就是选择混乱而非清晰，选择疏忽而非关怀。</p></div><div class="sent"><p class="en">The <mark>future</mark> will not be shaped by accidents of weather alone, but by the choices <mark>we</mark> make in the intervals between disasters.</p><p class="zh">未来不会仅由天气的偶然所塑造，更取决于我们在灾难间歇期做出的选择。</p></div><div class="sent"><p class="en">If <mark>we</mark> are <mark>honest</mark> about the science and <mark>confident</mark> in our capacity to act, the next heat wave need not be a tragedy foretold.</p><p class="zh">如果我们对科学坦诚，并对自己行动的能力充满信心，那么下一场热浪未必注定成为悲剧。</p></div></div>
-</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">news</span><span class="chip on">estimate</span><span class="chip on">Friday</span><span class="chip on">variety</span><span class="chip on">purpose</span><span class="chip on">neat</span><span class="chip off">outstanding</span><span class="chip on">essence</span><span class="chip off">razor</span><span class="chip off">independent</span><span class="chip on">frog</span><span class="chip off">woollen</span><span class="chip on">lessen</span><span class="chip off">carrot</span><span class="chip on">cycle</span><span class="chip on">discriminate</span><span class="chip on">scale</span><span class="chip off">lever</span><span class="chip on">locate</span><span class="chip on">decimal</span><span class="chip on">coincide</span><span class="chip on">ceiling</span><span class="chip on">hurricane</span><span class="chip on">orderly</span><span class="chip off">bill</span><span class="chip off">editorial</span><span class="chip on">better</span><span class="chip on">excite</span><span class="chip on">aggravate</span><span class="chip on">skilled</span><span class="chip on">snatch</span><span class="chip on">inhabitant</span><span class="chip on">appoint</span><span class="chip on">deepen</span><span class="chip on">we</span><span class="chip off">spectator</span><span class="chip on">insure</span><span class="chip off">Notation</span><span class="chip on">compound</span><span class="chip on">who</span><span class="chip on">punish</span><span class="chip on">future</span><span class="chip off">conquest</span><span class="chip on">confident</span><span class="chip on">lane</span><span class="chip on">communicate</span><span class="chip off">rank</span><span class="chip off">fun</span><span class="chip off">convict</span><span class="chip on">nobody</span><span class="chip on">map</span><span class="chip off">search</span><span class="chip on">hazard</span><span class="chip on">director</span><span class="chip on">signal</span><span class="chip on">define</span><span class="chip on">noticeable</span><span class="chip on">extra</span><span class="chip off">heavily</span><span class="chip off">sensitive</span><span class="chip on">vacation</span><span class="chip on">qualification</span><span class="chip on">patriotic</span><span class="chip on">reckon</span><span class="chip on">desk</span><span class="chip on">enthusiastic</span><span class="chip on">honest</span><span class="chip on">decisive</span><span class="chip on">temporary</span><span class="chip off">terminate</span><span class="chip off">nest</span><span class="chip on">require</span><span class="chip on">universal</span><span class="chip off">instruct</span><span class="chip off">acquaintance</span><span class="chip off">justify</span><span class="chip off">strongly</span><span class="chip on">validity</span><span class="chip on">they</span><span class="chip on">cloudy</span><span class="chip on">revolutionary</span><span class="chip on">researcher</span><span class="chip off">incredible</span><span class="chip off">price</span><span class="chip on">dispatch</span><span class="chip on">town</span><span class="chip off">frequent</span><span class="chip off">badminton</span><span class="chip off">turbulent</span><span class="chip off">spy</span><span class="chip on">intersection</span><span class="chip on">glow</span><span class="chip off">piece</span><span class="chip off">mineral</span><span class="chip on">quench</span><span class="chip on">latent</span><span class="chip on">recruit</span><span class="chip off">basketball</span><span class="chip on">restraint</span><span class="chip on">bore</span><span class="chip on">sadness</span><span class="chip off">swamp</span><span class="chip on">transformation</span><span class="chip off">rainy</span><span class="chip off">ownership</span><span class="chip on">drag</span><span class="chip on">bind</span><span class="chip off">imply</span><span class="chip on">steady</span><span class="chip on">veto</span><span class="chip on">boy</span><span class="chip on">administration</span><span class="chip off">tube</span><span class="chip off">practically</span><span class="chip on">arise</span><span class="chip off">westward</span><span class="chip on">grope</span><span class="chip on">money</span><span class="chip off">augment</span><span class="chip on">sector</span><span class="chip off">picnic</span><span class="chip off">freely</span><span class="chip on">series</span><span class="chip on">message</span><span class="chip on">trap</span><span class="chip on">haunt</span><span class="chip on">campaign</span><span class="chip off">fertilize</span><span class="chip on">purify</span><span class="chip off">horn</span><span class="chip on">originate</span><span class="chip off">learned</span><span class="chip off">please</span><span class="chip off">right</span><span class="chip on">evidence</span><span class="chip on">grasp</span><span class="chip off">glue</span><span class="chip off">simultaneous</span><span class="chip off">FALSE</span><span class="chip on">cherry</span><span class="chip on">lift</span><span class="chip off">plate</span><span class="chip on">frank</span><span class="chip on">device</span><span class="chip off">tractor</span><span class="chip on">confusion</span><span class="chip off">expensive</span><span class="chip on">foul</span><span class="chip on">moreover</span><span class="chip off">await</span><span class="chip on">surplus</span><span class="chip off">urge</span><span class="chip on">down</span><span class="chip off">proficiency</span><span class="chip off">professional</span><span class="chip off">lazy</span><span class="chip on">relieve</span><span class="chip on">standard</span><span class="chip off">grip</span><span class="chip on">scene</span><span class="chip off">spelling</span><span class="chip on">array</span><span class="chip on">tax</span><span class="chip off">chocolate</span><span class="chip off">amongst</span><span class="chip off">concern</span><span class="chip off">mix</span><span class="chip off">marry</span><span class="chip off">fish</span><span class="chip off">stall</span><span class="chip on">thoughtful</span><span class="chip on">transit</span><span class="chip off">tan</span><span class="chip on">scandal</span><span class="chip on">rider</span><span class="chip off">communism</span><span class="chip off">chalk</span><span class="chip on">transformer</span><span class="chip off">tooth</span><span class="chip off">strive</span><span class="chip off">range</span><span class="chip off">kilometer</span><span class="chip off">ore</span><span class="chip off">special</span><span class="chip off">periodic</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-02<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-02<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮开关、阅读进度、回到顶部、锚点展开
-   真题页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。 */
+</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip on">news</span><span class="chip on">estimate</span><span class="chip on">Friday</span><span class="chip on">variety</span><span class="chip on">purpose</span><span class="chip on">neat</span><span class="chip off">outstanding</span><span class="chip on">essence</span><span class="chip off">razor</span><span class="chip off">independent</span><span class="chip on">frog</span><span class="chip off">woollen</span><span class="chip on">lessen</span><span class="chip off">carrot</span><span class="chip on">cycle</span><span class="chip on">discriminate</span><span class="chip on">scale</span><span class="chip off">lever</span><span class="chip on">locate</span><span class="chip on">decimal</span><span class="chip on">coincide</span><span class="chip on">ceiling</span><span class="chip on">hurricane</span><span class="chip on">orderly</span><span class="chip off">bill</span><span class="chip off">editorial</span><span class="chip on">better</span><span class="chip on">excite</span><span class="chip on">aggravate</span><span class="chip on">skilled</span><span class="chip on">snatch</span><span class="chip on">inhabitant</span><span class="chip on">appoint</span><span class="chip on">deepen</span><span class="chip on">we</span><span class="chip off">spectator</span><span class="chip on">insure</span><span class="chip off">Notation</span><span class="chip on">compound</span><span class="chip on">who</span><span class="chip on">punish</span><span class="chip on">future</span><span class="chip off">conquest</span><span class="chip on">confident</span><span class="chip on">lane</span><span class="chip on">communicate</span><span class="chip off">rank</span><span class="chip off">fun</span><span class="chip off">convict</span><span class="chip on">nobody</span><span class="chip on">map</span><span class="chip off">search</span><span class="chip on">hazard</span><span class="chip on">director</span><span class="chip on">signal</span><span class="chip on">define</span><span class="chip on">noticeable</span><span class="chip on">extra</span><span class="chip off">heavily</span><span class="chip off">sensitive</span><span class="chip on">vacation</span><span class="chip on">qualification</span><span class="chip on">patriotic</span><span class="chip on">reckon</span><span class="chip on">desk</span><span class="chip on">enthusiastic</span><span class="chip on">honest</span><span class="chip on">decisive</span><span class="chip on">temporary</span><span class="chip off">terminate</span><span class="chip off">nest</span><span class="chip on">require</span><span class="chip on">universal</span><span class="chip off">instruct</span><span class="chip off">acquaintance</span><span class="chip off">justify</span><span class="chip off">strongly</span><span class="chip on">validity</span><span class="chip on">they</span><span class="chip on">cloudy</span><span class="chip on">revolutionary</span><span class="chip on">researcher</span><span class="chip off">incredible</span><span class="chip off">price</span><span class="chip on">dispatch</span><span class="chip on">town</span><span class="chip off">frequent</span><span class="chip off">badminton</span><span class="chip off">turbulent</span><span class="chip off">spy</span><span class="chip on">intersection</span><span class="chip on">glow</span><span class="chip off">piece</span><span class="chip off">mineral</span><span class="chip on">quench</span><span class="chip on">latent</span><span class="chip on">recruit</span><span class="chip off">basketball</span><span class="chip on">restraint</span><span class="chip on">bore</span><span class="chip on">sadness</span><span class="chip off">swamp</span><span class="chip on">transformation</span><span class="chip off">rainy</span><span class="chip off">ownership</span><span class="chip on">drag</span><span class="chip on">bind</span><span class="chip off">imply</span><span class="chip on">steady</span><span class="chip on">veto</span><span class="chip on">boy</span><span class="chip on">administration</span><span class="chip off">tube</span><span class="chip off">practically</span><span class="chip on">arise</span><span class="chip off">westward</span><span class="chip on">grope</span><span class="chip on">money</span><span class="chip off">augment</span><span class="chip on">sector</span><span class="chip off">picnic</span><span class="chip off">freely</span><span class="chip on">series</span><span class="chip on">message</span><span class="chip on">trap</span><span class="chip on">haunt</span><span class="chip on">campaign</span><span class="chip off">fertilize</span><span class="chip on">purify</span><span class="chip off">horn</span><span class="chip on">originate</span><span class="chip off">learned</span><span class="chip off">please</span><span class="chip off">right</span><span class="chip on">evidence</span><span class="chip on">grasp</span><span class="chip off">glue</span><span class="chip off">simultaneous</span><span class="chip off">FALSE</span><span class="chip on">cherry</span><span class="chip on">lift</span><span class="chip off">plate</span><span class="chip on">frank</span><span class="chip on">device</span><span class="chip off">tractor</span><span class="chip on">confusion</span><span class="chip off">expensive</span><span class="chip on">foul</span><span class="chip on">moreover</span><span class="chip off">await</span><span class="chip on">surplus</span><span class="chip off">urge</span><span class="chip on">down</span><span class="chip off">proficiency</span><span class="chip off">professional</span><span class="chip off">lazy</span><span class="chip on">relieve</span><span class="chip on">standard</span><span class="chip off">grip</span><span class="chip on">scene</span><span class="chip off">spelling</span><span class="chip on">array</span><span class="chip on">tax</span><span class="chip off">chocolate</span><span class="chip off">amongst</span><span class="chip off">concern</span><span class="chip off">mix</span><span class="chip off">marry</span><span class="chip off">fish</span><span class="chip off">stall</span><span class="chip on">thoughtful</span><span class="chip on">transit</span><span class="chip off">tan</span><span class="chip on">scandal</span><span class="chip on">rider</span><span class="chip off">communism</span><span class="chip off">chalk</span><span class="chip on">transformer</span><span class="chip off">tooth</span><span class="chip off">strive</span><span class="chip off">range</span><span class="chip off">kilometer</span><span class="chip off">ore</span><span class="chip off">special</span><span class="chip off">periodic</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-09-02<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-09-02<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮/答案开关、单句点击展开译文、阅读进度、回到顶部、锚点展开
+   真题页与真题试卷页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。
+   body[data-remember] 的页面会把「藏译文 / 藏答案」记在本机，翻上一套下一套时保持。 */
 (function () {
   'use strict';
   var body = document.body;
+  var STORE = 'cet6-read-prefs';
+  var remember = body.hasAttribute('data-remember');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TOGGLES = {
+    zh: { cls: 'no-zh', on: '显示译文', off: '隐藏译文' },
+    fill: { cls: 'no-fill', on: '显示答案', off: '隐藏答案' },
+    mark: { cls: 'no-mark', on: '显示高亮', off: '隐藏高亮' }
+  };
+
+  function injectZhHint() {
+    var inner = document.querySelector('.ctrls .inner');
+    if (!inner || !inner.querySelector('[data-act="zh"]')) return;
+    if (!document.querySelector('.sent .zh') || inner.querySelector('.zh-hint')) return;
+    var hint = document.createElement('span');
+    hint.className = 'zh-hint';
+    hint.setAttribute('aria-live', 'polite');
+    hint.textContent = '点击英文句展开单句译文';
+    inner.appendChild(hint);
+  }
+  injectZhHint();
+
+  function clearZhStyle(zh) {
+    if (!zh) return;
+    if (zh._pt) { clearTimeout(zh._pt); zh._pt = 0; }
+    zh.style.height = '';
+    zh.style.overflow = '';
+    zh.style.opacity = '';
+    zh.style.marginTop = '';
+    zh.style.transform = '';
+    zh.style.transition = '';
+  }
+
+  function resetPeeks() {
+    document.querySelectorAll('.sent.peek, .sent.peeking-out').forEach(function (s) {
+      s.classList.remove('peek', 'peeking-out');
+      clearZhStyle(s.querySelector('.zh'));
+    });
+  }
+
+  function toggleSent(sent) {
+    var zh = sent.querySelector('.zh');
+    if (!zh) return;
+    var isOpen = sent.classList.contains('peek') && !sent.classList.contains('peeking-out');
+    if (reduce) {
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.toggle('peek', !isOpen);
+      return;
+    }
+    if (!isOpen) {
+      var startH = sent.classList.contains('peek') ? zh.offsetHeight : 0;
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.add('peek');
+      var targetH = zh.scrollHeight;
+      zh.style.overflow = 'hidden';
+      zh.style.height = startH + 'px';
+      if (startH === 0) {
+        zh.style.opacity = '0';
+        zh.style.marginTop = '0px';
+        zh.style.transform = 'translateY(-4px)';
+      }
+      zh.offsetHeight;
+      zh.style.transition = 'height .28s var(--ease),opacity .24s var(--ease),margin-top .28s var(--ease),transform .28s var(--ease)';
+      zh.style.height = targetH + 'px';
+      zh.style.opacity = '1';
+      zh.style.marginTop = '';
+      zh.style.transform = 'none';
+      zh._pt = setTimeout(function () { clearZhStyle(zh); }, 320);
+    } else {
+      var curH = zh.offsetHeight;
+      clearZhStyle(zh);
+      sent.classList.add('peeking-out');
+      zh.style.overflow = 'hidden';
+      zh.style.height = curH + 'px';
+      zh.style.opacity = '1';
+      zh.style.transform = 'none';
+      zh.offsetHeight;
+      zh.style.transition = 'height .24s var(--ease),opacity .2s var(--ease),margin-top .24s var(--ease),transform .24s var(--ease)';
+      zh.style.height = '0px';
+      zh.style.opacity = '0';
+      zh.style.marginTop = '0px';
+      zh.style.transform = 'translateY(-4px)';
+      zh._pt = setTimeout(function () {
+        sent.classList.remove('peek', 'peeking-out');
+        clearZhStyle(zh);
+      }, 270);
+    }
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     body.classList.toggle('scrolled', y > 6);
+    body.classList.toggle('deep', y > 480);
     var bar = document.querySelector('.rdbar i');
     if (bar) {
       var h = document.documentElement.scrollHeight - innerHeight;
@@ -363,36 +536,80 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 按钮：data-act = zh | mark | open | close */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'zh') {
-      var off = body.classList.toggle('no-zh');
-      b.setAttribute('aria-pressed', String(off));
+  /* 打开/关闭一个开关，并同步按钮的 aria-pressed 与文字 */
+  function apply(key, on) {
+    var t = TOGGLES[key];
+    if (!t) return null;
+    body.classList.toggle(t.cls, !!on);
+    if (key === 'zh' && !on) resetPeeks();
+    var b = document.querySelector('[data-act="' + key + '"]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on));
       var lab = b.querySelector('.lab');
-      if (lab) lab.textContent = off ? '显示译文' : '隐藏译文';
-    } else if (act === 'mark') {
-      var off2 = body.classList.toggle('no-mark');
-      b.setAttribute('aria-pressed', String(off2));
-      var lab2 = b.querySelector('.lab');
-      if (lab2) lab2.textContent = off2 ? '显示高亮' : '隐藏高亮';
-    } else if (act === 'open') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
-    } else if (act === 'close') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
-    } else if (act === 'top') {
+      if (lab) lab.textContent = on ? t.on : t.off;
+    }
+    return !!on;
+  }
+
+  function savePrefs() {
+    if (!remember) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        zh: body.classList.contains('no-zh'),
+        fill: body.classList.contains('no-fill')
+      }));
+    } catch (e) { /* 隐私模式或 file:// 下忽略 */ }
+  }
+
+  function loadPrefs() {
+    if (!remember) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return; }
+    if (!p) return;
+    apply('zh', p.zh);
+    apply('fill', p.fill);
+  }
+  loadPrefs();
+
+  /* 按钮：data-act = zh | fill | mark | open | close | top；吸顶导航的 .topbtn 也回顶；
+     隐藏译文模式下点击英文句切换该句译文 */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('.topbtn') : null;
+    if (tb) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) {
+      var act = b.getAttribute('data-act');
+      if (TOGGLES[act]) {
+        apply(act, !body.classList.contains(TOGGLES[act].cls));
+        savePrefs();
+      } else if (act === 'open') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
+      } else if (act === 'close') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
+      } else if (act === 'top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (body.classList.contains('no-zh')) {
+      if (e.target.closest && e.target.closest('a, button, summary, details, input')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).trim()) return;
+      var sent = e.target.closest ? e.target.closest('.sent') : null;
+      if (sent) toggleSent(sent);
     }
   });
 
-  /* 锚点：展开祖先 details 再滚动 */
+  /* 锚点：展开祖先 details 再滚动（真题原锚点形如 #2023-06-1-A，选择器非法时跳过） */
   function openHash() {
     if (!location.hash) return;
     var el = null;
-    try { el = document.querySelector(location.hash); } catch (err) { return; }
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
     if (!el) return;
     var d = el.closest('details');
     if (d) d.open = true;
