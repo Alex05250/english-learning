@@ -12,10 +12,13 @@
 }
 .pronunciation-speak svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pronunciation-speak:hover,.pronunciation-speak.is-speaking{background:var(--accent);color:white}
+.pronunciation-speak.is-loading{animation:pronunciation-pulse 1s ease-in-out infinite}
 .pronunciation-speak:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pronunciation-speak:disabled{opacity:.35;cursor:not-allowed}
 .pronunciation-speak[hidden]{display:none}
 .pronunciation-speak--large{width:40px;height:40px;margin:7px auto 0}
 #pronunciation-notice{position:fixed;left:50%;bottom:24px;z-index:1000;max-width:90vw;padding:10px 15px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:13px;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
 #pronunciation-notice.on{opacity:1;transform:translate(-50%,0)}
+@keyframes pronunciation-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.pronunciation-speak.is-loading{animation:none}}
 @media(max-width:600px){.wrow .ipa,.face .fi,.quiz .qipa{font-size:14px}.pronunciation-speak{width:38px;height:38px}}
