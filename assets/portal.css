@@ -54,11 +54,11 @@ body.portal{
   color:var(--accent);margin-bottom:18px;
 }
 .half h1{
-  font-size:clamp(38px,4.4vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1.02;
-  margin-bottom:18px;
+  font-size:clamp(36px,4.2vw,68px);font-weight:600;letter-spacing:-.022em;line-height:1.14;
+  margin-bottom:16px;
 }
 .half h1 span{color:var(--faint)}
-.half .sub{font-size:13.5px;color:var(--sub);letter-spacing:.01em;margin-bottom:26px}
+.half .sub{font-size:14px;color:var(--sub);line-height:1.6;letter-spacing:.01em;margin-bottom:28px}
 .half .go{
   display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;
   border-radius:99px;border:1px solid var(--fg);

@@ -310,12 +310,12 @@ footer a:hover{color:var(--accent)}
   color:var(--accent);margin-bottom:12px;
 }
 .ihead h1{
-  font-size:clamp(27px,3.6vw,42px);font-weight:600;letter-spacing:-.035em;
-  line-height:1.14;margin-bottom:12px;
+  font-size:clamp(27px,3.6vw,42px);font-weight:600;letter-spacing:-.022em;
+  line-height:1.18;margin-bottom:12px;
 }
 .ihead h1 .dim{color:var(--sub)}
 .ihead .lede{
-  font-size:14.5px;color:var(--sub);line-height:1.68;max-width:46ch;margin:0;
+  font-size:14.5px;color:var(--sub);line-height:1.72;max-width:36em;margin:0;
   letter-spacing:-.004em;text-wrap:pretty;
 }
 .iprog{

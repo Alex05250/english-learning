@@ -3,9 +3,9 @@
 /* ───────── 主页 ───────── */
 .hero--home{
   max-width:1020px;
-  padding:clamp(56px,9vh,104px) 24px clamp(40px,6vh,64px);
+  padding:clamp(52px,8vh,92px) 24px clamp(36px,5.5vh,56px);
 }
-.hero--home h1{font-size:clamp(38px,6.9vw,76px);letter-spacing:-.028em}
+.hero--home h1{font-size:clamp(36px,6.2vw,72px);letter-spacing:-.022em;line-height:1.14}
 .br-d{display:block}
 @media (max-width:720px){.br-d{display:none}}
 .hero--home .lede{max-width:min(560px,90vw)}
@@ -17,7 +17,7 @@
 .tile{
   display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(20px,4vw,64px);
   text-decoration:none;color:inherit;position:relative;
-  padding:clamp(30px,5.4vw,54px) clamp(4px,1.4vw,18px);
+  padding:clamp(32px,5vw,52px) clamp(6px,1.4vw,18px);
   border-top:1px solid var(--line);
   opacity:0;transform:translateY(20px);
   transition:opacity .7s var(--ease),transform .65s var(--ease);
@@ -31,30 +31,30 @@
 }
 .tile:hover::after{opacity:1}
 .tile .kick{
-  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:14px;
+  font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;
 }
 .tile h2{
-  font-size:clamp(25px,3.5vw,40px);font-weight:600;letter-spacing:-.032em;line-height:1.16;
-  margin-bottom:14px;text-wrap:balance;
+  font-size:clamp(24px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.2;
+  margin-bottom:12px;text-wrap:balance;
 }
 .tile .body{
-  font-size:clamp(14px,1.5vw,15.5px);color:var(--sub);line-height:1.65;max-width:46ch;
+  font-size:clamp(14px,1.5vw,15.5px);color:var(--sub);line-height:1.72;max-width:36em;
   letter-spacing:-.005em;text-wrap:pretty;
 }
 .tile .go{
-  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
-  font-size:13.5px;font-weight:500;color:var(--accent);
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  font-size:14px;font-weight:500;color:var(--accent);
 }
 .tile .go .arw{transition:transform .32s var(--ease)}
 .tile:hover .go .arw{transform:translateX(5px)}
 .tile-num{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .tile-num b{
-  font-size:clamp(46px,9vw,104px);font-weight:600;letter-spacing:-.055em;line-height:.9;
+  font-size:clamp(48px,8.2vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.92;
   font-variant-numeric:tabular-nums;transition:color .4s var(--ease);
 }
 .tile:hover .tile-num b{color:var(--accent)}
-.tile-num s{text-decoration:none;font-size:12px;color:var(--faint);letter-spacing:.01em;white-space:nowrap}
+.tile-num s{text-decoration:none;font-size:12px;color:var(--sub);opacity:.82;letter-spacing:.01em;white-space:nowrap}
 .tile-num .live{
   font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums;
   max-width:34ch;text-align:right;line-height:1.5;
@@ -79,10 +79,10 @@
   color:var(--accent);margin-bottom:16px;
 }
 .phead h1{
-  font-size:clamp(30px,5.2vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.08;margin-bottom:16px;
+  font-size:clamp(30px,5.2vw,54px);font-weight:600;letter-spacing:-.022em;line-height:1.14;margin-bottom:16px;
 }
 .phead .lede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.65;max-width:520px;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;max-width:36em;
   margin:0 auto;text-wrap:pretty;
 }
 .phead .fact{

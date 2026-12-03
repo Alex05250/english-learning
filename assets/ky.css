@@ -47,16 +47,17 @@
 
 /* ── 考研落地页：功能清单（进度已挪到 60 天词表页） ── */
 .kyfacts{
-  max-width:1120px;margin:0 auto;padding:6px 24px 10px;
+  max-width:1120px;margin:0 auto;padding:4px 0;
   display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.kyfacts div{padding:20px 18px 22px;border-right:1px solid var(--hair)}
+.kyfacts div{padding:20px 18px;border-right:1px solid var(--hair)}
+.kyfacts div:first-child{padding-left:clamp(6px,1.4vw,18px)}
 .kyfacts div:last-child{border-right:0}
 .kyfacts b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
-.kyfacts s{text-decoration:none;font-size:12px;color:var(--faint);line-height:1.6;display:block}
+.kyfacts s{text-decoration:none;font-size:12px;color:var(--sub);opacity:.84;line-height:1.6;display:block}
 @media (max-width:720px){
-  .kyfacts{grid-template-columns:1fr 1fr;padding:4px 16px 8px}
+  .kyfacts{grid-template-columns:1fr 1fr;padding:4px 0}
   .kyfacts div{padding:16px 14px 18px;border-right:0;border-bottom:1px solid var(--hair)}
 }
 
@@ -64,21 +65,21 @@
 .home .tiles{padding-top:clamp(8px,1.6vw,18px)}
 
 /* 接下来（筹备中）紧凑清单 */
-.soonblock{max-width:1120px;margin:0 auto;padding:10px 24px 30px}
-.soonhead{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 6px 2px}
+.soonblock{max-width:1120px;margin:0 auto;padding:26px 0 12px}
+.soonhead{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 6px clamp(6px,1.4vw,18px)}
 .soonrow{
   display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:baseline;
-  padding:18px 2px;border-bottom:1px solid var(--hair);
+  padding:18px clamp(6px,1.4vw,18px);border-bottom:1px solid var(--hair);
 }
 .soonrow:first-of-type{border-top:1px solid var(--hair)}
 .soonrow .st{font-size:14.5px;font-weight:600;color:var(--sub)}
-.soonrow .sd{font-size:12.5px;color:var(--faint)}
+.soonrow .sd{font-size:12.5px;color:var(--sub);opacity:.84}
 .soonrow .stag{
   font-size:11px;color:var(--faint);border:1px dashed color-mix(in srgb,var(--fg) 20%,transparent);
   border-radius:99px;padding:3px 10px;white-space:nowrap;
 }
 @media (max-width:720px){
-  .soonblock{padding:6px 16px 40px}
+  .soonblock{padding:22px 0 20px}
   .soonrow{grid-template-columns:1fr auto;row-gap:4px}
   .soonrow .sd{grid-column:1 / -1}
 }
