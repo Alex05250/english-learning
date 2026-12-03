@@ -383,3 +383,7 @@
 
 /* 真题例句：异步加载，失败时原词表仍可正常使用 */
 (function(){var s=document.createElement('script');s.src=new URL('word-usage.js?v=20261114a',document.currentScript.src).href;document.head.appendChild(s);}());
+
+/* 音标与读音：共享给词表、闪卡和测验。 */
+(function(){var s=document.createElement('script');s.src=new URL('pronunciation.js?v=20261203a',document.currentScript.src).href;document.head.appendChild(s);}());
+
