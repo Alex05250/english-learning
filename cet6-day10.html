@@ -167,12 +167,16 @@ h1 .l:nth-child(2){animation-delay:.20s}
   color:var(--accent);margin-bottom:18px;
 }
 .rhead h1{
-  font-size:clamp(31px,4.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.038em;
+  font-size:clamp(31px,4.6vw,50px);line-height:1.15;font-weight:600;letter-spacing:-.022em;
   margin-bottom:18px;text-wrap:balance;animation:softIn .8s var(--ease) .08s both;
 }
+.rhead h1 .dim{
+  display:block;margin-top:8px;font-size:.56em;font-weight:600;letter-spacing:-.02em;
+  color:var(--faint);
+}
 .rhead .rlede{
-  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.66;letter-spacing:-.005em;
-  max-width:56ch;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
+  font-size:clamp(14px,1.6vw,16px);color:var(--sub);line-height:1.72;letter-spacing:-.004em;
+  max-width:38em;text-wrap:pretty;animation:softIn .8s var(--ease) .16s both;
 }
 .rhead .rfact{
   margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
@@ -224,7 +228,26 @@ h1 .l:nth-child(2){animation-delay:.20s}
   transition:opacity .3s var(--ease);text-wrap:pretty;
 }
 .zh-empty{color:var(--warn);font-size:12.5px;padding-left:0;border-left-color:transparent}
-body.no-zh .zh{display:none}
+body.no-zh .sent:not(.peek) .zh{display:none}
+body.no-zh .sent{
+  border-radius:10px;margin:0 -10px 10px;padding:5px 10px;cursor:pointer;
+  transition:background .22s var(--ease);
+}
+body.no-zh .sent:last-child{margin-bottom:0}
+@media (hover:hover){
+  body.no-zh .sent:hover{background:var(--fill)}
+}
+body.no-zh .sent:active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.no-zh .sent.peek{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.no-zh .sent.peek .zh{
+  display:block;border-left-color:color-mix(in srgb,var(--accent) 48%,transparent);
+}
+.ctrls .zh-hint{
+  font-size:12px;color:var(--faint);letter-spacing:.01em;margin-left:4px;
+  opacity:0;max-width:0;overflow:hidden;white-space:nowrap;pointer-events:none;
+  transition:opacity .26s var(--ease),max-width .3s var(--ease);
+}
+body.no-zh .ctrls .zh-hint{opacity:1;max-width:220px}
 mark{
   background:color-mix(in srgb,var(--accent) 15%,transparent);color:inherit;
   border-radius:2px;padding:0 1.5px;transition:background .3s var(--ease);
@@ -247,9 +270,33 @@ body.no-mark mark{background:transparent;padding:0}
 .bchip.off,.chips .chip.off{background:var(--fill);color:var(--faint);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px}
 .bchip:hover{transform:translateY(-1px)}
 
-/* ───────── 真题页：考期 / 套题 / 文章 ───────── */
+/* ───────── 真题目录页：考期分组 + 套题行 ───────── */
+.sgrp{margin:0 0 clamp(28px,4.4vh,42px)}
+.sgrp:last-child{margin-bottom:0}
+.sgrph{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:0 0 2px;padding:0 6px 12px;border-bottom:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.028em;
+  scroll-margin-top:64px;
+}
+.sgrph .sgmeta{
+  margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);
+  letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.sgrph + .rowline{border-top:none}
+/* 目录行：本页没有左侧编号列（套号已在标题里），两列即可（.list 提权，避免被 site.css 的三列覆盖） */
+.list .rowline{grid-template-columns:1fr auto}
+.list .rowline .rgo{justify-self:end}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stags i{
+  font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em;
+  padding:3px 8px;border-radius:6px;background:var(--fill);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ───────── 单套试卷页：分节跳转 / 文章卡 / 上一套下一套 ───────── */
 .toc{
-  max-width:760px;margin:0 auto;padding:18px 24px 0;
+  max-width:760px;margin:0 auto;padding:20px 24px 0;
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
 }
 .toc a{
@@ -259,36 +306,15 @@ body.no-mark mark{background:transparent;padding:0}
 }
 .toc a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.year{
-  max-width:760px;margin:clamp(34px,5vh,52px) auto 14px;padding:0 24px;
-  font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.03em;
-  display:flex;align-items:center;gap:14px;
+.papers{max-width:808px;margin:0 auto;padding:clamp(20px,3.4vh,30px) 24px 0}
+.art{
+  max-width:760px;margin:0 auto 14px;padding:clamp(22px,3vw,32px) clamp(18px,3.2vw,28px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  scroll-margin-top:112px;
+  transition:box-shadow .4s var(--ease),border-color .3s var(--ease);
 }
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.sets{max-width:760px;margin:0 auto;padding:0 24px 40px}
-details.setblk{
-  border:1px solid var(--line);border-radius:16px;background:var(--card);
-  margin:10px 0;overflow:hidden;transition:box-shadow .35s var(--ease),border-color .3s var(--ease);
-}
-details.setblk:hover{box-shadow:var(--shadow-sm)}
-details.setblk[open]{box-shadow:var(--shadow-sm);border-color:transparent}
-details.setblk > summary{
-  list-style:none;cursor:pointer;padding:17px 24px;display:flex;align-items:center;gap:12px;
-  font-size:14px;font-weight:500;letter-spacing:-.012em;
-}
-details.setblk > summary::-webkit-details-marker{display:none}
-details.setblk > summary::before{
-  content:"";width:6px;height:6px;flex:0 0 auto;margin-top:-3px;
-  border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);
-  transform:rotate(-45deg);transition:transform .3s var(--ease);
-}
-details.setblk[open] > summary::before{transform:rotate(45deg);margin-top:2px}
-details.setblk > summary .smeta{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
-details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
-
-.art{padding:clamp(22px,3vw,32px) 24px;border-top:1px solid var(--hair)}
-.art:first-of-type{border-top:none}
+.art:last-child{margin-bottom:0}
+.art:hover{box-shadow:var(--shadow-sm);border-color:transparent}
 .art h3{
   font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--sub);
   margin:0 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -299,6 +325,35 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   border-radius:6px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:600;
   margin-right:9px;vertical-align:1px;letter-spacing:.02em;
 }
+/* 隐藏答案：只留点线空位，词与词库都不露底 */
+body.no-fill .fill{
+  color:transparent;background:var(--fill);border-bottom-color:var(--faint);border-radius:3px;
+}
+body.no-fill .bchip.on{background:var(--fill);color:var(--faint);border-color:transparent}
+
+.pager{
+  max-width:760px;margin:0 auto;padding:clamp(26px,4vh,40px) 24px 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.pg{
+  display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);
+  transition:background .26s var(--ease),border-color .26s var(--ease),transform .2s var(--ease);
+}
+.pg:hover{background:var(--fill);border-color:transparent}
+.pg:active{transform:scale(.985)}
+.pg svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--sub);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.pg .pgt{min-width:0}
+.pg .pgt em{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:-.012em}
+.pg .pgt s{
+  display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pg.next{justify-content:flex-end;text-align:right}
+.pg.off{opacity:.42;pointer-events:none;background:transparent;border-style:dashed}
 
 /* 回到顶部 / 底部导航 */
 #topBtn{
@@ -322,6 +377,8 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   transition:background .24s var(--ease),border-color .24s var(--ease),color .24s var(--ease);
 }
 .foot .big:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.foot .flinks{margin-top:14px}
+.foot .flinks a{margin:0 8px}
 
 @media (max-width:640px){
   .ctrls{top:44px;padding:10px 14px}
@@ -330,28 +387,144 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   .rhead{padding-top:34px}
   .passage,.bank,.wordbank,.foot{padding-left:16px;padding-right:16px}
   .toc{padding-left:16px;padding-right:16px}
-  .year,.sets{padding-left:14px;padding-right:14px}
-  details.setblk[open] > summary{top:100px}
+  .papers{padding-left:14px;padding-right:14px}
+  .pager{padding-left:14px;padding-right:14px;gap:8px}
+  .pg{min-height:50px;padding:8px 12px;gap:8px}
+  .pg .pgt s{font-size:10.5px}
+  .art{padding:22px 16px;scroll-margin-top:96px}
+  .sgrph{font-size:17px}
+  .sgrph .sgmeta{font-size:11px}
   .zh{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .rhead h1,.rhead .rlede,.rhead .rfact{animation:none}
+  body.no-zh .sent,.ctrls .zh-hint{transition:none}
 }
+
+/* ── 吸顶导航右上角「回到顶部」：由 read.js 的 body.deep（scrollY>480）控制显隐 ── */
+.nav .topbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s var(--ease),
+             border-color .2s var(--ease),background .2s var(--ease);
+}
+body.deep .nav .topbtn{opacity:1;visibility:visible;transform:none}
+.nav .topbtn:hover{
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+.nav .topbtn:active{transform:scale(.94)}
+.nav .topbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.nav .topbtn{width:30px;height:30px}}
 </style>
 <style>.rhead h1{font-size:clamp(28px,4vw,42px)}</style>
 </head>
 <body>
 <div class="rdbar"><i></i></div><nav class="nav"><a class="navbtn" href="daily.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>每日</a><span class="navtitle">Day 10</span><div class="spacer"></div><a class="lnk" href="cet6.html">主页</a><a class="lnk" href="words.html">词表</a></nav><header class="rhead"><p class="kick">Daily Reading · Day 10</p><h1>The Cartographer&#x27;s Dilemma: Mapping the Ethics of Submerged Histories</h1><div class="rfact"><span>2026-08-29</span><span class="ok">词汇嵌入 94/185 · 51%</span><span>deepseek-v4-pro @ opencode-go</span></div></header><div class="ctrls"><div class="inner"><button class="btn" data-act="zh" aria-pressed="false"><span class="lab">隐藏译文</span></button><button class="btn" data-act="mark" aria-pressed="false"><span class="lab">隐藏高亮</span></button></div></div><div class="passage">
 <div class="para"><div class="sent"><p class="en">When the young <mark>attorney</mark> first arrived on the <mark>island</mark>, she had no intention of staying <mark>beyond</mark> the <mark>week</mark>.</p><p class="zh">年轻的女律师初抵岛上时，本无意逗留超过一周。</p></div><div class="sent"><p class="en">The assignment from the <mark>ministry</mark> seemed, at first glance, almost <mark>absurd</mark>: to <mark>assess</mark> whether a small, <mark>Orthodox</mark> community of <mark>eight</mark> families had any legal claim to the <mark>ridge</mark> above the eastern <mark>basin</mark>.</p><p class="zh">部里交给她的任务乍看之下近乎荒谬：评估一个仅有八户人家的东正教小社区，对东部盆地之上的山脊是否拥有合法权利。</p></div><div class="sent"><p class="en">Their stone <mark>houses</mark>, with their <mark>brittle</mark> <mark>tiles</mark> and <mark>dim</mark> windows, clung to the <mark>terrain</mark> like a <mark>sculpture</mark> half-finished by an impatient hand.</p><p class="zh">他们的石屋，瓦片脆裂，窗户昏暗，紧贴地势而建，宛如一件被不耐烦之手半途而废的雕塑。</p></div><div class="sent"><p class="en">The residents, mostly elderly, greeted her with a <mark>mute</mark> suspicion that bordered on hostility.</p><p class="zh">居民多为老人，以近乎敌意的沉默猜忌迎接她。</p></div><div class="sent"><p class="en">Her <mark>grandmother</mark>, a woman of formidable <mark>independence</mark>, had once told her that every <mark>boundary</mark> drawn on a map was a kind of confession—an admission that someone, somewhere, had been told to <mark>stand</mark> <mark>elsewhere</mark>.</p><p class="zh">她的祖母，一位独立自主、令人敬畏的女性，曾告诉她，地图上画出的每一条边界都是一种忏悔——承认某处，曾有人被要求站到别处去。</p></div><div class="sent"><p class="en">That <mark>afternoon</mark>, as she listened to the village <mark>committee</mark> <mark>pour</mark> out their <mark>objections</mark>, she began to understand what that meant.</p><p class="zh">那天下午，当她倾听村委会倾吐不满时，开始领悟那句话的含义。</p></div></div><div class="para"><div class="sent"><p class="en">At the centre of the dispute was a <mark>fountain</mark>, or rather the memory of one.</p><p class="zh">争端的核心是一处喷泉，或者更确切地说，是对喷泉的记忆。</p></div><div class="sent"><p class="en">The villagers claimed that a natural spring had once <mark>erupted</mark> from the rock, its water channelled through a network of shallow <mark>veins</mark> into a communal <mark>basin</mark>.</p><p class="zh">村民们声称，曾有一眼天然泉水从岩石中涌出，其水流经浅沟网络，汇入一个公共水池。</p></div><div class="sent"><p class="en">According to their oral <mark>history</mark>—preserved in <mark>correspondence</mark>, <mark>dictation</mark> transcripts, and a single, much-repaired <mark>directory</mark> of births and marriages—the <mark>fountain</mark> had been the <mark>primary</mark> <mark>anchor</mark> of their settlement for <mark>eighteen</mark> generations.</p><p class="zh">根据他们的口述历史——保存在书信、听写记录以及一份修补多次的出生与婚姻登记册中——这处喷泉十八代以来一直是他们聚落的主要依托。</p></div><div class="sent"><p class="en">But the new <mark>development</mark> plan, backed by a powerful <mark>alliance</mark> of commercial interests, proposed to <mark>submerge</mark> the entire valley.</p><p class="zh">但一项得到强大商业利益联盟支持的新开发计划，提议将整个山谷淹没。</p></div><div class="sent"><p class="en">The company&#x27;s analysts <mark>predicted</mark> that the reservoir would <mark>reduce</mark> <mark>unemployment</mark> and generate <mark>substantial</mark> <mark>profit</mark>.</p><p class="zh">公司分析师预测，水库将降低失业率并带来可观利润。</p></div><div class="sent"><p class="en">They had <mark>even</mark> produced a glossy <mark>film</mark> in which a smiling <mark>attendant</mark> stood beside a model of the dam, explaining how the project would bring <mark>clean</mark> energy to the region.</p><p class="zh">他们甚至制作了一部光鲜的宣传片，片中一位微笑的讲解员站在大坝模型旁，解释该项目将如何为地区带来清洁能源。</p></div><div class="sent"><p class="en">No one, the villagers noted, had asked them what they thought.</p><p class="zh">村民们指出，没有人问过他们的想法。</p></div><div class="sent"><p class="en">Their <mark>acceptance</mark> had simply been assumed.</p><p class="zh">他们的接受被视为理所当然。</p></div></div><div class="para"><div class="sent"><p class="en">The <mark>attorney</mark>&#x27;s job was to determine whether the villagers&#x27; claim was legally sound or merely a <mark>fantasy</mark> of collective nostalgia.</p><p class="zh">律师的职责是判定村民的主张是否具有法律依据，抑或仅仅是集体怀旧的幻想。</p></div><div class="sent"><p class="en">She spent her mornings in the local archive, a <mark>stale</mark> room where the air seemed to have <mark>expired</mark> long ago.</p><p class="zh">她每天上午都待在本地档案馆里，那是个空气似乎早已过期发闷的房间。</p></div><div class="sent"><p class="en"><mark>Here</mark> she found a <mark>bibliography</mark> of sources that no one had consulted in decades: tax records, a <mark>socialist</mark>-era land registry, and a <mark>brittle</mark> letter from an <mark>ambassador</mark> to the court of a neighbouring kingdom.</p><p class="zh">在这里，她找到了一份几十年来无人查阅的资料来源清单：税务记录、一份社会主义时期的土地登记册，以及一封邻国王国宫廷大使写来的脆薄信件。</p></div><div class="sent"><p class="en">The letter, dated 1741, mentioned a &#x27;<mark>fountain</mark> of unusual constancy&#x27; and advised the crown not to <mark>impose</mark> any new levy on the &#x27;<mark>married</mark> men and widows who draw their water there.</p><p class="zh">这封日期为1741年的信中提到一处“异常稳定的泉水”，并建议王室不要对“在那里取水的已婚男子和寡妇”征收任何新税。</p></div><div class="sent"><p class="en">&#x27; It was, she thought, a small but significant <mark>contribution</mark> to the case.</p><p class="zh">她认为，这对案件来说是一个虽小却重要的贡献。</p></div><div class="sent"><p class="en">Yet the opposing <mark>counsel</mark> was <mark>zealous</mark>, and the court&#x27;s <mark>interpretation</mark> of customary land rights had shifted <mark>repeatedly</mark> over the years.</p><p class="zh">然而对方律师十分卖力，而且法院对习惯性土地权利的解释多年来反复变化。</p></div><div class="sent"><p class="en">To win, she would need more than a single antique document.</p><p class="zh">要胜诉，她需要的不仅仅是一份古老的文件。</p></div><div class="sent"><p class="en">She would need to prove continuity—that the community had never truly <mark>departed</mark> from the land, <mark>even</mark> when forced to <mark>segregate</mark> themselves during the occupation.</p><p class="zh">她需要证明连续性——证明这个社区从未真正离开过这片土地，即使在占领期间被迫自我隔离时也是如此。</p></div></div><div class="para"><div class="sent"><p class="en">One <mark>evening</mark>, as she walked along the <mark>ridge</mark>, she noticed a <mark>youngster</mark> raking leaves near the old <mark>threshold</mark> of a ruined <mark>house</mark>.</p><p class="zh">一天傍晚，她沿着山脊散步时，注意到一个年轻人在一座破败房屋的旧门槛旁耙拢落叶。</p></div><div class="sent"><p class="en">The boy, <mark>scarcely</mark> <mark>eighteen</mark>, pointed to a <mark>spot</mark> where a metal <mark>barber</mark>&#x27;s pole lay half-buried in the soil.</p><p class="zh">那个男孩还不到十八岁，指着一处地方，那里有一根金属理发店旋转柱半埋在土里。</p></div><div class="sent"><p class="en">&#x27;My grandfather says a <mark>man</mark> once stood <mark>here</mark> and shaved every customer for a <mark>discount</mark>,&#x27; he said.</p><p class="zh">“我祖父说，曾经有个人站在这里，给每位顾客刮脸都打折。”他说。</p></div><div class="sent"><p class="en">&#x27;He was the last one before the war.</p><p class="zh">“他是战前最后一位。”</p></div><div class="sent"><p class="en">&#x27; The <mark>attorney</mark> bent down and <mark>curled</mark> her fingers around the pole.</p><p class="zh">女律师弯下腰，手指环住那根柱子。</p></div><div class="sent"><p class="en">It was <mark>blunt</mark> and cold, but it <mark>ignited</mark> something in her—a sense that <mark>history</mark> was not an abstract <mark>code</mark> to be deciphered but a physical residue that clung to objects.</p><p class="zh">它钝而冰冷，却在她心中点燃了某种东西——一种感觉：历史不是待破译的抽象密码，而是附着在物件上的物质残留。</p></div><div class="sent"><p class="en">She had been trained to <mark>monitor</mark> her emotions, to keep her <mark>analysis</mark> <mark>discrete</mark> and <mark>mechanical</mark>.</p><p class="zh">她所受的训练要求她监控自己的情绪，保持分析的分立和机械。</p></div><div class="sent"><p class="en">But <mark>here</mark>, on this windy crest, the line between <mark>observation</mark> and feeling began to waver.</p><p class="zh">但在这里，在这个多风的山顶上，观察与感受之间的界限开始动摇。</p></div><div class="sent"><p class="en">She was not <mark>afraid</mark> to admit that the place had begun to work on her.</p><p class="zh">她并不讳言，这个地方已经开始对她产生影响。</p></div></div><div class="para"><div class="sent"><p class="en">Her final report to the <mark>committee</mark> was an exercise in controlled language.</p><p class="zh">她提交给委员会的最终报告，措辞极为克制。</p></div><div class="sent"><p class="en">She wrote that the villagers&#x27; claim was not, as the developers had suggested, a fabrication or a <mark>stupid</mark> attachment to a vanished past.</p><p class="zh">她写道，村民的说法并非如开发商所暗示的那样，是捏造或是对消逝过往的愚昧执念。</p></div><div class="sent"><p class="en">The evidence, while not overwhelming, was sufficient to warrant a full archaeological survey.</p><p class="zh">证据虽非压倒性，但足以支持进行一次全面的考古调查。</p></div><div class="sent"><p class="en">She noted that the proposed dam would <mark>wipe</mark> out not only a source of water but a complex system of local knowledge—the <mark>manner</mark> in which the community had managed its resources, the <mark>casual</mark> <mark>conversations</mark> that took place at the <mark>fountain</mark>&#x27;s <mark>brim</mark>, the way a <mark>grandmother</mark> taught her granddaughter to <mark>predict</mark> the weather by watching the leaves <mark>curl</mark>.</p><p class="zh">她指出，拟建的大坝不仅会摧毁一处水源，更会摧毁一套复杂的地方知识体系——社区管理资源的方式、泉边发生的随意交谈、祖母教孙女通过观察树叶卷曲来预测天气的方法。</p></div><div class="sent"><p class="en">To dismiss all this as irrelevant would be to <mark>abuse</mark> the very concept of <mark>development</mark>.</p><p class="zh">将这一切视为无关紧要而加以摒弃，无异于滥用发展这一概念本身。</p></div><div class="sent"><p class="en">The <mark>ministry</mark>, she <mark>predicted</mark>, would not thank her for this conclusion.</p><p class="zh">她预测，部里不会为这个结论感谢她。</p></div><div class="sent"><p class="en">But she had made a <mark>commitment</mark> to the truth, and she would not <mark>dishonour</mark> it for the sake of convenience.</p><p class="zh">但她已对真相做出承诺，不会为了图方便而背弃它。</p></div></div><div class="para"><div class="sent"><p class="en">In the end, the <mark>committee</mark> voted to postpone the project.</p><p class="zh">最终，委员会投票决定推迟该项目。</p></div><div class="sent"><p class="en">The <mark>attorney</mark> <mark>departed</mark> the <mark>island</mark> on a grey morning, her <mark>shoes</mark> muddy from the path, her notes packed in a leather case.</p><p class="zh">律师在一个灰蒙蒙的早晨离开了小岛，鞋上沾满小径的泥泞，笔记装在一只皮箱里。</p></div><div class="sent"><p class="en">She had not won a permanent victory—the <mark>alliance</mark> would return, the application would be resubmitted, and the villagers would again have to defend their claim.</p><p class="zh">她并未赢得永久的胜利——联盟会卷土重来，申请会重新提交，村民们将不得不再次捍卫自己的主张。</p></div><div class="sent"><p class="en">But something had shifted.</p><p class="zh">但有些事情已经改变了。</p></div><div class="sent"><p class="en">The <mark>fountain</mark>, half-buried and <mark>mute</mark>, had become a symbol of resistance.</p><p class="zh">那半埋地下、沉默无声的喷泉，已成为抵抗的象征。</p></div><div class="sent"><p class="en">The residents had learned that their <mark>history</mark> was not a <mark>stale</mark> relic but a living argument.</p><p class="zh">居民们认识到，他们的历史不是陈腐的遗迹，而是活生生的论据。</p></div><div class="sent"><p class="en">And the <mark>attorney</mark> had learned that the act of mapping a place is never innocent.</p><p class="zh">而律师也认识到，绘制一个地方的地图，从来都不是一件清白无辜的事。</p></div><div class="sent"><p class="en">Every line she drew was a form of <mark>action</mark>, a way of saying: this matters, this endures, this shall not be forgotten.</p><p class="zh">她画的每一道线都是一种行动，一种宣告：这很重要，这会存续，这不会被遗忘。</p></div><div class="sent"><p class="en">She had come to <mark>assess</mark> a <mark>boundary</mark>; she left having crossed one of her own.</p><p class="zh">她本是来勘定一条边界的；离开时，却已跨越了自己心中的一条界线。</p></div></div>
-</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip off">chin</span><span class="chip off">annoy</span><span class="chip on">boundary</span><span class="chip off">sir</span><span class="chip on">independence</span><span class="chip off">advertise</span><span class="chip off">commander</span><span class="chip on">here</span><span class="chip on">Orthodox</span><span class="chip on">married</span><span class="chip on">erupt</span><span class="chip on">grandmother</span><span class="chip on">fountain</span><span class="chip off">perish</span><span class="chip on">contribution</span><span class="chip on">ambassador</span><span class="chip on">even</span><span class="chip off">worst</span><span class="chip off">mistress</span><span class="chip off">invade</span><span class="chip off">number</span><span class="chip on">reduce</span><span class="chip off">leaf</span><span class="chip off">trumpet</span><span class="chip on">primary</span><span class="chip on">man</span><span class="chip on">stupid</span><span class="chip on">eighteen</span><span class="chip on">development</span><span class="chip on">ridge</span><span class="chip off">submarine</span><span class="chip off">carrier</span><span class="chip off">contrast</span><span class="chip on">curl</span><span class="chip on">fantasy</span><span class="chip on">predict</span><span class="chip on">unemployment</span><span class="chip off">send</span><span class="chip off">ethics</span><span class="chip off">admire</span><span class="chip on">absurd</span><span class="chip off">sort</span><span class="chip off">monopoly</span><span class="chip off">decrease</span><span class="chip off">cheese</span><span class="chip on">barber</span><span class="chip on">dishonour</span><span class="chip on">ignite</span><span class="chip on">clean</span><span class="chip off">slot</span><span class="chip off">brace</span><span class="chip on">counsel</span><span class="chip on">discrete</span><span class="chip on">assess</span><span class="chip on">conversation</span><span class="chip on">pour</span><span class="chip on">acceptance</span><span class="chip on">afraid</span><span class="chip off">ban</span><span class="chip on">mute</span><span class="chip off">about</span><span class="chip on">repeatedly</span><span class="chip off">denote</span><span class="chip on">directory</span><span class="chip off">mould</span><span class="chip off">gratitude</span><span class="chip on">profit</span><span class="chip off">tail</span><span class="chip on">sculpture</span><span class="chip off">intensive</span><span class="chip off">fake</span><span class="chip on">objection</span><span class="chip on">zealous</span><span class="chip off">apt</span><span class="chip on">analysis</span><span class="chip off">spear</span><span class="chip off">wrinkle</span><span class="chip on">mechanical</span><span class="chip on">depart</span><span class="chip off">thrill</span><span class="chip on">spot</span><span class="chip off">cruise</span><span class="chip on">attendant</span><span class="chip off">emit</span><span class="chip off">shake</span><span class="chip on">week</span><span class="chip off">strip</span><span class="chip on">observation</span><span class="chip off">reasonable</span><span class="chip off">rake</span><span class="chip on">code</span><span class="chip off">lightly</span><span class="chip on">brim</span><span class="chip off">forget</span><span class="chip on">substantial</span><span class="chip off">India</span><span class="chip off">metre</span><span class="chip on">basin</span><span class="chip on">island</span><span class="chip on">committee</span><span class="chip on">afternoon</span><span class="chip off">embarrass</span><span class="chip off">script</span><span class="chip off">lecture</span><span class="chip on">interpretation</span><span class="chip off">cart</span><span class="chip on">monitor</span><span class="chip off">fashionable</span><span class="chip off">academic</span><span class="chip on">commitment</span><span class="chip off">environment</span><span class="chip on">stale</span><span class="chip off">hammer</span><span class="chip on">casual</span><span class="chip on">alliance</span><span class="chip on">submerge</span><span class="chip off">bald</span><span class="chip off">accidental</span><span class="chip off">gas</span><span class="chip off">undertake</span><span class="chip on">anchor</span><span class="chip on">ministry</span><span class="chip on">discount</span><span class="chip on">elsewhere</span><span class="chip on">correspondence</span><span class="chip off">conductor</span><span class="chip on">shoe</span><span class="chip off">plunge</span><span class="chip on">socialist</span><span class="chip on">attorney</span><span class="chip off">dip</span><span class="chip on">dim</span><span class="chip on">action</span><span class="chip off">ocean</span><span class="chip off">cell</span><span class="chip on">impose</span><span class="chip on">wipe</span><span class="chip off">our</span><span class="chip on">brittle</span><span class="chip on">bibliography</span><span class="chip off">association</span><span class="chip on">tile</span><span class="chip on">blunt</span><span class="chip off">confine</span><span class="chip on">beyond</span><span class="chip off">magic</span><span class="chip off">mechanics</span><span class="chip on">segregate</span><span class="chip on">threshold</span><span class="chip on">vein</span><span class="chip on">youngster</span><span class="chip on">expire</span><span class="chip off">synthesis</span><span class="chip on">house</span><span class="chip off">disable</span><span class="chip off">characterize</span><span class="chip on">dictation</span><span class="chip off">fertile</span><span class="chip on">film</span><span class="chip off">doubt</span><span class="chip off">overnight</span><span class="chip off">introduce</span><span class="chip off">chronic</span><span class="chip off">clever</span><span class="chip off">balance</span><span class="chip on">stand</span><span class="chip off">blind</span><span class="chip on">history</span><span class="chip off">statue</span><span class="chip off">kiss</span><span class="chip off">suffice</span><span class="chip off">individual</span><span class="chip on">terrain</span><span class="chip off">ourselves</span><span class="chip off">sexual</span><span class="chip off">exact</span><span class="chip off">progressive</span><span class="chip off">rabbit</span><span class="chip on">scarcely</span><span class="chip off">hurry</span><span class="chip on">manner</span><span class="chip off">spell</span><span class="chip on">abuse</span><span class="chip on">eight</span><span class="chip off">lead</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-08-29<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-08-29<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮开关、阅读进度、回到顶部、锚点展开
-   真题页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。 */
+</div><div class="bank"><p class="legend">本日词表 · 185 词（绿 = 已嵌入文章，灰 = 未嵌入）</p><div class="chips"><span class="chip off">chin</span><span class="chip off">annoy</span><span class="chip on">boundary</span><span class="chip off">sir</span><span class="chip on">independence</span><span class="chip off">advertise</span><span class="chip off">commander</span><span class="chip on">here</span><span class="chip on">Orthodox</span><span class="chip on">married</span><span class="chip on">erupt</span><span class="chip on">grandmother</span><span class="chip on">fountain</span><span class="chip off">perish</span><span class="chip on">contribution</span><span class="chip on">ambassador</span><span class="chip on">even</span><span class="chip off">worst</span><span class="chip off">mistress</span><span class="chip off">invade</span><span class="chip off">number</span><span class="chip on">reduce</span><span class="chip off">leaf</span><span class="chip off">trumpet</span><span class="chip on">primary</span><span class="chip on">man</span><span class="chip on">stupid</span><span class="chip on">eighteen</span><span class="chip on">development</span><span class="chip on">ridge</span><span class="chip off">submarine</span><span class="chip off">carrier</span><span class="chip off">contrast</span><span class="chip on">curl</span><span class="chip on">fantasy</span><span class="chip on">predict</span><span class="chip on">unemployment</span><span class="chip off">send</span><span class="chip off">ethics</span><span class="chip off">admire</span><span class="chip on">absurd</span><span class="chip off">sort</span><span class="chip off">monopoly</span><span class="chip off">decrease</span><span class="chip off">cheese</span><span class="chip on">barber</span><span class="chip on">dishonour</span><span class="chip on">ignite</span><span class="chip on">clean</span><span class="chip off">slot</span><span class="chip off">brace</span><span class="chip on">counsel</span><span class="chip on">discrete</span><span class="chip on">assess</span><span class="chip on">conversation</span><span class="chip on">pour</span><span class="chip on">acceptance</span><span class="chip on">afraid</span><span class="chip off">ban</span><span class="chip on">mute</span><span class="chip off">about</span><span class="chip on">repeatedly</span><span class="chip off">denote</span><span class="chip on">directory</span><span class="chip off">mould</span><span class="chip off">gratitude</span><span class="chip on">profit</span><span class="chip off">tail</span><span class="chip on">sculpture</span><span class="chip off">intensive</span><span class="chip off">fake</span><span class="chip on">objection</span><span class="chip on">zealous</span><span class="chip off">apt</span><span class="chip on">analysis</span><span class="chip off">spear</span><span class="chip off">wrinkle</span><span class="chip on">mechanical</span><span class="chip on">depart</span><span class="chip off">thrill</span><span class="chip on">spot</span><span class="chip off">cruise</span><span class="chip on">attendant</span><span class="chip off">emit</span><span class="chip off">shake</span><span class="chip on">week</span><span class="chip off">strip</span><span class="chip on">observation</span><span class="chip off">reasonable</span><span class="chip off">rake</span><span class="chip on">code</span><span class="chip off">lightly</span><span class="chip on">brim</span><span class="chip off">forget</span><span class="chip on">substantial</span><span class="chip off">India</span><span class="chip off">metre</span><span class="chip on">basin</span><span class="chip on">island</span><span class="chip on">committee</span><span class="chip on">afternoon</span><span class="chip off">embarrass</span><span class="chip off">script</span><span class="chip off">lecture</span><span class="chip on">interpretation</span><span class="chip off">cart</span><span class="chip on">monitor</span><span class="chip off">fashionable</span><span class="chip off">academic</span><span class="chip on">commitment</span><span class="chip off">environment</span><span class="chip on">stale</span><span class="chip off">hammer</span><span class="chip on">casual</span><span class="chip on">alliance</span><span class="chip on">submerge</span><span class="chip off">bald</span><span class="chip off">accidental</span><span class="chip off">gas</span><span class="chip off">undertake</span><span class="chip on">anchor</span><span class="chip on">ministry</span><span class="chip on">discount</span><span class="chip on">elsewhere</span><span class="chip on">correspondence</span><span class="chip off">conductor</span><span class="chip on">shoe</span><span class="chip off">plunge</span><span class="chip on">socialist</span><span class="chip on">attorney</span><span class="chip off">dip</span><span class="chip on">dim</span><span class="chip on">action</span><span class="chip off">ocean</span><span class="chip off">cell</span><span class="chip on">impose</span><span class="chip on">wipe</span><span class="chip off">our</span><span class="chip on">brittle</span><span class="chip on">bibliography</span><span class="chip off">association</span><span class="chip on">tile</span><span class="chip on">blunt</span><span class="chip off">confine</span><span class="chip on">beyond</span><span class="chip off">magic</span><span class="chip off">mechanics</span><span class="chip on">segregate</span><span class="chip on">threshold</span><span class="chip on">vein</span><span class="chip on">youngster</span><span class="chip on">expire</span><span class="chip off">synthesis</span><span class="chip on">house</span><span class="chip off">disable</span><span class="chip off">characterize</span><span class="chip on">dictation</span><span class="chip off">fertile</span><span class="chip on">film</span><span class="chip off">doubt</span><span class="chip off">overnight</span><span class="chip off">introduce</span><span class="chip off">chronic</span><span class="chip off">clever</span><span class="chip off">balance</span><span class="chip on">stand</span><span class="chip off">blind</span><span class="chip on">history</span><span class="chip off">statue</span><span class="chip off">kiss</span><span class="chip off">suffice</span><span class="chip off">individual</span><span class="chip on">terrain</span><span class="chip off">ourselves</span><span class="chip off">sexual</span><span class="chip off">exact</span><span class="chip off">progressive</span><span class="chip off">rabbit</span><span class="chip on">scarcely</span><span class="chip off">hurry</span><span class="chip on">manner</span><span class="chip off">spell</span><span class="chip on">abuse</span><span class="chip on">eight</span><span class="chip off">lead</span></div></div><footer class="foot">原文：卡片机自动生成 · deepseek-v4-pro @ opencode-go · 2026-08-29<br>逐句译文：deepseek-v4-pro @ opencode-go · 2026-08-29<br><a class="big" href="daily.html">返回每日目录</a></footer><button id="topBtn" data-act="top" aria-label="回到顶部">↑</button><script>/* CET-6 · 阅读层运行脚本：译文/高亮/答案开关、单句点击展开译文、阅读进度、回到顶部、锚点展开
+   真题页与真题试卷页外链引用；每日文章页在构建时内联进页面（桌面单文件也要能跑）。
+   body[data-remember] 的页面会把「藏译文 / 藏答案」记在本机，翻上一套下一套时保持。 */
 (function () {
   'use strict';
   var body = document.body;
+  var STORE = 'cet6-read-prefs';
+  var remember = body.hasAttribute('data-remember');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var TOGGLES = {
+    zh: { cls: 'no-zh', on: '显示译文', off: '隐藏译文' },
+    fill: { cls: 'no-fill', on: '显示答案', off: '隐藏答案' },
+    mark: { cls: 'no-mark', on: '显示高亮', off: '隐藏高亮' }
+  };
+
+  function injectZhHint() {
+    var inner = document.querySelector('.ctrls .inner');
+    if (!inner || !inner.querySelector('[data-act="zh"]')) return;
+    if (!document.querySelector('.sent .zh') || inner.querySelector('.zh-hint')) return;
+    var hint = document.createElement('span');
+    hint.className = 'zh-hint';
+    hint.setAttribute('aria-live', 'polite');
+    hint.textContent = '点击英文句展开单句译文';
+    inner.appendChild(hint);
+  }
+  injectZhHint();
+
+  function clearZhStyle(zh) {
+    if (!zh) return;
+    if (zh._pt) { clearTimeout(zh._pt); zh._pt = 0; }
+    zh.style.height = '';
+    zh.style.overflow = '';
+    zh.style.opacity = '';
+    zh.style.marginTop = '';
+    zh.style.transform = '';
+    zh.style.transition = '';
+  }
+
+  function resetPeeks() {
+    document.querySelectorAll('.sent.peek, .sent.peeking-out').forEach(function (s) {
+      s.classList.remove('peek', 'peeking-out');
+      clearZhStyle(s.querySelector('.zh'));
+    });
+  }
+
+  function toggleSent(sent) {
+    var zh = sent.querySelector('.zh');
+    if (!zh) return;
+    var isOpen = sent.classList.contains('peek') && !sent.classList.contains('peeking-out');
+    if (reduce) {
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.toggle('peek', !isOpen);
+      return;
+    }
+    if (!isOpen) {
+      var startH = sent.classList.contains('peek') ? zh.offsetHeight : 0;
+      clearZhStyle(zh);
+      sent.classList.remove('peeking-out');
+      sent.classList.add('peek');
+      var targetH = zh.scrollHeight;
+      zh.style.overflow = 'hidden';
+      zh.style.height = startH + 'px';
+      if (startH === 0) {
+        zh.style.opacity = '0';
+        zh.style.marginTop = '0px';
+        zh.style.transform = 'translateY(-4px)';
+      }
+      zh.offsetHeight;
+      zh.style.transition = 'height .28s var(--ease),opacity .24s var(--ease),margin-top .28s var(--ease),transform .28s var(--ease)';
+      zh.style.height = targetH + 'px';
+      zh.style.opacity = '1';
+      zh.style.marginTop = '';
+      zh.style.transform = 'none';
+      zh._pt = setTimeout(function () { clearZhStyle(zh); }, 320);
+    } else {
+      var curH = zh.offsetHeight;
+      clearZhStyle(zh);
+      sent.classList.add('peeking-out');
+      zh.style.overflow = 'hidden';
+      zh.style.height = curH + 'px';
+      zh.style.opacity = '1';
+      zh.style.transform = 'none';
+      zh.offsetHeight;
+      zh.style.transition = 'height .24s var(--ease),opacity .2s var(--ease),margin-top .24s var(--ease),transform .24s var(--ease)';
+      zh.style.height = '0px';
+      zh.style.opacity = '0';
+      zh.style.marginTop = '0px';
+      zh.style.transform = 'translateY(-4px)';
+      zh._pt = setTimeout(function () {
+        sent.classList.remove('peek', 'peeking-out');
+        clearZhStyle(zh);
+      }, 270);
+    }
+  }
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     body.classList.toggle('scrolled', y > 6);
+    body.classList.toggle('deep', y > 480);
     var bar = document.querySelector('.rdbar i');
     if (bar) {
       var h = document.documentElement.scrollHeight - innerHeight;
@@ -363,36 +536,80 @@ details.setblk[open] > summary{position:sticky;top:105px;z-index:5;background:co
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 按钮：data-act = zh | mark | open | close */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'zh') {
-      var off = body.classList.toggle('no-zh');
-      b.setAttribute('aria-pressed', String(off));
+  /* 打开/关闭一个开关，并同步按钮的 aria-pressed 与文字 */
+  function apply(key, on) {
+    var t = TOGGLES[key];
+    if (!t) return null;
+    body.classList.toggle(t.cls, !!on);
+    if (key === 'zh' && !on) resetPeeks();
+    var b = document.querySelector('[data-act="' + key + '"]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on));
       var lab = b.querySelector('.lab');
-      if (lab) lab.textContent = off ? '显示译文' : '隐藏译文';
-    } else if (act === 'mark') {
-      var off2 = body.classList.toggle('no-mark');
-      b.setAttribute('aria-pressed', String(off2));
-      var lab2 = b.querySelector('.lab');
-      if (lab2) lab2.textContent = off2 ? '显示高亮' : '隐藏高亮';
-    } else if (act === 'open') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
-    } else if (act === 'close') {
-      document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
-    } else if (act === 'top') {
+      if (lab) lab.textContent = on ? t.on : t.off;
+    }
+    return !!on;
+  }
+
+  function savePrefs() {
+    if (!remember) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        zh: body.classList.contains('no-zh'),
+        fill: body.classList.contains('no-fill')
+      }));
+    } catch (e) { /* 隐私模式或 file:// 下忽略 */ }
+  }
+
+  function loadPrefs() {
+    if (!remember) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return; }
+    if (!p) return;
+    apply('zh', p.zh);
+    apply('fill', p.fill);
+  }
+  loadPrefs();
+
+  /* 按钮：data-act = zh | fill | mark | open | close | top；吸顶导航的 .topbtn 也回顶；
+     隐藏译文模式下点击英文句切换该句译文 */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('.topbtn') : null;
+    if (tb) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (b) {
+      var act = b.getAttribute('data-act');
+      if (TOGGLES[act]) {
+        apply(act, !body.classList.contains(TOGGLES[act].cls));
+        savePrefs();
+      } else if (act === 'open') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = true; });
+      } else if (act === 'close') {
+        document.querySelectorAll('details.setblk').forEach(function (d) { d.open = false; });
+      } else if (act === 'top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (body.classList.contains('no-zh')) {
+      if (e.target.closest && e.target.closest('a, button, summary, details, input')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).trim()) return;
+      var sent = e.target.closest ? e.target.closest('.sent') : null;
+      if (sent) toggleSent(sent);
     }
   });
 
-  /* 锚点：展开祖先 details 再滚动 */
+  /* 锚点：展开祖先 details 再滚动（真题原锚点形如 #2023-06-1-A，选择器非法时跳过） */
   function openHash() {
     if (!location.hash) return;
     var el = null;
-    try { el = document.querySelector(location.hash); } catch (err) { return; }
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
     if (!el) return;
     var d = el.closest('details');
     if (d) d.open = true;
